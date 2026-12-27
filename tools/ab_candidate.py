@@ -25,7 +25,8 @@ SIGMA = 5.67e-8
 class Geometry:
     """Millimetres. z = 0 at the engine turbine-exit flange, +z aft.
     Envelope agreed with the airframe layout (41): 975 mm long, 133 mm clear to
-    z = 675, 94 mm outside from z = 805 to the exit. Station = 1625 + z."""
+    z = 675, 94 mm outside from z = 805 to the exit. Station = 1625 + z. Dimensions are COLD: the exit moves about 15 mm aft when
+    lit (48), so the cold unit is 960 mm long and ends near station 2600 hot."""
     inlet_d: float = 95.0        # ASSUMED turbine-exit duct bore, stock nozzle removed
     diffuser_len: float = 125.0  # diffuser grows to the shell bore; liner starts here
     bore: float = 110.0          # liner inside diameter
@@ -37,9 +38,11 @@ class Geometry:
     burner_end: float = 675.0    # start of the convergent closure
     cone_len: float = 130.0      # short cone, then a straight tailpipe beside the tail hubs
     pipe_d: float = 90.0         # tailpipe bore; also the largest throat that fits
-    total_len: float = 975.0
-    vent_w: float = 7.5          # 24 slots of 1.0 mm that let annulus gas out at the ring
-    ring_len: float = 25.0       # exchangeable throat ring
+    total_len: float = 960.0
+    ring_len: float = 36.0       # exchangeable throat ring, socket included
+    socket_len: float = 16.0     # parallel part of the ring the liner slides in
+    slip_gap: float = 1.0        # radial, cold; also lets the tailpipe cooling gas out
+    engage: float = 5.0          # liner inside the socket when cold
     throat_d: float = 88.0
     spray_z: float = 18.0
     gutter_z: float = 122.0      # gutter trailing edge
@@ -266,14 +269,14 @@ def liner_buckling_margin(p6=2.0e5, dp_frac=.025, E=1.3e11, knock=.5, g=G):
     return pcr / (dp_frac * p6)
 
 
-def tailpipe(T7=1700., T5=1118., p6=1.95e5, w=1.1, cd=.62, eta_film=.35, h_scale=1.0, g=G):
+def tailpipe(T7=1700., T5=1118., p6=1.95e5, w=1.1, cd=.62, slip=.6, eta_film=.35, h_scale=1.0, g=G):
     """Wall of the straight tailpipe. Annulus gas leaves through film rows in
-    the pipe and 24 slots at the ring; both see a near-choked pressure ratio.
-    eta_film is ASSUMED; 0 is no film. Returns K, kg/s and the pipe's friction loss as a
+    the pipe and the slip joint at the ring; both see a near-choked pressure ratio.
+    eta_film is ASSUMED; 0 is no film. slip is the hot radial gap, mm (48). Returns K, kg/s and the pipe's friction loss as a
     fraction of total pressure with the design throat behind it."""
     r, L = g.pipe_d / 2e3, (g.total_len - g.ring_len - g.neck_z) / 1e3
     choked = cd * p6 * flow_parameter(1.0, GT) / math.sqrt(R * T5)
-    slots = choked * 24 * g.vent_w * 1.0e-6
+    slots = choked * math.pi * (g.pipe_d + 2 * g.liner_t + slip) * slip * 1e-6
     film = choked * g.pipe_rows * g.cool_per_row * math.pi / 4 * (g.pipe_hole_d / 1e3) ** 2
     m = slots + film / 2       # mean over the pipe length
     gap = math.pi * ((g.exit_od / 2 - g.shell_t) ** 2 - (g.pipe_d / 2 + g.liner_t) ** 2) * 1e-6
@@ -365,7 +368,7 @@ def main():
         w = [tailpipe(T7, m["T5"], eta_film=ef, h_scale=hs)["wall"] for ef, hs in ((.45, 1), (.35, 1), (.25, 1.3), (0, 1))]
         print(f"  tailpipe wall at {T7} K: {w[0]:.0f} / {w[1]:.0f} / {w[2]:.0f} K good, nominal, poor film; {w[3]:.0f} K with none")
     q = tailpipe()
-    print(f"  tailpipe cooling {1e3*q['slots']:.0f} g/s through slots, {1e3*q['film']:.0f} g/s through film rows; friction loss {100*q['loss']:.1f}% of total pressure")
+    print(f"  tailpipe cooling {1e3*q['slots']:.0f} g/s through the slip joint, {1e3*q['film']:.0f} g/s through film rows; friction loss {100*q['loss']:.1f}% of total pressure")
     c = liner(1700, m["T5"], m["m9"], .08 * m["m9"], .45)
     for air in (.015, .033, .06):
         for b in (4., 8.):

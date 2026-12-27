@@ -14,7 +14,7 @@ class Candidate(unittest.TestCase):
         self.e, self.g = Engine(), ab.G
 
     def test_agreed_envelope(self):
-        self.assertEqual(self.g.total_len, 975)
+        self.assertEqual(self.g.total_len, 960)
         self.assertLessEqual(self.g.envelope, 130)
         self.assertEqual(self.g.neck_z + 1625, 2430)
         self.assertLessEqual(round(self.g.exit_od, 3), 94)
@@ -57,7 +57,7 @@ class Candidate(unittest.TestCase):
         self.assertLess(ab.tailpipe()["loss"], .02)
 
     def test_committed_cad_and_hole_table(self):
-        for part in ("diffuser", "spray_ring", "gutter", "liner", "shell", "throat_ring_88", "assembly"):
+        for part in ("diffuser", "spray_ring", "gutter", "liner", "shell", "throat_ring_88", "insulation", "links", "assembly"):
             self.assertTrue((HERE / f"abc_{part}.step").exists(), part)
         rows = list(csv.DictReader((HERE / "abc_cooling_holes.csv").open()))
         self.assertEqual(sum(int(r["holes"]) for r in rows), (self.g.cool_rows + self.g.pipe_rows) * self.g.cool_per_row)
@@ -69,7 +69,7 @@ class Candidate(unittest.TestCase):
         if ocp is None:
             self.skipTest("OCP not installed")
         for part, z0, z1 in (("diffuser", 0, 125), ("spray_ring", 15.5, 20.5), ("gutter", 94, 122),
-                             ("liner", 126, 949), ("shell", 125, 950), ("throat_ring_88", 942, 975)):
+                             ("liner", 126, 929), ("shell", 125, 924), ("throat_ring_88", 916, 960), ("insulation", 128, 914)):
             r = sv.inspect(HERE / f"abc_{part}.step", ocp)
             self.assertEqual((r["solids"], r["zero_volume"]), (1, 0), part)
             self.assertTrue(math.isclose(r["zmin"], z0, abs_tol=.75) and math.isclose(r["zmax"], z1, abs_tol=.75), part)

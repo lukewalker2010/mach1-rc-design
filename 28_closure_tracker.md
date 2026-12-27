@@ -202,3 +202,5 @@ checks remain separate from physical qualification.
 - **R07:** the integrated layout with that afterburner has 650 N thrust at M1.05 (47).
   Drag is 510 N (455–589) by flow simulation (49), or 585 N (533–664) by area rule. Neither is
   measured; the burner stand test is still needed.
+- **R05/R08:** tail shielding and growth joints are proposed with CAD in 48. Soak after shutdown, not the
+  burn, sets the airframe temperatures. Ground burns need a blower. Nothing is tested.
