@@ -186,6 +186,10 @@ and nose gear are not modelled, and the set in doc 51 is rated to 17 kg.
 ## What still does not work
 
 1. **Tail-first landing**, above. The front skid and tail shoe need a design and a drop test.
+   Doc 51 sizes the arm at 0.7–1.1 kN on the shoe and 3.7–5.5 kN at the damper, so its
+   mounts must go into a frame, not the skin. Which end pivots is open: a rear pivot can use
+   the wing box frame and puts the shoe near 920 mm, but the arm then points forward into
+   the drag. A front pivot trails safely, with the shoe near 1120 mm, 120 mm ahead of the CG.
 2. **Engine mounting has 5.5 mm of radius.** JetCat's mounting drawing is needed.
    The 45 mm bolt circle in I-01 and I-03 has no supplier source.
 3. **Afterburner length depends on JetCat.** It assumes the stock exhaust cone comes
