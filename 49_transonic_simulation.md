@@ -76,7 +76,8 @@ Pressure drag at Mach 1.05, base left out, whole aircraft unless stated:
 |---|---|---|
 | Fast cell growth, four skin sizes, coarse to fine | 87k, 127k, 193k, 309k | 209, 209, 207, 205 |
 | **Slow growth, second-coarsest skin** | 461k | **196** |
-| **Same, with stabiliser hubs and drogue housing (used)** | 468k | **188** |
+| Same, smooth body with no dip | 463k | 214 |
+| **Same as the 196 N case, with stabiliser hubs and drogue housing (used)** | 468k | **188** |
 | Body alone, fast growth, same four skins | 43k–159k | 117, 117, 116, 115 |
 | Body alone, slow growth | 236k | 104 |
 | Body alone, separate two-dimensional solver set-up, three meshes | 15k, 33k, 70k | 100, 102, 103 |
@@ -106,17 +107,17 @@ angle of attack.
 
 - **The body costs far less than the area rule said:** 104 N including spill, against 191 N in doc 47. This is
   where nearly all of the difference comes from.
-- **Wing and tail waves do not cancel against the body.** Wing (+60 N) and tail (+31 N) run separately on the body add up
-  to exactly what they cost together (+91 N). Doc 47's 60% cancellation and its high body wave drag were two errors
-  that partly offset each other.
+- **The dip in the body works, but it does not cancel 60% of the drag.** A smooth body with the same nose, largest and tail
+  radii makes 11 N less drag on its own (91 against 102 N). With wing and tail added it makes 18 N more (214 against 196 N): the
+  wing and tail then cost 123 N instead of 92 N. The dip is worth about 18 N, so keep it.
+- **Wing and tail do not help each other.** Run separately on the present body they add +60 N and +31 N, which is what
+  they cost together (+91 N). Doc 47's 60% cancellation and its high body wave drag were two errors that partly offset each other.
 - **The drogue housing and hubs cost about 7 N in all, against 34 N in doc 47.** With them the pressure drag is 8 N lower, because the housing
   sits in the low pressure at stations 2200–2350 and fills it in; doc 41's area rule shows the same 7 N. This is not a mesh effect: ahead of
   station 2150 the two runs agree within 0.4 N over every stretch. The flat aft face of the housing is left out of the
   simulated figure and is counted once, as the 6.6 N base term, and its friction is the 7.9 N term.
 - **The tail closure is the place to look for more.** On the body alone, the stretch from 2.15 to 2.40 m makes about 44 N
   of drag, of which about 15 N is won back behind it. A gentler closure there would help.
-- **Removing the dip in the body would save only about 11 N** (91 N against 102 N on matching meshes), and the
-  smooth body tried does not leave room for the engine. The present shape is good enough to keep.
 
 ## 6. Next steps
 
