@@ -75,6 +75,8 @@ strip(a, 2313, 2600, 34, 1, "#f1c9d0")
 for pad in il.PADS:
     strip(a, 1000 * (pad["x"] - pad["half_len"]), 1000 * (pad["x"] + pad["half_len"]), 1000 * pad["height"], -1, INK, True)
 box(a, -315, 100, 55, 63, INK)
+k = il.SKID_BAY
+box(a, 1000 * k["x0"], 1000 * k["x1"], -ro - 2 - 1000 * k["depth"], -ro - 2, FILL["drive"])
 a.add_patch(Polygon(tail(C["fin"]["area"], C["fin"]["height"], C["fin_x"], BODY.radius(2.12)), fc=FILL["wing"], ec=INK, lw=.8))
 for x, lab, dy in ((1000 * G["full_cg"], "CG full", -150), (1000 * G["empty_cg"], "CG empty", -190), (1000 * NP, "Neutral point (Mach 0.9)", -150)):
     a.plot([x, x], [-100, dy + 14], color=INK, lw=1)
@@ -82,7 +84,7 @@ for x, lab, dy in ((1000 * G["full_cg"], "CG full", -150), (1000 * G["empty_cg"]
 for x, z, t, tx, tz in ((130, 47, f"Ballast {C['ballast_kg']:.1f} kg", 130, 150), (580, 60, "Pumps", 460, 150), (760, 70, "Avionics, batteries", 720, 185),
                         (1010, 70, "Fuel 3.5 L", 985, 150), (1195, 70, "Tail servos, 3", 1195, 185), (1455, 60, "Engine 419 mm", 1430, 150),
                         (1600, 100, "Rod fairing", 1640, 185), (1950, 45, "Afterburner envelope 925 mm", 1880, 150), (2460, 80, "Drogue", 2480, 150),
-                        (-200, 59, "Static boom", -200, 120), (975, -100, "Belly pad", 830, -150), (1750, -100, "Belly pad", 1850, -150),
+                        (-200, 59, "Static boom", -200, 120), (825, -97, "Front pad", 700, -150), (1050, -75, "Front skid", 940, -150), (1750, -100, "Belly pad", 1850, -150),
                         (2530, -58, "Tail shoe", 2530, -130), (300, -20, "Intake duct 88 mm", 330, -150)):
     a.annotate(t, (x, z), (tx, tz), ha="center", fontsize=9, color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=.8))
 a.set_ylim(-205, 285); a.set_title("Side view", loc="left", fontsize=11, color=INK)

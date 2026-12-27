@@ -63,10 +63,11 @@ HUB = dict(width=0.026, height=0.022, half_len=0.160, spindle=0.010, bearing_spa
 DROGUE = dict(width=0.032, height=0.034, x0=2.200, x1=2.600, bay=(2.350, 2.596), end=0.75)
 # Belly pads (doc 51) as low faired strips, and a tail shoe because the landing
 # attitude puts the tail down first (tools/airframe_loads.py). x is mid-pad.
-# The front pad is the shoe of a skid that swings down for landing: about 100 mm of
-# damped travel (doc 51), stowed in the 54 deg gap the tank leaves under the duct.
-SKID_BAY = dict(x0=0.892, x1=1.146, width=0.044, depth=0.040)
-PADS = (dict(x=0.975, width=0.040, height=0.008, half_len=0.12, kg=0.45),
+# A front skid swings down for landing: pivot at the front of its bay, shoe trailing
+# at about 1115 mm, about 100 mm of damped travel (doc 51). It stows flush in the
+# 54 deg gap the tank leaves under the duct; the fixed front pad sits ahead of it.
+SKID_BAY = dict(x0=0.892, x1=1.146, width=0.044, depth=0.040, kg=0.45, x=0.98)
+PADS = (dict(x=0.825, width=0.040, height=0.008, half_len=0.06, kg=0.10),
         dict(x=1.750, width=0.040, height=0.008, half_len=0.12, kg=0.25),
         dict(x=2.530, width=0.030, height=0.008, half_len=0.07, kg=0.10))
 SERVO = dict(length=0.0404, thick=0.0201, height=0.0381, kg=0.070, stall_nm=7.35)
@@ -89,7 +90,7 @@ def candidate():
         lip_d=0.082, duct_d=0.088, face_d=0.115, duct_wall=0.0006,
         skin=0.0010, engine_gap=0.0055, joint_gap=0.010,
         box_x=1.195, box_w=0.080, tank_len=0.264, tank_sector=0.85, fuel_kg=2.84,
-        pump_x=0.58, avionics_x=0.76, autopilot_x=0.80, ballast_x=0.13, ballast_kg=2.61, gear_kg=0.0,
+        pump_x=0.58, avionics_x=0.76, autopilot_x=0.80, ballast_x=0.13, ballast_kg=2.54, gear_kg=0.0,
         stab_x=2.43, stab=dict(area=0.038, semi=0.188),
         fin_x=2.15, fin=dict(area=0.031, height=0.179), rudder_frac=0.20)
 
@@ -440,6 +441,7 @@ def mass_rows(c):
         "avionics and batteries": (1.10, c["avionics_x"], 0.05, 0.010),
         # fallback only (doc 51); the main case takes off from a ground cradle
         "landing gear": (c["gear_kg"], s["box_front"] - 0.10, 0.10, 0.020),
+        "front landing skid": (SKID_BAY["kg"], SKID_BAY["x"], 0.10, 0.030),
         "belly pads and tail shoe": (sum(p["kg"] for p in PADS), sum(p["kg"] * p["x"] for p in PADS) / sum(p["kg"] for p in PADS), 0.08, 0.030),
         "misc": (0.30, s["box_front"], 0.05, 0.050),
         "ballast": (c["ballast_kg"], c["ballast_x"], 0.0, 0.0),
