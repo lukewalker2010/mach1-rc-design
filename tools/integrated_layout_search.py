@@ -1,4 +1,4 @@
-"""Shape and sizing search behind tools/integrated_layout.py (doc 39 tables).
+"""Shape and sizing search behind tools/integrated_layout.py (doc 41 tables).
 
 For given length, closure length and tail area it finds the body with least
 wave plus friction drag that still clears every packaged item, then sizes tank,
@@ -13,7 +13,7 @@ import math
 
 import numpy as np
 from scipy.interpolate import CubicSpline
-from scipy.optimize import minimize
+from scipy.optimize import nnls
 
 if __package__:
     from . import integrated_layout as il
@@ -32,6 +32,9 @@ def min_radius(c, x):
     r = il.duct_ro(c, x) + skin + 0.002 if x < s["engine_front"] else 0.05
     if abs(x - c["avionics_x"]) <= 0.13:
         r = max(r, il.duct_ro(c, 1.0) + skin + 0.038)
+    if abs(x - c["autopilot_x"]) <= 0.05:
+        a = il.AUTOPILOT
+        r = max(r, math.hypot(a["width"] / 2, il.duct_ro(c, 1.0) + a["pad"] + a["height"]) + skin + 0.0004)
     if s["tank_front"] - 0.03 <= x <= s["engine_front"]:
         r = max(r, 0.0905)
     if s["engine_front"] - 0.03 <= x <= s["engine_aft"] + 0.03:
@@ -48,11 +51,7 @@ def best_body(c):
     lo = np.array([min_radius(c, x) for x in xs])
     lo[0], lo[-1] = c["lip_d"] / 2 + 0.0008, il.AB["exit_od"] / 2 + 0.0052
     lo = math.pi * lo ** 2
-    st, fn = c["stab"], c["fin"]
-    ext = np.array([
-        2 * il.panel_cut(x, s["root_le"], 0.075, il.B / 2, il.WING_ROOT_CHORD_M, il.WING_TIP_CHORD_M, il.SWEEP, il.TC)
-        + 2 * il.tail_cut(x, st["area"] / 2, st["semi"], c["stab_x"], 0.06)
-        + il.tail_cut(x, fn["area"], fn["height"], c["fin_x"], 0.05) for x in grid])
+    ext = np.array([il.appendage_area(c, x) for x in grid])
     a = 2 / math.pi * np.sin(np.outer(K, TM)) / (L / 2 * np.sin(TM)) @ np.diff(np.eye(N + 1), axis=0)
     a = np.sqrt(math.pi / 4 * K)[:, None] * a
     xe, xa, bo = s["engine_front"], s["engine_aft"], L - il.AB["cone"]
@@ -64,25 +63,33 @@ def best_body(c):
     q, r0, pl = a @ spline(np.clip(grid, 0, L)), a @ ext, spline(xs)
     fr = 0.0027 / 0.085 * L / len(xs) * pl.sum(0)  # friction, linearised at 85 mm
 
-    def cost(z):
-        r = q @ z + r0
-        return 1e3 * (r @ r + fr @ z), 1e3 * (2 * q.T @ r + fr)
-
-    best = None
-    for start in (0.024, 0.028, 0.030):
-        z0 = np.interp(kx, xs, np.maximum(lo, start))
-        z0[0], z0[-1] = lo[0], lo[-1]
-        r = minimize(cost, z0, jac=True, method="SLSQP",
-                     bounds=[(lo[0], lo[0])] + [(.005, .036)] * (len(kx) - 2) + [(lo[-1], lo[-1])],
-                     constraints=[dict(type="ineq", fun=lambda z: 100 * (pl[1:-1] @ z - lo[1:-1]),
-                                       jac=lambda z: 100 * pl[1:-1])],
-                     options=dict(maxiter=300, ftol=1e-7))
-        feasible = (pl[1:-1] @ r.x - lo[1:-1]).min() > -1e-5
-        if feasible and (best is None or r.fun < best.fun):
-            best = r
-    if best is None:
+    # Part of the wing and tail wave drag does not cancel, so the body must also be
+    # good alone. Convex problem: min z'Mz + g'z, ends fixed, clearances linear.
+    k = il.CANCEL
+    m, g = q.T @ q, 2 * k * q.T @ r0 + fr
+    ends, mid = [0, len(kx) - 1], np.arange(1, len(kx) - 1)
+    z_end = np.array([lo[0], lo[-1]])
+    mm = m[np.ix_(mid, mid)]
+    gg = g[mid] + 2 * m[np.ix_(mid, ends)] @ z_end
+    con, rhs = pl[1:-1][:, mid], lo[1:-1] - pl[1:-1][:, ends] @ z_end
+    # Lawson-Hanson least-distance form, solved exactly by non-negative least squares
+    root = np.linalg.cholesky(2 * mm).T
+    back = np.linalg.inv(root)
+    centre = -back @ (back.T @ gg)
+    e, h = con @ back, rhs - con @ centre
+    scale = np.abs(h).max()
+    a_ld = np.vstack([e.T, h / scale])
+    f = np.zeros(len(a_ld))
+    f[-1] = 1.0
+    u, _ = nnls(a_ld, f, maxiter=5000)
+    res = a_ld @ u - f
+    if abs(res[-1]) < 1e-12:
         raise RuntimeError("no feasible body")
-    return [(float(x), float(math.sqrt(v / math.pi))) for x, v in zip(kx, best.x)]
+    z = np.empty(len(kx))
+    z[ends], z[mid] = z_end, back @ (-res[:-1] / res[-1] * scale) + centre
+    if (pl[1:-1] @ z - lo[1:-1]).min() < -1e-5 or z.min() <= 0:
+        raise RuntimeError("no feasible body")
+    return [(float(x), float(math.sqrt(v / math.pi))) for x, v in zip(kx, z)]
 
 
 def bisect(lo, hi, too_small, n=14):
@@ -107,9 +114,10 @@ def touchdown(start_kg, area, clmax=1.0):
     return 1.15 * math.sqrt(2 * m * 9.81 / (il.isa_density(1500) * area * clmax))
 
 
-def size(length=2.60, closure=0.250, stab=0.038, hot_kg=None, wing=0.14, gear_kg=1.10):
+def size(length=2.60, closure=0.250, stab=0.038, hot_kg=None, wing=0.14, gear_kg=0.0, fin_back=0.45,
+         engine_kg=None):
     """wing scales the 18 s3.2 planform at constant shape; wing mass goes with area."""
-    keep, saved = dict(il.AB), {k: getattr(il, k) for k in WING_KEYS + ("S_W",)}
+    keep, engine, saved = dict(il.AB), il.ENGINE["mass"], {k: getattr(il, k) for k in WING_KEYS + ("S_W",)}
     try:
         il.S_W = wing
         for k in WING_KEYS:
@@ -117,9 +125,12 @@ def size(length=2.60, closure=0.250, stab=0.038, hot_kg=None, wing=0.14, gear_kg
         il.AB.update(length=0.675 + closure, cone=closure)
         if hot_kg is not None:
             il.AB["hot_kg"] = hot_kg
+        il.ENGINE["mass"] = engine_kg or engine
         c = il.candidate()
+        if gear_kg:
+            c["tank_sector"] = 0.55  # the wheels need the space under the duct
         c.update(length=length, gear_kg=gear_kg, stab=dict(area=stab, semi=0.12 * math.sqrt(stab / 0.01543)),
-                 stab_x=length - .17, fin_x=length - .19)
+                 stab_x=length - .17, fin_x=length - fin_back)
         c["box_x"] = il.stations(c)["engine_front"] - .011 - c["box_w"] / 2
         for _ in range(3):
             c["knots"] = best_body(c)
@@ -144,6 +155,7 @@ def size(length=2.60, closure=0.250, stab=0.038, hot_kg=None, wing=0.14, gear_kg
     finally:
         il.AB.clear()
         il.AB.update(keep)
+        il.ENGINE["mass"] = engine
         for k, v in saved.items():
             setattr(il, k, v)
 
@@ -164,13 +176,14 @@ def main():
         show(f"closure {1000 * v:.0f} mm", closure=v)
     for v in (2.3, 2.5, 2.6, 2.7, 2.8, 3.0):
         show(f"length {v:.2f} m", length=v)
-    for v in (.0154, .025, .038, .050):
+    for v in (.025, .038, .045, .055):
         show(f"stabilator {v:.4f} m2", stab=v)
     for v in (1.5, 2.0, 2.5):
         show(f"afterburner hot section {v:.1f} kg", hot_kg=v)
     for v in (.14, .16, .18, .20):
         show(f"wing area {v:.2f} m2", wing=v)
-    show("no wheels (cradle and skids)", gear_kg=0.0)
+    show("fallback with wheels", gear_kg=1.10)
+    show("P550-PRO-GH engine, 4.90 kg", engine_kg=4.90)
 
 
 if __name__ == "__main__":

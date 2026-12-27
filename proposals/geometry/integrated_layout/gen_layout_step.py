@@ -72,6 +72,24 @@ def sector(x0, x1, r_in, r_of_x, half_deg):
             .rotate((0, 0, 0), (1, 0, 0), -half_deg))
 
 
+def outside(x0, x1, height, width, angle, n=12, half=None):
+    """Faired strip on the skin from x0 to x1, `width` across, turned `angle` deg
+    from +Z about the body axis. `half` gives a parabolic pad; else constant height."""
+    xs = grid(x0, x1, n)
+    low = [(x * MM, BODY.radius(x) * MM + 0.3) for x in xs]
+    lift = lambda x: height * (1 - ((2 * x - x0 - x1) / (x1 - x0)) ** 2) if half else height
+    top = [(x * MM, BODY.radius(x) * MM + 0.4 + lift(x) * MM) for x in xs]
+    return (cq.Workplane("XZ").polyline(low + top[::-1]).close().extrude(width / 2 * MM, both=True)
+            .rotate((0, 0, 0), (1, 0, 0), angle))
+
+
+def box_on_duct(x, d, angle, lift=0.0):
+    """Flat box standing on the duct, height radial, turned `angle` deg from +Z."""
+    z0 = il.duct_ro(C, 1.0) + d.get("pad", 0.001) + lift
+    return (cq.Workplane("XY").box(d["length"] * MM, d["width"] * MM, d["height"] * MM, centered=(True, True, False))
+            .translate((x * MM, 0, z0 * MM)).rotate((0, 0, 0), (1, 0, 0), angle))
+
+
 def section_wire(x_le, chord, y, z, tc):
     n = 16
     up = [(x_le + chord * i / n, y, z + 2 * tc * chord * (i / n) * (1 - i / n)) for i in range(n + 1)]
@@ -102,9 +120,16 @@ def build():
     p["fuel tank"] = sector(S["tank_front"], S["tank_aft"], ro + 0.005,
                             lambda x: BODY.radius(x) - C["skin"] - 0.005, 180 * C["tank_sector"])
     a = C["avionics_x"]
-    p["avionics and battery bay"] = sector(a - 0.06, a + 0.06, ro + 0.001,
-                                           lambda x: ro + 0.038, 75)
-    p["nose ballast"] = tube(102, 147, (il.duct_ro(C, 0.147) + 0.0003) * MM, 51.0)  # 1.83 kg at 17.6 g/cc
+    p["autopilot stack"] = box_on_duct(C["autopilot_x"], il.AUTOPILOT, 0)
+    p["6S pack"] = box_on_duct(a, il.PACK_6S, 100)
+    p["2S packs, receiver, converters"] = sector(a - 0.055, a + 0.055, ro + 0.002, lambda x: ro + 0.030, 40).rotate(
+        (0, 0, 0), (1, 0, 0), -110)
+    p["afterburner pump and fuel system bay"] = sector(C["pump_x"] - 0.06, C["pump_x"] + 0.06, ro + 0.002,
+                                                       lambda x: ro + 0.028, 120)
+    p["nose ballast"] = tube(100, 162, (il.duct_ro(C, 0.162) + 0.0003) * MM, 51.5)  # 2.67 kg at 17.6 g/cc
+    servo = dict(length=il.SERVO["length"], width=il.SERVO["thick"], height=il.SERVO["height"])
+    for name, ang in (("rudder servo", 0), ("stabilator servo left", 90), ("stabilator servo right", -90)):
+        p[name] = box_on_duct(C["box_x"], servo, ang)
     z = il.box_z(C)
     h = 0.003
     p["wing spar box, straight through"] = cq.Workplane("XY").box(
@@ -114,23 +139,36 @@ def build():
     for side in (1, -1):
         p[f"wing panel {'right' if side > 0 else 'left'}"] = panel(
             S["root_le"] + y0 * math.tan(il.SWEEP), side * y0, side * il.B / 2, ch(y0), ch(il.B / 2), il.SWEEP, il.TC, z)
-    # wheels: 80 mm dia x 30 mm, flat under the duct, either side of the centreline
-    wz = -(ro + 0.0005 + 0.015)
-    p["main wheel, stowed"] = (cq.Workplane("XY").circle(40).extrude(30)
-                               .translate((0.93 * MM, 0, (wz - 0.015) * MM)))
-    p["second wheel, stowed"] = p["main wheel, stowed"].translate((90, 0, 0))
+    # rod fairings run to the fin on top and to the hubs at the sides
+    hx, hub, rod, dr = il.hinge_x(C), il.HUB, il.SPINE, il.DROGUE
     st, fn = C["stab"], C["fin"]
     for name, area, height, xm, tc in (("stabilator", st["area"] / 2, st["semi"], C["stab_x"], 0.06),
                                        ("dorsal fin", fn["area"], fn["height"], C["fin_x"], 0.05)):
         c0 = 2 * area / (height * (1 + il.TAIL_TAPER))
         le = xm - 0.25 * area / height - 0.45 * height * math.tan(il.TAIL_SWEEP)
+        if name == "dorsal fin":
+            p["rudder rod fairing"] = outside(rod["x0"], le - 0.001, rod["height"], rod["width"], 0)
         rb = max(BODY.radius(min(max(x, 0), C["length"])) for x in grid(le, min(le + c0, C["length"]), 10)) + 0.0005
+        if name == "stabilator":  # the exposed panel starts outboard of the hub
+            rb = max(rb, max(BODY.radius(x) for x in grid(max(le, hx - hub["half_len"]), hx, 10)) + hub["width"] + 0.001)
         s = panel(le, rb, rb + height, c0, il.TAIL_TAPER * c0, il.TAIL_SWEEP, tc, 0)
         if name == "stabilator":
             p["stabilator right"] = s
             p["stabilator left"] = s.mirror("XZ")
         else:
             p[name] = s.rotate((0, 0, 0), (1, 0, 0), 90)
+            tail = le + c0 + 0.045  # behind the fin root, clear of the swept tip
+            p["drogue housing"] = outside(tail, dr["x1"], dr["height"], dr["width"], 0)
+    for side, ang in (("left", 90), ("right", -90)):
+        p[f"stabilator rod fairing {side}"] = outside(rod["x0"], hx - hub["half_len"] - 0.001, rod["height"], rod["width"], ang)
+        p[f"stabilator hub {side}"] = outside(hx - hub["half_len"], min(hx + hub["half_len"], C["length"]),
+                                              hub["width"], hub["height"], ang, half=True)
+    for pad, name in zip(il.PADS, ("front belly pad", "rear belly pad", "tail shoe")):
+        p[name] = outside(pad["x"] - pad["half_len"], pad["x"] + pad["half_len"], pad["height"], pad["width"], 180, half=True)
+    b = il.BOOM
+    zb = (BODY.radius(0.0) + b["od"] / 2 + 0.0135) * MM  # clears the swelling nose skin
+    p["static boom"] = (cq.Workplane("YZ").workplane(offset=-b["ahead"] * MM).center(0, zb)
+                        .circle(b["od"] / 2 * MM).extrude((b["ahead"] + 0.10) * MM))
     return p
 
 

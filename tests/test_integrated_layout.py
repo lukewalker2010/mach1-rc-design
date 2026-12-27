@@ -3,6 +3,7 @@ import csv
 import math
 import unittest
 
+from tools import airframe_loads as al
 from tools import integrated_layout as il
 from tools import wing_stiffness as ws
 
@@ -76,6 +77,38 @@ class CandidateTests(unittest.TestCase):
         with (il.OUT_DIR / "body_stations.csv").open() as f:
             rows = list(csv.reader(f))[1:]
         self.assertEqual([[str(v) for v in r] for r in il.station_rows()], rows)
+
+
+    def test_drag_range_brackets_the_reported_value(self):
+        d = self.r["drag"][1.05]
+        self.assertLess(d["total_full_cancel"], d["total"])
+        self.assertLess(d["total"], d["total_no_cancel"])
+
+    def test_main_case_has_no_wheels_and_fallback_checks_wheel_space(self):
+        self.assertNotIn("landing gear", self.r["rows"])
+        c = il.candidate()
+        c["gear_kg"] = 1.1
+        self.assertIn("80x30 mm wheel stowed beside duct", il.fits(c, il.Body(c["knots"])))
+
+
+class LoadsTests(unittest.TestCase):
+    def test_spindle_rod_and_servo_margins(self):
+        d = al.tail_drive(il.candidate())
+        self.assertGreater(d["servo_stall_ratio"], 2.0)
+        self.assertGreater(d["rod_buckling_ratio"], 1.5)
+        self.assertAlmostEqual(d["root_moment_nm"] / d["bearing_n"], il.HUB["bearing_span"])
+
+    def test_fuselage_stress_below_buckling(self):
+        for v in al.fuselage_bending(il.candidate()).values():
+            self.assertLess(v["ult_mpa"], v["buckling_mpa"])
+
+    def test_tail_touches_before_belly_at_landing_attitude(self):
+        g = al.ground_attitude(il.candidate())
+        self.assertLess(g["tail_strike_deg"], g["alpha_deg"])
+
+    def test_boom_mode_against_hand_value(self):
+        # 8/6 mm tube, EI 16.5 N m2, 0.0352 + 0.0476 kg/m, 0.315 m
+        self.assertAlmostEqual(al.boom_mode(), 0.5596 * (16.49 / (0.0828 * 0.315 ** 4)) ** 0.5, delta=1.0)
 
 
 class StiffnessTests(unittest.TestCase):
