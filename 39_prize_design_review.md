@@ -26,8 +26,8 @@ bore of 110 mm or more. Dry flight is worth revisiting only if a new body shape 
 smaller intake recover well over 100 N.
 
 At the documented 13.6 kg the mass limit is not a constraint: 11.4 kg is spare.
-**Update 2026-12-27:** that no longer holds for the layout proposed in PR 4,
-awaiting Luke's decision. It starts at about 23 kg; doc 41 has the current figure. That leaves only about 2 kg. Landing gear, a larger fin and more fuel then need a mass budget.
+**Update 2026-12-27:** that no longer holds for the layout in 41, now the
+baseline. It starts at about 23 kg; doc 41 has the current figure. That leaves only about 2 kg. Landing gear, a larger fin and more fuel then need a mass budget.
 
 ## 2. Compliance with the published terms
 
@@ -41,7 +41,7 @@ Source: [boomsupersonic.com/prize](https://boomsupersonic.com/prize), read 2026-
 | Air-breathing, liquid fuel, no oxidizer | Meets | Turbojet on Jet A1. Afterburning is not mentioned in the terms |
 | Nothing separates in flight | **Breaks the rule** | Dolly released after climb-out; drogue weak link and jettison (F2) |
 | Takes off and stops under own control and power | **Unclear** | Ground launch aids are not addressed (F2) |
-| ≤ 25 kg with fuel and landing gear | Meets on paper | 13.6 kg documented; about 23 kg in the layout proposed in PR 4; doc 41 has the current figure. Nothing weighed |
+| ≤ 25 kg with fuel and landing gear | Meets on paper | 13.6 kg documented; about 23 kg in the baseline layout (41). Nothing weighed |
 | Two flights, one day, headings 180° ± 10° | Not shown | Turnaround allowed; needs landing without damage (F7) |
 | No major component replaced between flights | Not shown | Flight computer counts as major. Afterburner parts are not listed; a consumable liner is a question for Boom if it is kept |
 | Human command and immediate abort | Not shown | Abort path unbuilt; RC loss holds the afterburner on for up to 1.5 s (16) |

@@ -371,11 +371,11 @@ def torque_per_span(lift_per_len, q, chord_m, x_ac_c, x_sc_c, cm):
 # --------------------------------------------------------------------------
 def main():
     try:
-        from design_checks import mass_rows, mass_state
+        from design_checks import legacy_mass_rows, mass_state
     except ImportError:
-        from .design_checks import mass_rows, mass_state
+        from .design_checks import legacy_mass_rows, mass_state
 
-    rows = mass_rows()
+    rows = legacy_mass_rows()
     full = mass_state(rows)
     empty = mass_state(rows, 0.0)
 
@@ -443,7 +443,7 @@ def main():
     print("  cap-area screening only; release needs sourced allowables + proof test.")
 
     print("\nR06 RECOVERY (CL/stall as input-CLmax functions)")
-    print(f"  masses: full {full['mass_kg']:.2f} kg, empty {empty['mass_kg']:.2f} kg (18 sect.3.4)")
+    print(f"  masses: full {full['mass_kg']:.2f} kg, empty {empty['mass_kg']:.2f} kg (superseded 13.6 kg table; current mass is in 18 sect.3.4)")
     for mass, name in ((full["mass_kg"], "FULL"), (empty["mass_kg"], "EMPTY")):
         for v in (38.0, 30.0, 70.0):
             print(f"  {name:>5} CL_req @ {v:4.1f} m/s = {required_cl(mass, v):5.3f}")

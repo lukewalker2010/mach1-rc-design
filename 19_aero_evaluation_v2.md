@@ -1,5 +1,7 @@
 # Aerodynamic Evaluation v2 — Preliminary Model
 
+> **2026-12-27:** this analyses the earlier 13.6 kg aircraft. The baseline is now [41](41_integrated_layout.md), in [18](18_program_requirements.md). For drag use [49](49_transonic_simulation.md).
+
 **Revised:** 2026-09-16 · **Owner:** E1 · **Status:** aerodynamic closure UNVERIFIED.
 **Authority:** 18 §2/§3 contracts. This replaces the prior “closure verified”
 interpretation, not the mission requirements. See 25 R03/R05/R06/R14.

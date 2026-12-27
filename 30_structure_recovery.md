@@ -1,5 +1,7 @@
 # Structure, recovery and aeroelastic screening
 
+> **2026-12-27:** this analyses the earlier 13.6 kg aircraft. The baseline is now [41](41_integrated_layout.md), in [18](18_program_requirements.md). Loads at 23.07 kg are in [20](20_structural_analysis_v2.md).
+
 **2026-09-16 · baseline `9db2fd0` · R04/R06/R14 OPEN.**
 Analysis implementation reviewed; no strength, recovery or flutter clearance.
 Sources: 18 §§3.2–3.4, §5.4; INTERFACES §3; legacy 08 parameters explicitly

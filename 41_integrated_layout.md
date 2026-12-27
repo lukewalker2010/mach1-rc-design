@@ -1,6 +1,7 @@
 # 41. Integrated airframe layout (R01–R05 together)
 
-**2026-12-27 · PROPOSED. No controlled value is changed. R01–R05 stay open.**
+**2026-12-27 · BASELINE, approved by Luke. Not released for manufacture. R01–R05 stay open.**
+The controlled values are in [18](18_program_requirements.md) and [INTERFACES](INTERFACES.md). "Now" and "present" below mean the design before this change.
 Numbers: `tools/integrated_layout.py`. Trade table: `tools/integrated_layout_search.py`.
 Tail drive, bending and landing attitude: `tools/airframe_loads.py`.
 CAD and drawing: `proposals/geometry/integrated_layout/`. Wing stiffness: [40](40_wing_stiffness.md).
@@ -16,7 +17,7 @@ CG target from 975 mm to 1215 mm, and starts at about **23.1 kg, not 13.6 kg**.
 
 **At Mach 1.05 the propulsion work estimates 650 N of thrust. The better drag estimate, an airflow
 simulation, is 510 N (455 to 589).** An older area-rule estimate is 585 N (533 to 664). Neither
-drag nor thrust has been measured. Both drags are above the 430 N contract.
+drag nor thrust has been measured. The drag contract is now 590 N; the former 430 N was not reachable.
 
 | Share of varied cases that reach Mach 1.05 | Simulated drag | Area-rule drag |
 |---|---|---|
@@ -40,11 +41,11 @@ This document's own area-rule figure is 524 N. It is used to compare shapes, not
 | Moving the engine and afterburner aft of the box | Dry CG goes to 1145 mm. Holding 995 mm then takes 2.1 kg more nose ballast, on the old, too-light mass table. |
 | The ventral fin is 0.0089 m². | The model gives negative yaw stiffness, −0.16 per rad: the aircraft would swap ends. This was not in R01–R16. |
 
-## Proposed layout
+## The layout
 
 Stations in mm from the intake lip.
 
-| Item | Now | Proposed |
+| Item | Before | New baseline |
 |---|---|---|
 | Body | 2600 long, 185 max diameter, 172 waist | 2600 long, **193 max diameter**, no pinch; table in `body_stations.csv` |
 | Intake lip (inside) | 105 | **80**, at the nose |
@@ -106,7 +107,7 @@ balance, free play and flutter with real servos are not checked.
 | Trim at landing | Tail lift coefficient 0.21 for wing 1.0 |
 | Avionics heights | Autopilot fits only on the [mini carrier](https://www.getfpv.com/new-arrivals-1/cubepilot-cube-mini-carrier-board.html) with the [Cube](https://docs.px4.io/v1.13/en/flight_controller/cubepilot_cube_orange), stacked height 40.1 mm. 6S pack has about 4 mm to spare |
 | Landing attitude | **Tail first.** 10° nose up needed, tail touches at 1.8° (below) |
-| Drag at Mach 1.05, 3048 m | **Fail** against 430 N |
+| Drag at Mach 1.05, 3048 m | See below; contract is 590 N at Mach 1.05 |
 
 The CG failure is a weighing problem. One kilogram at the ballast station moves
 the CG 56 mm, so the stacked error needs about ±1 kg of ballast adjustment
@@ -280,13 +281,14 @@ and nose gear are not modelled, and the set in doc 51 is rated to 17 kg.
 7. **Fuel lines pass the avionics bay.** They need a continuous sleeve with an outside drain.
 8. **Control authority in roll, and flutter with free play**, are not checked.
 
-## Interface changes this would need
+## Interface changes made
 
-None is made. Under INTERFACES §4 these need Luke's approval.
+Approved by Luke on 2026-12-27 and applied to 18 and INTERFACES.
 
 | Interface | Change |
 |---|---|
 | 18 §3.1 | Max diameter 193 mm; new body table; no waist |
+| 18 §2.3 | Thrust at least 650 N and drag at most 590 N, both at Mach 1.05, instead of 450 N and 430 N |
 | 18 §3.4, §6 | New mass table; CG target 1215 ± 20 mm |
 | I-01 | Engine 1196–1615 mm; real mount pattern from JetCat |
 | I-02 | Lip 80 mm at station 0, duct 88 mm |
@@ -294,7 +296,7 @@ None is made. Under INTERFACES §4 these need Luke's approval.
 | I-04 | Spar 1105–1185 mm, one piece, 51 mm below the axis |
 | I-05 | Stabilator 0.038 m² at 2430 mm; dorsal fin and rudder added; servos at 1105–1185 mm |
 | I-06, I-07 | Tank 819–1100 mm; avionics 685–810 mm |
-| I-09, I-10, I-11 | Cradle, front skid, pad, tail shoe and drogue as above, after the landing decision |
+| I-09, I-10, I-11 | Cradle, front skid, pads, tail shoe and drogue as above. The cradle needs Boom's ruling |
 
 ## Evidence that would close it
 

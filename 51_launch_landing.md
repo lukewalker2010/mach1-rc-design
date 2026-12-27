@@ -145,7 +145,7 @@ the drogue. Leave it out only after tests on the actual surface show friction of
 least 0.25 and a stall speed no higher than assumed here. At 0.20 the abort
 overruns the site. This is a safety trade for Luke to decide.
 
-## Interface changes proposed for review (none made)
+## Interface changes (applied 2026-12-27)
 
 - **I-09:** replace latch points with cradle pads ahead of and behind all CGs.
 - **I-10:** two skids, one clearly ahead of all CGs and one behind.

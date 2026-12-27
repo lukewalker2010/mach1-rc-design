@@ -1,5 +1,8 @@
 # Thrust Stand Design (AB Bench Qualification Rig)
 
+> **2026-12-27:** the 4× M3 / 45 mm bolt circle used here had no supplier source and is no longer controlled.
+> Get the P550 mounting drawing from JetCat before making the stand adapter.
+
 **Doc:** 24 — Thrust stand build package for the afterburner bench program
 **Author:** E2 (Propulsion/Afterburner) with E3 (M&V)
 **Date:** 2026-08-07

@@ -1,5 +1,8 @@
 # Systems & Measurement/Verification Design v2
 
+> **2026-12-27:** this analyses the earlier 13.6 kg aircraft. The baseline is now [41](41_integrated_layout.md), in [18](18_program_requirements.md). 
+> Tank, avionics and boom positions below are superseded by INTERFACES I-06 and I-07.
+
 > **2026-12-27:** candidate answers to the open power and Mach items are in [50](50_power_architecture.md) and [52](52_mach_measurement.md).
 
 **Revised:** 2026-09-16 · **Owner:** E3 · **Status:** development layout, NOT RELEASED.

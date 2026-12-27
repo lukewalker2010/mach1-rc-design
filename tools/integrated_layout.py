@@ -1,4 +1,5 @@
-"""Integrated airframe layout screen (R01-R05 together). PROPOSED, not released.
+"""Integrated airframe layout screen (R01-R05 together). Source of the 18 §3 baseline since
+2026-12-27; an estimate, not released for manufacture.
 
 One parameter set drives body shape, intake, engine, afterburner, tank, wing
 box, tail, masses, CG, neutral point, yaw stability and a drag estimate, so a

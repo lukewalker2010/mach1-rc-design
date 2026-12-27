@@ -1,7 +1,7 @@
 # 110 mm Afterburner Candidate (R07 / R08)
 
-**2026-12-27 · E2 support · PROPOSED beside the baseline. Not released for manufacture
-or a hot run.** I-03 and the baseline CAD (36) are unchanged. Follows the proposal in 45.
+**2026-12-27 · E2 support · BASELINE burner since Luke approved layout 41. Not released for manufacture
+or a hot run.** I-03 follows it. The CAD in 36 is the old 80 mm unit. Follows the proposal in 45.
 
 ```sh
 python3 tools/ab_candidate.py                                    # sizing

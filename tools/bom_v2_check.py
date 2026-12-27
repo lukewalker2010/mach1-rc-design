@@ -3,15 +3,16 @@
 
 Author: E3 (Systems/M&V). Committed per AGENTS.md sec 4.4 (analysis changes
 must ship the script that produced the number).
+CG section uses the superseded 13.6 kg table, as doc 22 does; see 18 S3.4 for the current one.
 All inputs trace to 18_program_requirements.md / 15 / 16 / 17 / 09.
 """
 import math
 
 if __package__:
-    from .design_checks import mass_rows
+    from .design_checks import legacy_mass_rows
     from .power_budget import estimate
 else:
-    from design_checks import mass_rows
+    from design_checks import legacy_mass_rows
     from power_budget import estimate
 
 # ---------------------------------------------------------------------------
@@ -160,7 +161,7 @@ print(f"18 sec 5.2 group subtotal (TAT+loggers+FPV+ballast+pump+BEC/etc): ${grou
 # ---------------------------------------------------------------------------
 # 2. CG excursion (18 sec 3.4 mass table) - full -> empty fuel
 # ---------------------------------------------------------------------------
-rows = mass_rows()
+rows = legacy_mass_rows()
 M = sum(r[1] for r in rows)
 mom = sum(r[1] * r[2] for r in rows)
 _, m_fuel, x_fuel = next(row for row in rows if row[0].startswith("Fuel ("))

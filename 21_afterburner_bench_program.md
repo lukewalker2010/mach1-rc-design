@@ -1,5 +1,9 @@
 # Afterburner Bench Test Program (Development Draft)
 
+> **2026-12-27:** this analyses the earlier 13.6 kg aircraft. The baseline is now [41](41_integrated_layout.md), in [18](18_program_requirements.md). 
+> It also tests the old 80 mm burner against a 450 N contract. The contract is now 650 N at Mach 1.05, and
+> the stand plan for the 110 mm burner is in [46](46_afterburner_candidate.md) §8. The rig safety rules here still apply.
+
 **Doc:** 21 — Afterburner bench qualification package
 **Author:** E2 (Propulsion/Afterburner)
 **Date:** 2026-08-06

@@ -10,6 +10,9 @@ unclosed structure/recovery and incompatible measurement/DAQ assumptions.
 Earlier “build-ready” and “closure verified” statements are superseded by 25.
 Passing software checks do not constitute aircraft qualification.
 
+**2026-12-27:** the baseline is now the 23.07 kg layout in [41](41_integrated_layout.md), with a 110 mm
+afterburner. Docs 19, 21–23, 29–31, 37 and 38 analyse the earlier 13.6 kg aircraft.
+
 ## Start here
 
 | Document | Purpose |
@@ -50,13 +53,13 @@ Passing software checks do not constitute aircraft qualification.
 | [54 — Systems parts and actions](54_systems_bom_and_actions.md) | Changes to 22, questions for Boom, test order |
 | [55 — Front landing skid](55_front_landing_skid.md) | Friction-hinge skid candidate, landing loads, drop test; untested |
 | [34 — Bench software](34_bench_software.md) | Implemented event ingestion, force-domain calibration, static screening and concurrent-log checking |
-| [49 — Transonic flow simulation](49_transonic_simulation.md) | Inviscid 3-D run of the proposed layout (41): about 510 N drag at Mach 1.05 (455–589) against 650 N estimated thrust; not test data, no friction on wing or tail |
+| [49 — Transonic flow simulation](49_transonic_simulation.md) | Inviscid 3-D run of the baseline layout (41): about 510 N drag at Mach 1.05 (455–589) against 650 N estimated thrust; not test data, no friction on wing or tail |
 | [35 — Rig/manufacturing](35_manufacturing_rig.md) | Bolt/beam/anchor equilibrium and evidence-record integrity validation |
 | [36 — AB CAD repair](36_afterburner_cad_repair.md) | STEP import defects repaired; all parts and assembly now single solids, z = 0–385 mm |
 | [37 — Wing box-spar candidate](37_box_spar_candidate.md) | Fit-first 50%-chord closed box, sized caps and contained front/rear rib DXFs; laminate and joint qualification open |
 | [38 — Stabilator candidate](38_stabilator_candidate.md) | Tapered 2.5→1.4 mm spar plus external clevis removes tip breakout and bearing pockets; strength/flutter open |
 | [40 — Wing stiffness](40_wing_stiffness.md) | Hollow spar caps buckle; flutter screen needs about 0.8 mm ±45° wing skins |
-| [41 — Integrated airframe layout](41_integrated_layout.md) | Proposed layout that fits the real 419 mm engine; mass, CG, stability, drag, tail drive and CAD from one model; interface approval needed |
+| [41 — Integrated airframe layout](41_integrated_layout.md) | **Baseline since 2026-12-27.** Fits the real 419 mm engine; mass, CG, stability, drag, tail drive and CAD from one model |
 
 ## Geometry and manufacture
 

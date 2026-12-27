@@ -28,6 +28,10 @@ class Check:
     source: str
 
 
+CG_MIN_M, CG_MAX_M = 1.195, 1.235  # 18 §3.4: 1.215 +/- 0.020 m
+TOUCHDOWN_M_S, FIELD_RHO, LANDING_FUEL_KG = 60.0, 1.058, 0.3  # 18 §5.4, field at 1500 m
+
+
 def mass_rows(root=ROOT):
     """Read the authoritative component rows directly from 18 §3.4.
 
@@ -43,12 +47,28 @@ def mass_rows(root=ROOT):
             continue
         if cells[0] == "Component" or cells[0].startswith(("---", "**Total")):
             continue
-        mass, station = float(cells[1]), float(cells[2])
-        if not all(math.isfinite(x) for x in (mass, station)) or mass <= 0 or not 0 <= station <= 2.6:
-            raise ValueError(f"invalid mass row: {cells[0]}")
-        rows.append((cells[0], mass, station))
-    if len(rows) != 12 or len({r[0] for r in rows}) != 12:
-        raise ValueError("expected 12 unique component rows in 18 §3.4; review parser after table changes")
+        rows.append((cells[0], float(cells[1]), float(cells[2])))
+    return _checked(rows, 23)
+
+
+def legacy_mass_rows(root=ROOT):
+    """The 13.6 kg table 18 §3.4 held until 2026-12-27.
+
+    Docs 20-23 and 29-31 analyse that aircraft; their tools keep using it so
+    that their published numbers stay reproducible. Not the current baseline.
+    """
+    with (root / "proposals/mass/baseline_v2_mass_rows.csv").open(newline="", encoding="utf-8") as stream:
+        rows = [(r["component"], float(r["mass_kg"]), float(r["station_m"])) for r in csv.DictReader(stream)]
+    return _checked(rows, 12)
+
+
+def _checked(rows, count):
+    for name, mass, station in rows:
+        # the static boom sits ahead of the intake lip, which is station 0
+        if not all(math.isfinite(x) for x in (mass, station)) or mass <= 0 or not -0.35 <= station <= 2.6:
+            raise ValueError(f"invalid mass row: {name}")
+    if len(rows) != count or len({r[0] for r in rows}) != count:
+        raise ValueError(f"expected {count} unique component rows; review parser after table changes")
     if sum(name.startswith("Fuel (") for name, _, _ in rows) != 1:
         raise ValueError("expected exactly one fuel row")
     return rows
@@ -152,8 +172,8 @@ def evaluate(root=ROOT):
     rows = mass_rows(root)
     for fraction, name in [(1, "FULL"), (0, "EMPTY")]:
         state = mass_state(rows, fraction)
-        add(f"CG-{name}", 0.955 <= state["cg_m"] <= 0.995, state["cg_m"],
-            "0.955 <= CG <= 0.995 m", "18 §3.4 component rows; AGENTS §2")
+        add(f"CG-{name}", CG_MIN_M <= state["cg_m"] <= CG_MAX_M, state["cg_m"],
+            f"{CG_MIN_M} <= CG <= {CG_MAX_M} m", "18 §3.4 component rows; AGENTS §2")
     full = mass_state(rows)
     add("MTOW", full["mass_kg"] <= 25, full["mass_kg"], "mass <= 25 kg", "18 §1 C1")
 
@@ -204,15 +224,21 @@ def evaluate(root=ROOT):
         raise ValueError("expected 51 interior mould stations")
     add("FUSE-CONTINUITY", min(radii) > 0, min(radii), "all interior radii > 0 mm",
         "fuselage_manufacturing/01_mould_coordinates.md §1.5")
+    with (root / "proposals/geometry/integrated_layout/body_stations.csv").open(newline="") as stream:
+        controlled = max(float(r["outer_radius_mm"]) for r in csv.DictReader(stream))
+    add("FUSE-MOULD-SIZE", abs(max(radii) - controlled) <= 0.5, max(radii),
+        f"mould max radius within 0.5 mm of the controlled {controlled:.1f} mm",
+        "fuselage_manufacturing/01_mould_coordinates.md §1.5; 18 §3.1 body table")
 
     for mach in (1.0, 1.1):
         impact = 69700 * (pitot_ratio(mach) - 1)
         add(f"PITOT-M{mach:.1f}", impact <= 3447, impact, "qc <= 3447 Pa (23 specified range)",
             "23 §1; 18 §2.1 static 69700 Pa; tools/airdata.py")
-    cl_landing = full["mass_kg"] * 9.81 / (0.5 * 1.225 * 30**2 * 0.14)
+    landing_kg = mass_state(rows, 0)["mass_kg"] + LANDING_FUEL_KG
+    cl_landing = landing_kg * 9.81 / (0.5 * FIELD_RHO * TOUCHDOWN_M_S**2 * 0.14)
     add("LANDING-LIFT", cl_landing <= 0.8, cl_landing,
         "required CL <= 0.8 (screening assumption, NOT measured CLmax)",
-        "18 §5.4 speed 30 m/s, §3.2 area; sea-level density 1.225 kg/m³")
+        "18 §5.4 touchdown 60 m/s and 1500 m field, §3.2 area; landing with 0.3 kg fuel")
     return checks
 
 

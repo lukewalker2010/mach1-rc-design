@@ -1,5 +1,8 @@
 # Mach 1 RC — Bill of Materials v2 (Development Allowance)
 
+> **2026-12-27:** this analyses the earlier 13.6 kg aircraft. The baseline is now [41](41_integrated_layout.md), in [18](18_program_requirements.md). 
+> Intake, tank, ballast, drogue, tail servos, burner and power lines all need revising before any purchase.
+
 > **2026-12-27:** proposed part changes, and a warning on the engine price, are in [54](54_systems_bom_and_actions.md).
 
 **Author:** E3 (Systems/M&V), 2026-08-06

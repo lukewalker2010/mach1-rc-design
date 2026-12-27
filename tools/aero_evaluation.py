@@ -73,7 +73,7 @@ for alt in [3048, 3658]:
               f"{d['D_base']:6.1f} {d['D_excr']:6.1f} {d['D_ind']:6.1f} {d['D_total']:7.1f}")
 print()
 d = drag(1.05, 3048)
-print(f"M1.05/10kft model drag = {d['D_total']:.0f} N  (contract <=430; physical closure UNVERIFIED)")
+print(f"M1.05/10kft model drag = {d['D_total']:.0f} N  (old 13.6 kg body, old contract <=430; current drag is in doc 49)")
 d = drag(1.10, 3048)
 print(f"M1.10/10kft model drag = {d['D_total']:.0f} N  (matched flight thrust and model uncertainty UNVERIFIED)")
 d = drag(1.05, 3658)

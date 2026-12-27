@@ -1,5 +1,8 @@
 # Wing Manufacturing Package — Index
 
+> **2026-12-27:** this wing package predates the baseline layout in [41](../41_integrated_layout.md) and must be
+> redrawn from [18](../18_program_requirements.md) §3 before any tooling or cutting.
+
 > **2026-09-16: NOT RELEASED FOR CUTTING.** The current DXFs fail spar-hole
 > containment at R1–R5; the CSV/generator root convention conflicts with the
 > authoritative wing area. The 3.5% sine-section/rod/layup reference data below
