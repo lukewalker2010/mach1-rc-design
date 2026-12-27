@@ -5,12 +5,6 @@
 principal-agent consistency review. Findings and full closure criteria remain
 in [25](25_readiness_review.md).
 
-## 2026-12-27 transonic simulation (R07)
-
-- **R07 drag simulated, still open.** Doc 49 runs the proposed layout (41) in SU2 and puts Mach 1.05 drag at
-  about 510 N (455–589) against doc 47's 650 N thrust. Two NACA/NASA tunnel cases check the solver. It remains an
-  estimate: no friction on wing or tail, zero lift, no flight or stand data.
-
 ## 2026-11-08 progress (CAD and closure inputs)
 
 - **AB CAD repaired and import-validated.** All five parts and the assembly are
@@ -153,6 +147,12 @@ manufacturer engine voltage range. `design_checks.py --strict` still returns 1
 for original physical design failures; `release_records_check.py --json` returns
 1 for empty records. CI distinguishes those expected incomplete screens from
 malformed-input/tool failures.
+
+## 2026-12-27 transonic simulation (R07)
+
+- **R07 drag simulated, still open.** Doc 49 runs the proposed layout (41) in SU2 and puts Mach 1.05 drag at
+  about 510 N (455–589) against doc 47's 650 N thrust. Two NACA/NASA tunnel cases check the solver. It remains an
+  estimate: no friction on wing or tail, zero lift, no flight or stand data.
 
 **Verification run 2026-11-13:** 199 tests pass on `main` at `57e57b0`
 (`python3 -m unittest discover -s tests`); the `Engineering checks` workflow is

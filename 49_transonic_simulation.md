@@ -1,6 +1,7 @@
 # 49. Transonic flow simulation of the integrated layout (R07)
 
 **2026-12-27 · SIMULATION and ESTIMATE, not test data. No controlled value is changed. R07 stays open.**
+Stabiliser 5% and fin 4% thick, as in the layout tool.
 Scripts, solver patch and all run results: [`proposals/cfd`](proposals/cfd/README.md). The shape is the layout of
 doc 41 at commit 47a41a1 (PR 4). Thrust and the friction terms are doc 47's (PR 6, commit 2d0b36c).
 
@@ -13,8 +14,9 @@ At Mach 1.05 and 3048 m, wings level, burner at 1700 K behind the 88 mm throat:
 | Doc 47, area rule, 60% cancellation | 585 (533–664) | 650 | +64 |
 | **This document** | **510 N** (455–589) | 650 | **+140** |
 
-**The simulation says the drag is lower than doc 47 assumed, and that thrust exceeds drag at Mach 1.05 even at the
-high end of the range.** The range is judgement built from the checks in §3 and §4. It is not a probability.
+**The simulation says the drag is lower than doc 47 assumed. Best-guess thrust exceeds drag over the whole range.** That does
+not hold for a weak engine: with losses sampled, doc 47's median thrust is about 586 N, just under the high end. Doc 47's rerun
+with this drag closes in 94% of draws at 1700 K, assuming the burner works. The range is judgement built from the checks in §3 and §4. It is not a probability.
 
 ## 2. How the total is built
 
@@ -37,7 +39,6 @@ back as suction on the nose, which the simulation also contains. All drags are t
 Friction uses doc 47's 169.6 N for the body, which includes a 10% allowance for a rough surface. The
 simulation with friction gave 144–152 N for a smooth body, and doc 41's formula gives 154 N. Base drag
 from that run is 16 N, against the 20 N kept here.
-
 
 ## 3. Does the solver get known cases right?
 
@@ -119,7 +120,6 @@ angle of attack.
 
 ## 6. Next steps
 
-1. Doc 47 should rerun its odds with this pressure drag in place of its wave, junction and spill terms.
-2. Run `proposals/cfd/run_bigger.sh` on a 32-core machine for the finer mesh, then a run with friction on the whole
+1. Run `proposals/cfd/run_bigger.sh` on a 32-core machine for the finer mesh, then a run with friction on the whole
    aircraft. The second needs a different mesher.
-3. Compare with measured flight drag as soon as there is any.
+2. Compare with measured flight drag as soon as there is any.
