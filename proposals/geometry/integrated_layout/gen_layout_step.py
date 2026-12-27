@@ -83,6 +83,15 @@ def outside(x0, x1, height, width, angle, n=12, half=None):
             .rotate((0, 0, 0), (1, 0, 0), angle))
 
 
+def inside(x0, x1, gap, height, width, angle, n=16):
+    """Strip that follows the inner skin at `gap`, `height` deep, `width` across."""
+    xs = grid(x0, x1, n)
+    r = [(BODY.radius(x) - C["skin"] - gap) * MM for x in xs]
+    pts = [(x * MM, v) for x, v in zip(xs, r)] + [(x * MM, v - height * MM) for x, v in list(zip(xs, r))[::-1]]
+    return (cq.Workplane("XZ").polyline(pts).close().extrude(width / 2 * MM, both=True)
+            .rotate((0, 0, 0), (1, 0, 0), angle))
+
+
 def box_on_duct(x, d, angle, lift=0.0):
     """Flat box standing on the duct, height radial, turned `angle` deg from +Z."""
     z0 = il.duct_ro(C, 1.0) + d.get("pad", 0.001) + lift
@@ -126,7 +135,7 @@ def build():
         (0, 0, 0), (1, 0, 0), -110)
     p["afterburner pump and fuel system bay"] = sector(C["pump_x"] - 0.06, C["pump_x"] + 0.06, ro + 0.002,
                                                        lambda x: ro + 0.028, 120)
-    p["nose ballast"] = tube(100, 162, (il.duct_ro(C, 0.162) + 0.0003) * MM, 51.5)  # 2.67 kg at 17.6 g/cc
+    p["nose ballast"] = tube(105, 176, (il.duct_ro(C, 0.176) + 0.0003) * MM, 51.2)  # 2.9 kg at 17.6 g/cc
     servo = dict(length=il.SERVO["length"], width=il.SERVO["thick"], height=il.SERVO["height"])
     for name, ang in (("rudder servo", 0), ("stabilator servo left", 90), ("stabilator servo right", -90)):
         p[name] = box_on_duct(C["box_x"], servo, ang)
@@ -139,7 +148,7 @@ def build():
     for side in (1, -1):
         p[f"wing panel {'right' if side > 0 else 'left'}"] = panel(
             S["root_le"] + y0 * math.tan(il.SWEEP), side * y0, side * il.B / 2, ch(y0), ch(il.B / 2), il.SWEEP, il.TC, z)
-    # rod fairings run to the fin on top and to the hubs at the sides
+    # rods lie in the ring round the afterburner, with blisters only beside the engine
     hx, hub, rod, dr = il.hinge_x(C), il.HUB, il.SPINE, il.DROGUE
     st, fn = C["stab"], C["fin"]
     for name, area, height, xm, tc in (("stabilator", st["area"] / 2, st["semi"], C["stab_x"], 0.06),
@@ -147,7 +156,8 @@ def build():
         c0 = 2 * area / (height * (1 + il.TAIL_TAPER))
         le = xm - 0.25 * area / height - 0.45 * height * math.tan(il.TAIL_SWEEP)
         if name == "dorsal fin":
-            p["rudder rod fairing"] = outside(rod["x0"], le - 0.001, rod["height"], rod["width"], 0)
+            p["rudder rod"] = inside(S["ab_front"] + 0.03, C["fin_x"], 0.0015, 0.006, 0.006, 0)
+            p["rudder rod blister"] = outside(rod["x0"], rod["x1"], rod["height"], rod["width"], 0, half=True)
         rb = max(BODY.radius(min(max(x, 0), C["length"])) for x in grid(le, min(le + c0, C["length"]), 10)) + 0.0005
         if name == "stabilator":  # the exposed panel starts outboard of the hub
             rb = max(rb, max(BODY.radius(x) for x in grid(max(le, hx - hub["half_len"]), hx, 10)) + hub["width"] + 0.001)
@@ -160,7 +170,9 @@ def build():
             tail = le + c0 + 0.045  # behind the fin root, clear of the swept tip
             p["drogue housing"] = outside(tail, dr["x1"], dr["height"], dr["width"], 0)
     for side, ang in (("left", 90), ("right", -90)):
-        p[f"stabilator rod fairing {side}"] = outside(rod["x0"], hx - hub["half_len"] - 0.001, rod["height"], rod["width"], ang)
+        p[f"stabilator rod {side}"] = inside(S["ab_front"] + 0.03, hx - hub["half_len"], 0.0015, 0.006, 0.006, ang)
+        p[f"stabilator rod blister {side}"] = outside(rod["x0"], rod["x1"], rod["height"], rod["width"], ang, half=True)
+        p[f"stabilator hub inner boss {side}"] = inside(hx - 0.015, hx + 0.015, 0.0020, hub["sunk"] - 0.0020, hub["height"], ang)
         p[f"stabilator hub {side}"] = outside(hx - hub["half_len"], min(hx + hub["half_len"], C["length"]),
                                               hub["width"], hub["height"], ang, half=True)
     for pad, name in zip(il.PADS, ("front belly pad", "rear belly pad", "tail shoe")):

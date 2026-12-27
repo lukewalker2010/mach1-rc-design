@@ -30,7 +30,7 @@ def tail_drive(c):
     mac = il.stab_mac(c)
     # lift centre 0.25c subsonic, 0.45c supersonic; spindle at 0.35c
     hinge = 0.10 * mac * load
-    arm = st["semi"] * (1 + 2 * il.TAIL_TAPER) / (3 * (1 + il.TAIL_TAPER)) + il.HUB["width"] / 2
+    arm = st["semi"] * (1 + 2 * il.TAIL_TAPER) / (3 * (1 + il.TAIL_TAPER)) + (il.HUB["width"] + il.HUB["sunk"]) / 2
     root = load * arm
     d = il.HUB["spindle"]
     od, idia = ROD["od"], ROD["od"] - 2 * ROD["wall"]
@@ -40,9 +40,10 @@ def tail_drive(c):
     twist = E_TI * area / length * ROD["horn"] ** 2           # N m/rad at the tail
     kg = 0.10 * st["area"] / 0.01543 / 2
     polar = kg * (0.29 * mac) ** 2                            # near-uniform plate plus offset, ASSUMED
-    # titanium rod against CFRP then titanium skin, 50 K warmer than at rigging
+    # titanium rod 150 K warmer beside the burner (doc 46 blanket near 535 K), 50 K warmer
+    # beside the engine; carbon skin forward, titanium skin 50 K warmer aft. ASSUMED
     split = il.stations(c)["ab_front"] - c["box_x"]
-    growth = 50 * (A_TI * length - A_CFRP * split - A_TI * (length - split))
+    growth = A_TI * (50 * split + 150 * (length - split)) - 50 * (A_CFRP * split + A_TI * (length - split))
     return dict(side_load_n=load, hinge_nm=hinge, servo_stall_ratio=il.SERVO["stall_nm"] / hinge,
                 root_moment_nm=root, spindle_ult_mpa=ULT * root * 32 / (math.pi * d ** 3) / 1e6,
                 bearing_n=root / il.HUB["bearing_span"], rod_force_n=force,

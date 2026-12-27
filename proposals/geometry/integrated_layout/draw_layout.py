@@ -54,9 +54,9 @@ a.add_patch(Polygon([(1000 * S["tank_front"], ro + 5), (1000 * S["tank_aft"], ro
 box(a, 1000 * C["avionics_x"] - 60, 1000 * C["avionics_x"] + 65, ro + 1, ro + 41, FILL["avionics"])
 box(a, 1000 * C["pump_x"] - 60, 1000 * C["pump_x"] + 60, ro + 2, ro + 28, "#7fb0e6")
 for s in (1, -1):
-    box(a, 100, 162, s * 43, s * 51, FILL["ballast"])
+    box(a, 105, 176, s * 43, s * 51, FILL["ballast"])
     a.add_patch(Polygon([(1000 * S["tank_front"], -ro - 5), (1000 * S["tank_aft"], -ro - 5), (1000 * S["tank_aft"], -top[1] * .9), (1000 * S["tank_front"], -top[0] * .9)], fc=FILL["tank"], ec=INK, lw=.8, alpha=.6)) if s > 0 else None
-box(a, 1155, 1235, 1000 * il.box_z(C) - 3, 1000 * il.box_z(C) + 3, "#17457f")
+box(a, 1000 * S["box_front"], 1000 * S["box_aft"], 1000 * il.box_z(C) - 3, 1000 * il.box_z(C) + 3, "#17457f")
 skin = lambda x: 1000 * BODY.radius(x / 1000)
 hx, hub = 1000 * il.hinge_x(C), il.HUB
 
@@ -69,8 +69,11 @@ def strip(ax, x0, x1, h, sign, color, pad=False):
                          fc=color, ec=INK, lw=.7, zorder=3))
 
 
-box(a, 1175, 1215, ro + 1, ro + 39, FILL["drive"])
-strip(a, 1150, 2030, 9, 1, FILL["drive"])
+box(a, 1000 * C["box_x"] - 20, 1000 * C["box_x"] + 20, ro + 1, ro + 39, FILL["drive"])
+X0, X1, H = 1000 * il.SPINE["x0"], 1000 * il.SPINE["x1"], 1000 * il.SPINE["height"]
+rodx = [1655 + i * 20 for i in range(30)]
+strip(a, X0, X1, H, 1, FILL["drive"], True)
+a.plot(rodx[:25], [skin(x) - 5 for x in rodx[:25]], color=FILL["drive"], lw=2.4)
 strip(a, 2313, 2600, 34, 1, "#f1c9d0")
 for pad in il.PADS:
     strip(a, 1000 * (pad["x"] - pad["half_len"]), 1000 * (pad["x"] + pad["half_len"]), 1000 * pad["height"], -1, INK, True)
@@ -82,9 +85,9 @@ for x, lab, dy in ((1000 * G["full_cg"], "CG full", -150), (1000 * G["empty_cg"]
     a.plot([x, x], [-100, dy + 14], color=INK, lw=1)
     a.text(x + (8 if "full" not in lab else -8), dy, f"{lab} {x:.0f}", ha="left" if "full" not in lab else "right", fontsize=9, color=INK)
 for x, z, t, tx, tz in ((130, 47, f"Ballast {C['ballast_kg']:.1f} kg", 130, 150), (580, 60, "Pumps", 460, 150), (760, 70, "Avionics, batteries", 720, 185),
-                        (1010, 70, "Fuel 3.5 L", 985, 150), (1195, 70, "Tail servos, 3", 1195, 185), (1455, 60, "Engine 419 mm", 1430, 150),
-                        (1600, 100, "Rod fairing", 1640, 185), (1950, 45, "Afterburner envelope 925 mm", 1880, 150), (2460, 80, "Drogue", 2480, 150),
-                        (-200, 59, "Static boom", -200, 120), (825, -97, "Front pad", 700, -150), (1050, -75, "Front skid", 940, -150), (1750, -100, "Belly pad", 1850, -150),
+                        (960, 70, "Fuel 3.7 L", 935, 150), (1145, 70, "Tail servos, 3", 1150, 185), (1405, 60, "Engine 419 mm", 1390, 150),
+                        (1700, 90, "Control rod", 1690, 185), (1950, 45, "Afterburner envelope 975 mm", 1880, 150), (2460, 80, "Drogue", 2480, 150),
+                        (-200, 59, "Static boom", -200, 120), (775, -92, "Front pad", 640, -150), (960, -75, "Front skid", 860, -150), (1750, -100, "Belly pad", 1850, -150),
                         (2530, -58, "Tail shoe", 2530, -130), (300, -20, "Intake duct 88 mm", 330, -150)):
     a.annotate(t, (x, z), (tx, tz), ha="center", fontsize=9, color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=.8))
 a.set_ylim(-205, 285); a.set_title("Side view", loc="left", fontsize=11, color=INK)
@@ -92,12 +95,13 @@ ch = lambda y: il.WING_ROOT_CHORD_M + (il.WING_TIP_CHORD_M - il.WING_ROOT_CHORD_
 for s in (1, -1):
     y0, y1, t = .078, il.B / 2, math.tan(il.SWEEP)
     b.add_patch(Polygon([(1000 * x, s * 1000 * y) for x, y in ((S["root_le"] + y0 * t, y0), (S["root_le"] + y1 * t, y1), (S["root_le"] + y1 * t + ch(y1), y1), (S["root_le"] + y0 * t + ch(y0), y0))], fc=FILL["wing"], ec=INK, lw=.8, zorder=0))
-    b.add_patch(Polygon([(x, s * z) for x, z in tail(C["stab"]["area"] / 2, C["stab"]["semi"], C["stab_x"], .0976)], fc=FILL["wing"], ec=INK, lw=.8))
+    b.add_patch(Polygon([(x, s * z) for x, z in tail(C["stab"]["area"] / 2, C["stab"]["semi"], C["stab_x"], .0880)], fc=FILL["wing"], ec=INK, lw=.8))
 for s in (1, -1):
-    strip(b, 1150, hx - 160, 9, s, FILL["drive"])
+    strip(b, X0, X1, H, s, FILL["drive"], True)
+    b.plot(rodx, [s * (skin(x) - 5) for x in rodx], color=FILL["drive"], lw=2.4)
     strip(b, hx - 160, min(hx + 160, 2600), 1000 * hub["width"], s, FILL["drive"], True)
-    box(b, 1175, 1215, s * (ro + 1), s * (ro + 39), FILL["drive"], zorder=4)
-box(b, 1155, 1235, -95, 95, "#17457f", alpha=.85)
+    box(b, 1000 * C["box_x"] - 20, 1000 * C["box_x"] + 20, s * (ro + 1), s * (ro + 39), FILL["drive"], zorder=4)
+box(b, 1000 * S["box_front"], 1000 * S["box_aft"], -95, 95, "#17457f", alpha=.85)
 b.annotate("Spar runs straight through,\nunder the duct and ahead of the engine", (1190, 60), (820, 300), fontsize=9, color=INK, ha="center", arrowprops=dict(arrowstyle="-", color=MUTED, lw=.8))
 b.set_ylim(-490, 490); b.set_title("Plan view", loc="left", fontsize=11, color=INK); b.set_xlabel("Fuselage station, mm from intake lip")
 fig.tight_layout()

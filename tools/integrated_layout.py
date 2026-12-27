@@ -39,10 +39,11 @@ GAMMA, R_AIR = 1.4, 287.05
 ENGINE = dict(length=0.419, od=0.175, od_gl_gh=0.1786, mass=5.40, w_static=0.93)
 # Baseline unit (18 s3.4, 36) for comparison: 385 mm long, 100 mm rings, 0.83 kg.
 # Envelope agreed with the propulsion workstream (PR 3, docs 44-45): 125 mm
-# diffuser + 550 mm burner + 250 mm nozzle and closure; 127 mm over the blanket plus 3 mm
-# of ventilated space each side; 92 mm outside at the nozzle; fixed 88 mm throat;
+# diffuser + 550 mm burner + 300 mm nozzle and closure; 127 mm over the blanket plus 3 mm
+# of ventilated space each side; 94 mm outside at the nozzle; fixed 88 mm throat
+# (90 mm ring as the stand-test alternative, doc 47);
 # hot section 2.5 kg from its CAD, pump and valves 0.6 kg placed forward.
-AB = dict(length=0.925, cone=0.250, clear_od=0.133, exit_od=0.092, throat=0.088,
+AB = dict(length=0.975, cone=0.300, clear_od=0.133, exit_od=0.094, throat=0.088,
           hot_kg=2.50, cold_kg=0.60)
 PIPE_KG_M = 1.55  # 100 mm x 0.5 mm stainless pipe plus blanket, ASSUMED
 
@@ -55,21 +56,22 @@ RHO_CFRP = 1550.0  # kg/m3, ASSUMED generic carbon/epoxy laminate
 
 
 # --- Tail drive (doc 41) ------------------------------------------------------
-# Servos sit in the cool bay above the wing spar. Three rods run aft outside the
-# metal tail skin in low ventilated fairings: one each side to a stabilator hub,
-# one on top to the rudder. The drogue lies behind the fin. PROPOSED.
-SPINE = dict(width=0.012, height=0.009, x0=1.150)
-HUB = dict(width=0.026, height=0.022, half_len=0.160, spindle=0.010, bearing_span=0.018)
+# Servos sit in the cool bay above the wing spar. Three 5 mm rods run aft, one each
+# side to a stabilator hub and one on top to the rudder. They use the free ring
+# around the afterburner; only beside the engine do they need shallow blisters.
+# Hubs are sunk into the ring the nozzle closure leaves. PROPOSED.
+SPINE = dict(width=0.012, height=0.0045, x0=1.140, x1=1.680, ring=0.009)
+HUB = dict(width=0.020, sunk=0.006, height=0.022, half_len=0.160, spindle=0.010, bearing_span=0.018)
 DROGUE = dict(width=0.032, height=0.034, x0=2.200, x1=2.600, bay=(2.350, 2.596), end=0.75)
-# Belly pads (doc 51) as low faired strips, and a tail shoe because the landing
+# Belly pads (doc 51) as inset wear plates 3 mm proud, and a tail shoe because the landing
 # attitude puts the tail down first (tools/airframe_loads.py). x is mid-pad.
 # A front skid swings down for landing: pivot at the front of its bay, shoe trailing
-# at about 1115 mm, about 100 mm of damped travel (doc 51). It stows flush in the
+# at about 1065 mm, about 100 mm of damped travel (doc 51). It stows flush in the
 # 54 deg gap the tank leaves under the duct; the fixed front pad sits ahead of it.
-SKID_BAY = dict(x0=0.892, x1=1.146, width=0.044, depth=0.040, kg=0.45, x=0.98)
-PADS = (dict(x=0.825, width=0.040, height=0.008, half_len=0.06, kg=0.10),
-        dict(x=1.750, width=0.040, height=0.008, half_len=0.12, kg=0.25),
-        dict(x=2.530, width=0.030, height=0.008, half_len=0.07, kg=0.10))
+SKID_BAY = dict(x0=0.842, x1=1.096, width=0.044, depth=0.040, kg=0.45, x=0.93)
+PADS = (dict(x=0.775, width=0.040, height=0.003, half_len=0.06, kg=0.10),
+        dict(x=1.750, width=0.040, height=0.003, half_len=0.12, kg=0.25),
+        dict(x=2.530, width=0.030, height=0.003, half_len=0.07, kg=0.10))
 SERVO = dict(length=0.0404, thick=0.0201, height=0.0381, kg=0.070, stall_nm=7.35)
 # PX4 docs: Cube 38.25 x 38.25 x 22.3 mm, standard carrier 94.5 x 44.3 x 17.3 mm.
 # getfpv: mini carrier 47.5 x 38.5 x 17.8 mm. Heights are added: worst stack.
@@ -82,17 +84,17 @@ def candidate():
     """Selected layout. Replace values here; everything else follows."""
     return dict(
         name="integrated", length=2.60, pipe=0.0,
-        knots=[(0.000, 0.0418), (0.120, 0.0543), (0.240, 0.0624), (0.399, 0.0723), (0.568, 0.0815),
-               (0.748, 0.0895), (0.917, 0.0933), (1.106, 0.0962), (1.276, 0.0945),
-               (1.456, 0.0966), (1.685, 0.0943), (1.865, 0.0903), (2.045, 0.0847),
-               (2.198, 0.0774), (2.320, 0.0706), (2.430, 0.0596), (2.520, 0.0523),
-               (2.600, 0.0512)],
-        lip_d=0.082, duct_d=0.088, face_d=0.115, duct_wall=0.0006,
+        knots=[(0.000, 0.0408), (0.120, 0.0536), (0.240, 0.0623), (0.383, 0.0718), (0.545, 0.0812),
+               (0.718, 0.0893), (0.880, 0.0935), (1.056, 0.0961), (1.226, 0.0945),
+               (1.406, 0.0963), (1.635, 0.0943), (1.815, 0.0917), (1.995, 0.0878),
+               (2.148, 0.0823), (2.270, 0.0756), (2.396, 0.0635), (2.504, 0.0541),
+               (2.600, 0.0522)],
+        lip_d=0.080, duct_d=0.088, face_d=0.115, duct_wall=0.0006,
         skin=0.0010, engine_gap=0.0055, joint_gap=0.010,
-        box_x=1.195, box_w=0.080, tank_len=0.264, tank_sector=0.85, fuel_kg=2.84,
-        pump_x=0.58, avionics_x=0.76, autopilot_x=0.80, ballast_x=0.13, ballast_kg=2.54, gear_kg=0.0,
+        box_x=1.145, box_w=0.080, tank_len=0.281, tank_sector=0.85, fuel_kg=3.00,
+        pump_x=0.58, avionics_x=0.745, autopilot_x=0.785, ballast_x=0.13, ballast_kg=2.87, gear_kg=0.0,
         stab_x=2.43, stab=dict(area=0.038, semi=0.188),
-        fin_x=2.15, fin=dict(area=0.031, height=0.179), rudder_frac=0.20)
+        fin_x=2.15, fin=dict(area=0.029, height=0.173), rudder_frac=0.20)
 
 
 # --- Geometry -----------------------------------------------------------------
@@ -181,6 +183,13 @@ def duct_ro(c, x):
     return (c["lip_d"] + min(1.0, x / 0.35) * (c["duct_d"] - c["lip_d"])) / 2 + c["duct_wall"]
 
 
+def ab_radius(c, x):
+    """Outside of the afterburner envelope, ventilated space included."""
+    end = c["length"] - AB["cone"]
+    r0, r1 = AB["clear_od"] / 2, AB["exit_od"] / 2
+    return r0 + (r1 - r0) * min(1.0, max(0.0, (x - end) / 0.130))
+
+
 def fits(c, body):
     """Radial/axial clearances in mm; negative means interference."""
     s, out = stations(c), {}
@@ -209,6 +218,11 @@ def fits(c, body):
     half = math.pi * (1 - c["tank_sector"])
     out["landing skid bay, side to tank"] = (ro + 0.005) * math.sin(half) - SKID_BAY["width"] / 2
     out["landing skid bay, depth"] = min(inner(x) for x in (SKID_BAY["x0"], SKID_BAY["x1"])) - ro - 0.002 - SKID_BAY["depth"]
+    aft = [s["ab_front"] + 0.03 + (hinge_x(c) - HUB["half_len"] - s["ab_front"] - 0.03) * i / n for i in range(n + 1)]
+    out["control rods in ring round afterburner"] = min(inner(x) for x in aft) - AB["clear_od"] / 2 - SPINE["ring"]
+    hx = hinge_x(c)
+    out["stabilator hub sunk beside nozzle"] = min(
+        inner(x) - ab_radius(c, x) for x in (hx - 0.015, hx, hx + 0.015)) - HUB["sunk"] - 0.001
     out["wing box to engine front face, axial"] = s["engine_front"] - s["box_aft"] - 0.010
     # low wing: 6 mm box centred z_box below the axis, 3 mm to the duct, inside the skin
     z = box_z(c)
@@ -240,12 +254,10 @@ def fairing_area(c, x):
     """Cross-section of rod fairings, stabilator hubs and drogue housing at x."""
     aft = c["length"] - DROGUE["x1"]  # the housing moves with the tail
     side_end = hinge_x(c) + HUB["half_len"]
-    rod = SPINE["width"] * SPINE["height"]
-    a = rod * _bump(x, SPINE["x0"], c["length"], 0.10, 0.04, 1.0)
-    a += 2 * rod * _bump(x, SPINE["x0"], side_end, 0.10, 0.10, 0.0)
+    a = 3 * SPINE["width"] * SPINE["height"] * _bump(x, SPINE["x0"], SPINE["x1"], 0.10, 0.10, 0.0)
     a += 2 * math.pi / 4 * HUB["width"] * HUB["height"] * _bump(
         x, side_end - 2 * HUB["half_len"], side_end, HUB["half_len"], HUB["half_len"], 0.0)
-    return a + (DROGUE["width"] * DROGUE["height"] - rod) * _bump(
+    return a + DROGUE["width"] * DROGUE["height"] * _bump(
         x, DROGUE["x0"] + aft, DROGUE["x1"] + aft, 0.15, 0.04, DROGUE["end"])
 
 
@@ -383,8 +395,8 @@ def drag(c, mach=1.05, alt=3048):
     alone = lambda x: body.area(clamp(x))
     joined = q * wave_drag_area(lambda x: alone(x) + ext(x), L)
     separate = q * (wave_drag_area(alone, L) + wave_drag_area(ext, L))
-    # exposed perimeter of three rod fairings, two hubs, drogue housing and pads
-    wet = (3 * (SPINE["width"] + 2 * SPINE["height"]) * (L - SPINE["x0"])
+    # added surface: side walls only, since each fairing covers its own width of skin
+    wet = (3 * 2 * SPINE["height"] * (SPINE["x1"] - SPINE["x0"])
            + 2 * 2 * HUB["half_len"] * 0.7 * 2 * HUB["width"]
            + 2 * DROGUE["height"] * (DROGUE["x1"] - DROGUE["x0"])
            + sum(4 * p["height"] * p["half_len"] for p in PADS))
@@ -429,10 +441,10 @@ def mass_rows(c):
         "forward fuselage skin": (1.2 * 0.0007 * RHO_CFRP * _wetted(body, 0, s["ab_front"]), fwd_x, 0.12, 0.020),
         "aft metal skin": (1.2 * 0.0004 * 4430 * _wetted(body, s["ab_front"], c["length"]), aft_x, 0.12, 0.010),
         "frames and hatches": (0.55, 1.45, 0.15, 0.050),
-        # ASSUMED allowances: spindles, bearings, ring; three 5 mm Ti tubes, guides, fairing;
+        # ASSUMED allowances: spindles, bearings, ring; three 5 mm Ti tubes, guides, blisters;
         # canopy, riser and mechanical lock
         "stabilator hubs and frames": (0.24, hinge_x(c), 0.05, 0.010),
-        "rods and rod fairings": (0.30, (SPINE["x0"] + c["length"]) / 2, 0.10, 0.050),
+        "rods, guides and blisters": (0.22, (SPINE["x0"] + c["length"]) / 2, 0.10, 0.050),
         "tail servos and links": (3 * SERVO["kg"] + 0.05, c["box_x"], 0.02, 0.010),
         "drogue, riser and door lock": (0.17, sum(DROGUE["bay"]) / 2, 0.04, 0.010),
         "static boom": (BOOM["kg"], -BOOM["ahead"] / 2, 0.01, 0.010),

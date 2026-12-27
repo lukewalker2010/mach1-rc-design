@@ -41,6 +41,11 @@ def min_radius(c, x):
         r = max(r, il.ENGINE["od"] / 2 + c["engine_gap"] + skin + 0.0004)
     if s["ab_front"] - 0.02 <= x <= c["length"] - il.AB["cone"] + 0.02:
         r = max(r, il.AB["clear_od"] / 2 + skin + 0.0004)
+    hx = il.hinge_x(c)
+    if s["ab_front"] + 0.02 <= x <= hx - il.HUB["half_len"]:  # control rods
+        r = max(r, il.AB["clear_od"] / 2 + il.SPINE["ring"] + skin + 0.0004)
+    if abs(x - hx) <= 0.03:
+        r = max(r, il.ab_radius(c, hx - 0.015) + il.HUB["sunk"] + 0.001 + skin + 0.0004)
     return r
 
 
@@ -114,7 +119,7 @@ def touchdown(start_kg, area, clmax=1.0):
     return 1.15 * math.sqrt(2 * m * 9.81 / (il.isa_density(1500) * area * clmax))
 
 
-def size(length=2.60, closure=0.250, stab=0.038, hot_kg=None, wing=0.14, gear_kg=0.0, fin_back=0.45,
+def size(length=2.60, closure=0.300, stab=0.038, hot_kg=None, wing=0.14, gear_kg=0.0, fin_back=0.45,
          engine_kg=None):
     """wing scales the 18 s3.2 planform at constant shape; wing mass goes with area."""
     keep, engine, saved = dict(il.AB), il.ENGINE["mass"], {k: getattr(il, k) for k in WING_KEYS + ("S_W",)}
@@ -171,7 +176,7 @@ def show(label, **kw):
 
 
 def main():
-    print("M1.05, 3048 m, screening drag. Baseline case: 2.60 m, 250 mm closure, 0.038 m2 tail.")
+    print("M1.05, 3048 m, screening drag. Baseline case: 2.60 m, 300 mm closure, 0.038 m2 tail.")
     for v in (.155, .20, .25, .30, .35):
         show(f"closure {1000 * v:.0f} mm", closure=v)
     for v in (2.3, 2.5, 2.6, 2.7, 2.8, 3.0):
