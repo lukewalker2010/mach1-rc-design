@@ -2,6 +2,9 @@
 
 **2026-12-27 · E2 support · PROPOSED. Not a released design; I-03 is unchanged.**
 
+> **Taken further in 46 (PR 5).** The candidate there keeps the 110 mm bore but uses a **fixed 88 mm throat with
+> no moving nozzle**, and weighs about 3.1 kg installed. Read §3 below as the option that was considered first.
+
 ```sh
 python3 tools/ab_rematch.py
 ```

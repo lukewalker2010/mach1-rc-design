@@ -22,6 +22,7 @@ else:
 
 SNAPSHOT = Path(__file__).resolve().parents[1] / "proposals/propulsion/layout_snapshot.json"
 RHO_FUEL = .81          # kg/L, as 18 and 41
+PIPE_LOSS = .01   # total pressure lost in the straight tailpipe (46 sec 5)
 LIP = .24     # lip-slope allowance, x Sears-Haack: the same absolute amount as 44
 CANCEL = .60  # share of the area-rule cancellation assumed real; range .2-.95 (47 sec 2)
 
@@ -53,19 +54,27 @@ class Layout:
     drogue_base: float    # m2
 
 
-def load(case="layout", throat=.088, path=SNAPSHOT):
+def engine(e=None):
+    """Engine with the tailpipe friction added to the burner's cold loss."""
+    e = e or fp.Engine()
+    return fp.Engine(e.spec, replace(e.c, ab_cold_loss=e.c.ab_cold_loss + PIPE_LOSS))
+
+
+def load(case="layout", throat=.088, path=SNAPSHOT, modes=ar.N_MODES, points=ar.N_THETA):
     raw = json.loads(Path(path).read_text())
     c, step = raw["cases"][case], raw["step_m"]
     L, law = c["length"], smooth_table(c["radius_m"], step, c["length"])
     wing, fair = (smooth_table(c[k], step, L) for k in ("wing_tail_m2", "fairings_m2"))
     r_max = max(c["radius_m"])
     sh = ar.sears_haack(L, r_max)
-    alone = ar.wave_drag_area(lambda x: math.pi * law(x)**2, L) / sh
+
+    def wave(area):
+        return ar.wave_drag_area(area, L, points, modes) / sh
+    alone = wave(lambda x: math.pi * law(x)**2)
     af = fp.Airframe(length=L, radius=r_max, tail_radius=c["radius_m"][-1], nozzle_d=throat,
                      scoop_flow=.033, law=law, wave_shape=alone + LIP,
                      **{k: c[k] for k in ("wing_s", "wing_s_exposed", "wing_mac", "wing_span", "tail_s", "tail_mac", "mass", "inlet_d")})
-    return Layout(af, alone, ar.wave_drag_area(fair, L) / sh,
-                  ar.wave_drag_area(lambda x: math.pi * law(x)**2 + wing(x) + fair(x), L) / sh,
+    return Layout(af, alone, wave(fair), wave(lambda x: math.pi * law(x)**2 + wing(x) + fair(x)),
                   c["fairing_wet_m2"], c["drogue_base_m2"])
 
 
@@ -121,6 +130,7 @@ def monte_carlo(lay, n, T7=1700., dT=0.0, seed=1, gate=(.95, 1.0, 1.02, 1.05), c
     rng, X, T, D = random.Random(seed), [], [], []
     for _ in range(n):
         e, d, dT7 = fp.sample(rng, fp.P550)
+        e = engine(e)
         c = rng.triangular(.2, .95, CANCEL)
         c = c if cancel is None else cancel
         r = [excess(e, lay, d, M, T7=T7 + dT7, dT=dT, cancel=c) for M in gate]
@@ -200,7 +210,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--samples", type=int, default=600)
     n = ap.parse_args(argv).samples
-    e, lay, d = fp.Engine(), load(), fp.DragParams()
+    e, lay, d = engine(), load(), fp.DragParams()
     af = lay.af
     print("INTEGRATED LAYOUT 41 + FIXED-THROAT AFTERBURNER 46 - estimates (47)")
     print(f"  start mass {af.mass} kg, body wetted {fp.body_wetted_area(af):.2f} m2; wave factor x Sears-Haack: "

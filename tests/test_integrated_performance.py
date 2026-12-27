@@ -7,7 +7,7 @@ from tools import area_rule as ar, flight_performance as fp, integrated_performa
 class IntegratedPerformance(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.e, cls.lay, cls.d = fp.Engine(), ip.load(), fp.DragParams()
+        cls.e, cls.lay, cls.d = ip.engine(), ip.load(), fp.DragParams()
 
     def test_table_interpolation(self):
         f = ip.smooth_table([2 * x + 1 for x in (0, .1, .2, .25)], .1, .25)
