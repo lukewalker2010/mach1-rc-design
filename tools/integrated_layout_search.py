@@ -98,14 +98,27 @@ def margin(c):
     return min((il.neutral_point(c, m)["np"] - aft) / il.WING_MAC_M for m in (.15, .9, 1.1)), aft
 
 
-def size(length=2.60, closure=0.250, stab=0.038, hot_kg=None):
-    keep = dict(il.AB)
+WING_KEYS = ("WING_ROOT_CHORD_M", "WING_TIP_CHORD_M", "WING_MAC_M", "Y_MAC", "MAC_LE_OFFSET", "B")
+
+
+def touchdown(start_kg, area, clmax=1.0):
+    """1.15 x stall at 1500 m with 0.4 kg of fuel left; clmax is ASSUMED."""
+    m = start_kg - il.candidate()["fuel_kg"] + 0.4
+    return 1.15 * math.sqrt(2 * m * 9.81 / (il.isa_density(1500) * area * clmax))
+
+
+def size(length=2.60, closure=0.250, stab=0.038, hot_kg=None, wing=0.14, gear_kg=1.10):
+    """wing scales the 18 s3.2 planform at constant shape; wing mass goes with area."""
+    keep, saved = dict(il.AB), {k: getattr(il, k) for k in WING_KEYS + ("S_W",)}
     try:
+        il.S_W = wing
+        for k in WING_KEYS:
+            setattr(il, k, saved[k] * math.sqrt(wing / saved["S_W"]))
         il.AB.update(length=0.675 + closure, cone=closure)
         if hot_kg is not None:
             il.AB["hot_kg"] = hot_kg
         c = il.candidate()
-        c.update(length=length, stab=dict(area=stab, semi=0.12 * math.sqrt(stab / 0.01543)),
+        c.update(length=length, gear_kg=gear_kg, stab=dict(area=stab, semi=0.12 * math.sqrt(stab / 0.01543)),
                  stab_x=length - .17, fin_x=length - .19)
         c["box_x"] = il.stations(c)["engine_front"] - .011 - c["box_w"] / 2
         for _ in range(3):
@@ -126,11 +139,13 @@ def size(length=2.60, closure=0.250, stab=0.038, hot_kg=None):
             tank(bisect(.1, .8, tank)); ballast(bisect(0, 6, ballast)); fin(bisect(.005, .09, fin))
         g, d = il.cg_sweep(c), il.drag(c, 1.05)
         return dict(c=c, drag=d["total"], wave=d["wave"], start=g["full_kg"], ballast=c["ballast_kg"],
-                    cg=margin(c)[1], fin=c["fin"]["area"], fuel_shift=g["excursion_mm"],
+                    cg=margin(c)[1], fin=c["fin"]["area"], fuel_shift=g["excursion_mm"], touchdown=touchdown(g["full_kg"], wing),
                     clear=min(il.fits(c, il.Body(c["knots"])).values()))
     finally:
         il.AB.clear()
         il.AB.update(keep)
+        for k, v in saved.items():
+            setattr(il, k, v)
 
 
 def show(label, **kw):
@@ -140,7 +155,7 @@ def show(label, **kw):
         print(f"{label:34s} {e}")
         return
     print(f"{label:34s} drag {r['drag']:4.0f} N (wave {r['wave']:3.0f})  start {r['start']:5.2f} kg  ballast {r['ballast']:4.2f}"
-          f"  aft CG {r['cg']:.3f}  fin {r['fin']:.3f} m2  fuel shift {r['fuel_shift']:.0f} mm  min clearance {r['clear']:.1f} mm", flush=True)
+          f"  aft CG {r['cg']:.3f}  fin {r['fin']:.3f} m2  fuel shift {r['fuel_shift']:.0f} mm  min clearance {r['clear']:.1f} mm  touchdown {r['touchdown']:.0f} m/s", flush=True)
 
 
 def main():
@@ -153,6 +168,9 @@ def main():
         show(f"stabilator {v:.4f} m2", stab=v)
     for v in (1.5, 2.0, 2.5):
         show(f"afterburner hot section {v:.1f} kg", hot_kg=v)
+    for v in (.14, .16, .18, .20):
+        show(f"wing area {v:.2f} m2", wing=v)
+    show("no wheels (cradle and skids)", gear_kg=0.0)
 
 
 if __name__ == "__main__":

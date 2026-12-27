@@ -303,7 +303,7 @@ def drag(c, mach=1.05, alt=3048):
 
     jet = math.pi * AB["throat"] ** 2 / 4  # lit exit, docs 44-46
     base = max(0.0, body.area(c["length"]) - jet)
-    exposed = 0.14 - 2 * y0 * (WING_ROOT_CHORD_M + (WING_TIP_CHORD_M - WING_ROOT_CHORD_M) * y0 / B)
+    exposed = S_W - 2 * y0 * (WING_ROOT_CHORD_M + (WING_TIP_CHORD_M - WING_ROOT_CHORD_M) * y0 / B)
     w = 20.0 * 9.81
     d = dict(
         wave=q * wave_drag_area(area, c["length"]),
@@ -329,7 +329,7 @@ def mass_rows(c):
     duct = math.pi * c["duct_d"] * c["duct_wall"] * duct_len * RHO_CFRP * 1.15  # joints
     rows = {
         "engine": (ENGINE["mass"], s["engine_front"] + ENGINE["length"] / 2, 0.05, 0.020),
-        "wing": (0.60, s["mac_c4"] + 0.02, 0.06, 0.005),  # 0.50 + thicker skin, doc 40
+        "wing": (0.60 * S_W / 0.14, s["mac_c4"] + 0.02, 0.06, 0.005),  # 0.50 + thicker skin, doc 40
         "stabilator": (0.10 * c["stab"]["area"] / 0.01543, c["stab_x"], 0.02, 0.005),
         "fins": (4.0 * c["fin"]["area"], c["fin_x"], 0.03, 0.005),  # 4 kg/m2 ASSUMED
         "fuselage": (2.50 * _wetted(body, 0, c["length"]) / 1.16, fus_x, 0.20, 0.020),

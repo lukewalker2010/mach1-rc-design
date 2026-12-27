@@ -107,6 +107,15 @@ estimate. The rest are allowances to be replaced by weighed parts.
 | Stabilator 0.050 m² | 480 | 20.8 | 1.41 | 1307 |
 | Afterburner hot section 1.5 kg, not 2.5 | 480 | 19.3 | 1.07 | 1278 |
 
+| Wing 0.18 m² | 496 | 21.4 | 1.93 | 1270 |
+| Wing 0.20 m² | 506 | 21.5 | 1.98 | 1267 |
+| No wheels: cradle and skids only | 480 | 20.2 | 2.00 | 1278 |
+
+A larger wing is a cheap way to slow the landing. At a lift coefficient of 1.0 and 1500 m
+elevation, 0.18 m² lowers touchdown from 57 to 51 m/s for about 16 N, and 0.20 m² lowers
+it to 48 m/s for about 26 N. The systems work can live with the 0.14 m² wing on a 1500 m
+surface, so the wing is left as it is.
+
 Differences under about 15 N are within the scatter of the search.
 A 2.30 m body is the way to stay near the old 975 mm CG. It costs about 1.3 kg of
 ballast and 30 N, so moving the CG target is the better trade.
@@ -118,7 +127,8 @@ Each kilogram off the afterburner hot section saves about 1.7 kg overall.
    at the stabilator, and the shell runs near 900 °C lit and 510 °C unlit. They need root pods outside the skin or a long linkage
    from ahead of the engine. Hinge loads are not sized.
 2. **Landing gear is only partly placed.** Two 80 × 30 mm wheels fit under the duct.
-   Legs, pivots, doors and the nose leg are not modelled. The gear set in doc 51 is
+   Legs, pivots, doors and the nose leg are not modelled.
+   The preferred landing concept in doc 51 is a cradle and skids with no wheels. The gear set in doc 51 is
    rated to 17 kg, below the 21.1 kg start mass.
 3. **Engine mounting has 5.5 mm of radius.** JetCat's mounting drawing is needed.
    The 45 mm bolt circle in I-01 and I-03 has no supplier source.
