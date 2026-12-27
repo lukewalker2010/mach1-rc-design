@@ -1,5 +1,12 @@
 # Launch Dolly and Landing Skid Design
 
+> **2026-12-27: this concept breaks the prize rules as written.** The terms (3.1)
+> forbid any component being jettisoned, dropped or separated, and only fuel may be
+> shed in flight. That rules out releasing the dolly after climb-out (§1.5–1.7) and
+> jettisoning the drogue (§3.6). A drogue that stays attached is not affected. A dolly
+> that never leaves the ground is not addressed and needs a written ruling from Boom.
+> Landing gear counts toward the 25 kg limit. See [39](39_prize_design_review.md) F2.
+
 ## 1. Launch Dolly
 
 ### 1.1 Requirements

@@ -165,7 +165,9 @@ R07/R08 and the ≥450 N installed-flight gate remain OPEN.
   SFC 0.144 kg/N/h, EGT 480–750 °C, 4900 g, 10–35 V supply; source says
   **ISA conditions**, not the draft's STP. It does **not** list compressor
   PR=3.8 or exhaust velocity=2129 km/h. Those claims were removed from the
-  verified ledger. The 0.022 kg/s core fuel is only a nominal estimate
+  verified ledger. **2026-12-27:** both values are in JetCat's own
+  [PRO engines 2024 catalogue](https://www.jetcat.de/jetcat/2024/2025/JetCat%20PROEngines%202024.pdf),
+  which also lists 10,000 m operating altitude and 416–419 mm length. The 0.022 kg/s core fuel is only a nominal estimate
   consistent with 550×0.144/3600, not a measured M1 fuel map.
 - [NASA thrust equation](https://www.grc.nasa.gov/WWW/k-12/airplane/turbth.html)
   is a conceptual reference; equations and limiting cases are implemented in

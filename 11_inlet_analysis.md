@@ -1,5 +1,12 @@
 # Mach 1 RC Plane — Full Engineering Analysis
 
+> **2026-12-27: superseded inputs.** This study assumes about 55 N thrust, 165,000 rpm,
+> a 0.25 m² wing and up to 62.5 kg. The P550-PRO is 550 N and 83,000 rpm, and the current
+> aircraft is 13.6 kg with a 0.14 m² wing, so the thrust-to-weight and launch verdicts do
+> not apply. Two conclusions still matter and are carried in
+> [39](39_prize_design_review.md): the ventral fin is too small, and a small sharp-lipped
+> pitot intake is preferred.
+
 **Prepared by:** Subagent — Supersonic Inlet & Flight Controls Specialist  
 **Date:** 2026-07-12  
 **Engine:** JetCat P550-PRO (~55 N thrust)  

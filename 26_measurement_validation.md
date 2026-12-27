@@ -113,6 +113,11 @@ Agree the altitude-loss estimator, uncertainty and clock alignment **before**
 flight. A noisy barometer cannot prove strict point-by-point monotonic altitude;
 an unexplained “3 m noise” or “5 m drop” exception does not satisfy 18's rule.
 
+**2026-12-27:** the published terms (3.4) do state a tolerance. Altitude may never
+be more than **10 m below the highest altitude reached** since first exceeding M0.8,
+with no net loss and no descent used to gain or hold speed, through the end of the
+supersonic segment. Strict point-by-point monotonic altitude is not required.
+
 ## 4. Bench DAQ corrections
 
 | Existing assumption in 24 | Correct disposition |

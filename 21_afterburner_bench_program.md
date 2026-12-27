@@ -23,7 +23,7 @@
 
 **Authority:** 18 §2.1 — corrected mass flow ṁ = 1.10 kg/s at M1/10 kft; Vj_dry = 566 m/s (TIT-limited, 13:123); T5,dry ≈ 1000 K (18 §2.1, 13:120); V∞ = a = 328 m/s (13:65).
 
-Model (simple momentum, no pressure term — matches 18 §2.1, which shows the (Pe−Pa)Ae term ≈ negligible at ~1 N):
+Model (simple momentum, no pressure term — matches 18 §2.1, which shows the (Pe−Pa)Ae term ≈ negligible at ~1 N; **that is wrong**, the term is about 190 N dry for a convergent nozzle at M1/10 kft, 39 F1):
 
 ```
 Vj(T7) = Vj_dry × √(T7/1000)        [Vj scales as √T for a choked, fixed-area nozzle]

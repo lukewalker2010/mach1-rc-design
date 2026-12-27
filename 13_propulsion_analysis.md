@@ -1,5 +1,11 @@
 # Propulsion Analysis: Mach 1 RC Plane with JetCat P550-PRO
 
+> **2026-12-27 correction:** Method B multiplies flight air flow by the *static* jet
+> velocity and omits (Pe − Pa)Ae. At M1/10 kft the nozzle runs at a pressure ratio near
+> 3.1, which adds about 190 N. The matched first-order estimate is about 440 N net dry
+> (369–459 N sweep, uninstalled), not 257 N. See [39](39_prize_design_review.md) F1 and
+> `tools/review_screen.py`. The prize purse is now $800,000, not $100K.
+
 **Date:** 2026-07-12
 **Engine:** JetCat P550-PRO Turbojet
 **Condition:** Mach 1 @ 10,000 ft (3,048 m)

@@ -16,18 +16,28 @@
 
 ---
 
-## 1. Mission Rules (from the published Measurement & Verification Protocol)
+## 1. Mission Rules (from the published prize terms)
+
+Source: [boomsupersonic.com/prize](https://boomsupersonic.com/prize), read 2026-12-27.
+Corrected on that date; compliance status is in [39](39_prize_design_review.md) §2.
+The page incorporates a separate Measurement & Verification Protocol but does not
+link it. **Obtain it from Boom before freezing instrumentation.** Section numbers
+are those of the prize terms.
 
 | # | Rule | Engineering translation | Where verified |
 |---|------|--------------------------|----------------|
-| 01 | **Break the barrier — level.** TAS > local Mach 1, sustained ≥5 continuous seconds, M0.8→M1+ flown level or climbing, no altitude loss. Dives don't count. | Net thrust > drag at M ≥ 1.05 for ≥5 s in level/climb at dash altitude. | §2 (thrust/drag), §6 (flight test) |
-| 02 | **Air-breathing power.** Turbojet/turbofan/ramjet/pulsejet or combinations. No rocket, no onboard oxidizer. | JetCat P550-PRO + afterburner (reheat = allowed turbojet augmentation). | §2, docs 13–17 |
-| 03 | **Land intact.** Controlled landing on designated area; fly again without replacing major components. | Belly-skid + drogue envelope must not exceed structure/skid capability; landing ≤ 30 m/s. | §5.4, doc 08 (corrected) |
-| 04 | **Do it again.** Same airframe, same day, reciprocal heading; refuel + minor repairs only. | Fuel ≥ 2 sorties; AB reliability ≥ 95% lighting; engine-bay thermal limits; ~60 min turnaround. | §5.5, §6 |
-| C1 | **MTOW ≤ 25 kg** (incl. fuel). | Re-baselined MTOW 13.6 kg. | §3 |
+| 01 | **Break the barrier, level (3.4).** True Mach ≥ 1.0 held continuously for ≥ 5 s. From first exceeding M0.8 to the end of the supersonic segment: never more than 10 m below the highest altitude reached, no net altitude loss, no descent used to gain or hold speed. Climbing is allowed. | Net thrust > drag at M ≥ 1.05 for ≥ 5 s, level or climbing. Fly a slight climb so that altitude error cannot break the rule. | §2, §6, 39 |
+| 02 | **Air-breathing power (3.2).** No rocket, onboard oxidizer, stored high-pressure gas thrust or steam injection. Liquid fuel (gaseous hydrogen also allowed). | JetCat P550-PRO on Jet A1. Afterburning is not mentioned in the terms; ask Boom to confirm if it is kept. | §2, docs 13–17 |
+| 03 | **Land intact (3.6).** Controlled landing, then fly again without replacing major components: primary wing, fuselage or empennage structure, engine, flight-control computer. | Landing loads within structure and skid capability; no flight-computer swap between flights. | §5.4 |
+| 04 | **Do it again (3.5, 3.6).** Same airframe, same day between sunrise and sunset, supersonic segments on reciprocal headings (180° ± 10°). Refuelling and minor repairs allowed. The panel inspects between flights. | Fuel for **one** sortie plus reserve is enough. Turnaround must allow for inspection. | §5.5, §6 |
+| 05 | **Nothing separates (3.1).** No component may be "jettisoned, dropped, or separated at any point"; only fuel may be shed in flight. | No in-flight dolly release and no drogue jettison or weak link. | 08, 39 F2 |
+| 06 | **Own control and power (3.1).** The aircraft takes off, flies and comes to a stop under its own control and power. | Launch aids are not addressed in the terms. Get a written ruling before relying on a ground dolly. | 08, 39 F2 |
+| C1 | **MTOW ≤ 25 kg**, including fuel **and landing gear**. | Re-baselined MTOW 13.6 kg. | §3 |
 | C2 | **Fixed-wing airplane** (aerodynamic lift). | Wing planform per §3.2. | §3 |
-| C3 | **Remote human pilot, continuous command + abort authority.** | FPV + 2.4 GHz RC + 900 MHz telemetry; explicit abort chain. | §5.3 |
-| C4 | **Verification:** calibrated pitot-static + total air temp, sealed data loggers, GPS telemetry, reciprocal runs. | Instrumentation per §5.2; missing items are added to BOM. | §5.2 |
+| C3 | **Human operator with continuous command and immediate abort (3.3).** Stability augmentation, autopilot and pre-programmed profiles are allowed. | Explicit abort chain; an automatic level or climbing dash profile is permitted. | §5.3 |
+| C4 | **Verification (3.7).** Calibrated air data, or GNSS with atmospheric data; sealed loggers. The FAQ expects indicated Mach ≥ 1.02 nominally. Raw data goes to the panel after each attempt. | Plan the dash at M ≥ 1.05 so the 1.02 margin survives measurement error. | §5.1, 26 |
+| C5 | **Eligibility (2.1, 2.2, 2.4).** U.S. persons only; no corporate, venture, institutional or government funding; most airframe fabrication and assembly by team members. Bought engines, servos, avionics and hardware are excluded from that count. | Keep build logs, photos and receipts from the first part. Free or discounted company goods may count as sponsorship: ask first. | records/ |
+| C6 | **Registration and notice (2.7, 3.8).** Register before attempting; agree date and venue with at least 30 days' lead; show compliance with all applicable regulations. Open until awarded or 2030-12-31. | See 39 F9 for airspace. | — |
 
 ---
 
@@ -62,6 +72,14 @@ Net     = Gross − Ram                 ≈ 450–475 N   (design point 465 N)
 ```
 
 > **⚠️ Critical internal inconsistency fixed here:** docs 14 and 17 use ṁ = 0.69 kg/s at Mach 1 (simple ρ-scaling, 14:15, 17:22). Doc 13 Method B correctly computes 1.08–1.15 kg/s via corrected flow. **The 0.69 value is wrong** — it ignores ram total-pressure recovery (the whole point of the supersonic intake). With ṁ = 0.69 the afterburner yields only ~300 N and the program fails. **All AB thrust/thermal calcs must be re-run at ṁ = 1.10 kg/s.** AB fuel for 1800 K then becomes ~27 g/s (not 17.7 g/s).
+
+> **2026-12-27 review (39 F1, F3):** the dry figure above holds the static jet
+> velocity at 566 m/s and drops the nozzle pressure term. Ram compression raises
+> the nozzle pressure ratio to about 3.1, and a matched first-order cycle gives
+> about **440 N net dry** (369–459 N over the input sweep, uninstalled), not 257 N.
+> The wet figure inherits the same error, and the present afterburner bores cannot
+> pass the engine flow. The §2.3 contracts are unchanged pending owner review.
+> Source: `tools/review_screen.py`.
 
 ### 2.2 Drag budget (the design contract the airframe must meet)
 
@@ -194,7 +212,7 @@ See `INTERFACES.md`. The five subsystem ownership boundaries:
 ### 5.1 Measurement chain (required by protocol)
 - **Airspeed/Mach:** calibrated pitot-static (Eagle Tree + MS4525DO) **plus total air temperature (TAT) probe** — Mach from `M = √(5·((Pt/P)²/⁷ − 1))` with total-temp cross-check. **TAT is currently missing from the design** → add Rosenount-style TAT probe (Aspen/OpenCanopy or equivalent), calibrated on a bench vs known TAS.
 - **Speed certification:** GPS at ≥10 Hz with Doppler-velocity logging (u-blox M8P `NAV-PVT`), dual-redundant loggers: Cube blackbox SD + independent sealed logger (e.g., two independent OpenLog/byteflight devices with write-once SD, sealed after each flight). Barometric + GPS cross-check; log at ≥50 Hz during the dash window.
-- **Altitude-loss check (rule 01):** barometric altitude from the sealed logger at 50 Hz — must be monotonic non-decreasing through the M0.8→M1+ window.
+- **Altitude-loss check (rule 01):** barometric altitude from the sealed logger at 50 Hz — from first exceeding M0.8 to the end of the supersonic segment it must never be more than 10 m below the highest altitude reached, with no net loss (rule 01). *Corrected 2026-12-27; the earlier "monotonic non-decreasing" test was stricter than the rule and unmeasurable.*
 - **Reciprocal runs:** two sorties, opposite headings (≤60 min apart), same day. Report both; the protocol uses the reciprocal pair.
 
 ### 5.2 Instruments to add to BOM (not in 09)
@@ -209,7 +227,7 @@ See `INTERFACES.md`. The five subsystem ownership boundaries:
 
 ### 5.3 Pilot & control
 - **FPV mandatory** (13:191 — visual control impossible at Mach 1). Add FPV VTX 5.8 GHz.
-- RC: 2.4 GHz FASSTest for command; 900 MHz RFD900x for telemetry/abort relay; **range verification >4 km** (not the current 100 m walk, 09:178).
+- RC: 2.4 GHz FASSTest for command; 900 MHz RFD900x for telemetry/abort relay; **range verification >4 km** (too short: the dash alone covers about 6–13 km, 39 F8) (not the current 100 m walk, 09:178).
 - **Abort authority:** pilot command closes AB fuel valve + opens iris to dry + throttle to idle in <0.5 s (17:616); independent of the AB state machine.
 
 ### 5.4 Landing & recovery (rule 03)
