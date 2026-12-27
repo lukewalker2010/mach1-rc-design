@@ -12,7 +12,7 @@ CAD and drawing: `proposals/geometry/integrated_layout/`. Wing stiffness: [40](4
 The layout in 18 and INTERFACES cannot be assembled around the real engine. One
 layout that does fit was found. It keeps the 2.60 m length, the wing planform and
 the engine. It changes the body shape, intake, tank, tail and most stations, moves the
-CG target from 975 mm to 1215 mm, and starts at about **22.2 kg, not 13.6 kg**.
+CG target from 975 mm to 1215 mm, and starts at about **22.4 kg, not 13.6 kg**.
 
 Drag at Mach 1.05 is about **524 N**, or 500 to 560 N depending on how well wing and body
 waves cancel. The method itself adds more uncertainty than that (see Drag). That is above the 430 N contract. **The margin over thrust is thin and
@@ -53,7 +53,7 @@ Stations in mm from the intake lip.
 | Drogue | tailcone, 2300–2600 | 2350–2596, in a housing behind the fin |
 | Landing | wheeled dolly | Swing-down front skid, shoe at about 1065; inset pads at 775 and 1750, tail shoe at 2530; ground cradle for take-off |
 | Static ports | none | Boom 330 mm ahead of the lip, 8 mm tube |
-| Nose ballast | 1.00 kg | 2.87 kg at 130 |
+| Nose ballast | 1.00 kg | 2.77 kg at 130 |
 
 The spar is the piece that unlocks the rest. The duct is slim enough for a one-piece
 spar to pass beneath it, so no ring frame has to carry wing bending around an engine.
@@ -87,10 +87,10 @@ balance, free play and flutter with real servos are not checked.
 |---|---|
 | Fit: 35 CAD envelopes, every pair intersected | Pass. Tightest gaps beyond the allowances are 0.2 mm at the control rods and 0.5 mm at the engine, autopilot and skid bay |
 | Tank holds 3.0 kg plus 8% | Pass, 4.07 L |
-| CG, full to empty | 1196 to 1233 mm. 37 mm of travel fits the 40 mm band, barely |
+| CG, full to empty | 1197 to 1233 mm. 37 mm of travel fits the 40 mm band, barely |
 | Static margin ≥ 12% MAC, nominal | Pass: 41% at low speed, **16% at Mach 0.9**, 47% at Mach 1.1 |
 | Static margin, worst build tolerance and worst aft-body lift together | **Fail, −16%** |
-| CG with every tolerance stacked the wrong way | **Fail**, 1137–1298 mm |
+| CG with every tolerance stacked the wrong way | **Fail**, 1138–1298 mm |
 | Yaw stiffness | Pass, +0.13 per rad against an assumed 0.10 target |
 | Aft body slope | Pass, 6.0° |
 | Fuselage bending, 4g with full tail load | Pass: 947 N·m behind the wing box, 72 MPa ultimate against 107 MPa shell buckling, before hatches and joints |
@@ -151,13 +151,13 @@ under 5 N each. Further slimming gains little.
 | Afterburner with pump | 0.83 | 3.10 | Propulsion CAD gives 2.1 kg of metal; the rest is allowance |
 | Fuel | 1.62 | 3.00 | Sortie with one go-around needs 2.82 kg at 1700 K, 2.95 kg at 1800 K (doc 47) |
 | Fuselage | 2.50 | 2.69 | 0.7 mm carbon forward, 0.4 mm titanium aft, 0.55 kg frames |
-| Nose ballast | 1.00 | 2.87 | Offsets the tail |
+| Nose ballast | 1.00 | 2.77 | Offsets the tail |
 | Tail surfaces, hubs, rods, servos | 0.20 | 1.12 | Bigger tail, and the drive was missing |
-| Front skid, pads and tail shoe | 0.35 | 0.90 | Damped front skid; the cradle stays on the ground |
+| Front skid, pads and tail shoe | 0.35 | 1.26 | Front skid 0.81 with its frame (doc 55); the cradle stays on the ground |
 | Drogue | none | 0.17 | Was missing |
 | Intake duct | none | 0.35 | Was missing |
 | Everything else | 2.20 | 2.56 | 6S battery, static boom, thicker wing skin |
-| **Start mass** | **13.60** | **22.15** | Limit is 25 kg |
+| **Start mass** | **13.60** | **22.41** | Limit is 25 kg |
 
 Only the engine and afterburner figures trace to a supplier or a component
 estimate. The rest are allowances to be replaced by weighed parts.
@@ -169,51 +169,54 @@ tail touches at 1.8°, so the tail lands first and the front drops. The landing 
 puts the front pad down at about 1.5 to 2.2 m/s, which needs 45 to 80 mm of damped travel
 to stay under 3 g. Fixed pads cannot do that.
 
-The layout now has a front skid that swings down for landing. It stows in a
-254 × 44 × 40 mm bay under the duct, in the gap the tank leaves. A 230 mm arm needs
-about 26° of swing for 100 mm of travel. It pivots at the front, so the shoe trails, about
-130 mm ahead of the CG. A fixed pad ahead of the bay guards against tipping on soft ground
-and takes the front of the cradle. Doc 51 sizes the arm at about 0.14 kg; 0.45 kg is
-allowed for the whole skid. The damper, lock and door are not designed, and the tail shoe still loads the nozzle area.
+The layout has a front skid that swings down for landing, stowed in a 254 × 44 × 40 mm bay
+under the duct, in the gap the tank leaves. Doc 55 (PR 2) works it out: the arm pivots at 863 mm
+with the shoe trailing, and a slipping friction pack absorbs the drop, because the bay is
+too shallow for a damper. It weighs about 0.81 kg with its frame and fits the bay on paper with
+2 to 5 mm to spare. It is not yet drawn in CAD here. A fixed pad ahead of the bay guards
+against tipping on soft ground and takes the front of the cradle.
+
+The tail shoe takes the first hit, about 0.8 kN at 1 m/s and up to 3.1 kN on a much stiffer
+mount. It sits under the nozzle, so it needs a soft mount that survives the heat.
 
 The cradle must hold the aircraft at about 10° for take-off, which doc 51 adopts. Landing
-flat instead would raise touchdown far above 58 m/s. Wing tips allow only 5° of bank
+flat instead would raise touchdown far above 59 m/s. Wing tips allow only 5° of bank
 on the fixed pads.
 
 ## Alternatives tried
 
 | Change from the proposed layout | Drag N | Start kg | Ballast kg | Aft CG mm | Touchdown m/s |
 |---|---|---|---|---|---|
-| Proposed | 522 | 22.1 | 2.83 | 1236 | 58 |
-| Wing 0.18 m² | 546 | 22.5 | 3.00 | 1226 | 52 |
-| Wing 0.20 m² | 558 | 22.6 | 3.07 | 1223 | 50 |
-| Fallback with wheels | 530 | 23.0 | 2.63 | 1233 | 60 |
-| Nozzle closure 250 mm instead of 300 | 563 | 21.7 | 2.43 | 1282 | 58 |
-| Nozzle closure 350 mm | 520 | 22.5 | 3.23 | 1193 | 59 |
-| Body 2.30 m | 548 | 24.4 | 5.41 | 946 | 62 |
-| Body 2.80 m | 527 | 21.3 | 1.75 | 1425 | 57 |
-| Stabilator 0.025 m² | 513 | 22.6 | 3.40 | 1198 | 59 |
-| Afterburner hot section 1.5 kg, not 2.5 | 522 | 20.3 | 2.06 | 1236 | 56 |
-| Lighter P550-PRO-GH engine, 4.90 kg | 522 | 21.5 | 2.75 | 1236 | 58 |
+| Proposed | 522 | 22.4 | 2.73 | 1236 | 59 |
+| Wing 0.18 m² | 546 | 22.7 | 2.90 | 1226 | 52 |
+| Wing 0.20 m² | 558 | 22.9 | 2.97 | 1223 | 50 |
+| Fallback with wheels | 530 | 22.7 | 2.75 | 1233 | 59 |
+| Nozzle closure 250 mm instead of 300 | 563 | 22.0 | 2.32 | 1282 | 58 |
+| Nozzle closure 350 mm | 520 | 22.8 | 3.14 | 1193 | 59 |
+| Body 2.30 m | 548 | 24.8 | 5.40 | 946 | 62 |
+| Body 2.80 m | 527 | 21.5 | 1.61 | 1425 | 58 |
+| Stabilator 0.025 m² | 513 | 22.9 | 3.31 | 1198 | 60 |
+| Afterburner hot section 1.5 kg, not 2.5 | 522 | 20.6 | 1.96 | 1236 | 56 |
+| Lighter P550-PRO-GH engine, 4.90 kg | 522 | 21.8 | 2.65 | 1236 | 58 |
 
 Differences under about 15 N are within the scatter of the search. Touchdown assumes a lift
 coefficient of 1.0 at 1500 m elevation. The wing stays at 0.14 m²: 0.18 m² would lower
-touchdown by 6 m/s but there is no thrust margin to pay for it.
+touchdown by 7 m/s but there is no thrust margin to pay for it.
 
 The best ways to save mass are a lighter hot section, 1.8 kg overall per kilogram, and
-the GH engine, 0.6 kg. JetCat must say how that version differs. A 2.80 m body saves 0.8 kg for
+the GH engine, 0.6 kg. JetCat must say how that version differs. A 2.80 m body saves 0.9 kg for
 about the same drag and is worth another look once drag is measured. A 2.30 m body would
-hold the old CG station but costs 2.3 kg and 26 N, so moving the CG target is the better trade.
+hold the old CG station but costs 2.4 kg and 26 N, so moving the CG target is the better trade.
 
 The wheeled fallback needs the space under the duct, so its tank covers only 55% of the ring
-and is longer. Fuel burn then moves the CG 45 mm, outside the 40 mm band. Its legs, doors
+and is longer. Fuel burn then moves the CG 46 mm, outside the 40 mm band. Its legs, doors
 and nose gear are not modelled, and the set in doc 51 is rated to 17 kg.
 
 ## What still does not work
 
 1. **Tail-first landing**, above. The front skid and tail shoe need a design and a drop test.
-   Doc 51 sizes the arm at 1.1 kN on the shoe and 5.6 kN at the damper, so its
-   mounts need their own frame near 842 mm, not the skin.
+   The pivot frame near 863 mm carries 125 N·m and 0.65 kN from the arm, and the aft end of
+   the bay about 1.9 kN if the skid stays closed. Neither frame is designed.
 2. **Engine mounting has 5.5 mm of radius.** JetCat's mounting drawing is needed.
    The 45 mm bolt circle in I-01 and I-03 has no supplier source.
 3. **Afterburner length depends on JetCat.** It assumes the stock exhaust cone comes

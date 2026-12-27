@@ -10,14 +10,14 @@ in [25](25_readiness_review.md).
 - **R01–R05 need one layout change, not separate fixes.** The engine is 419 mm
   long, not 190 mm, and overlaps the wing box by 179 mm. Doc 41 proposes a
   layout whose 35 envelopes clear each other. It needs interface approval.
-- **Start mass is about 22.2 kg, not 13.6 kg**, with the current engine, reworked
+- **Start mass is about 22.4 kg, not 13.6 kg**, with the current engine, reworked
   afterburner, 3.0 kg of fuel, tail drive and belly pads.
 - **New finding: the documented aircraft is unstable in yaw.** A 0.029 m²
   dorsal fin is proposed.
 - **R02/R04:** the hollow spar box in 37 buckles at about 14 MPa and needs a stiff
   core; flutter stiffness needs about 0.8 mm ±45° skins (40).
 - **New finding: a belly landing puts the tail down first.** Lift needs about 10°
-  nose up and the tail touches at 1.8°. A damped front skid is proposed.
+  nose up and the tail touches at 1.8°. A swing-down front skid is proposed.
 - **The 12 kg·cm tail servo is too weak**; hinge load is about 3.1 N·m per side.
 - Still failing: drag against the 430 N contract, worst-case static margin and CG
   tolerance, landing attitude. No finding is closed.
