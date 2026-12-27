@@ -20,7 +20,7 @@ All figures are at M1.05, 3048 m, standard day.
 | P550 reheat 1500 K, smooth body | 593 (543) | 501 (519) | Yes on nominal values, thin margin |
 | **P550 reheat 1700 K, smooth body** | **659 (605)** | **501 (519)** | **Yes, about 86 N median worst-point margin** |
 | P550 reheat 1700 K, documented body | 659 (605) | 616 (636) | Nominal only; fails in most samples |
-| P1000-PRO dry, 247 mm smooth body | 890 (809) | 797 (826) | Coin-flip, at roughly 23 kg |
+| P1000-PRO dry, 247 mm smooth body | 890 (809) | 798 (827) | Nominal yes; 39% of samples, at roughly 23 kg |
 
 Drag for the documented row spans an 82 mm lip and closed base (616) to the
 105 mm lip and open base (680). Medians are lower than nominal because the

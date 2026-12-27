@@ -34,7 +34,7 @@ python3 tools/ab_rematch.py
 The 110 mm bore needs about 133 mm of body diameter with shell, gap, blanket
 and skin. In a 2.60 m body whose tail closes to the nozzle, that fits only if
 the burner ends **about 0.30 m ahead of the exit**. A 125 mm bore in the
-same place costs roughly 30 N of extra drag. The airframe layout must settle this.
+same place costs 30 N or more of extra drag. The airframe layout must settle this.
 
 ## 3. Nozzle: a position that rests open
 

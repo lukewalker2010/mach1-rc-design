@@ -29,6 +29,14 @@ in [25](25_readiness_review.md).
   geometry/packaging, structure, installed thrust, measurement hardware,
   recovery loads and manufacturing evidence.
 
+## 2026-12-27 progress (propulsion and performance)
+
+- **R07/R14:** a coupled cycle, drag and mission screen (44) finds the documented
+  nozzle, liner and body cannot reach M1.05. Dry thrust is higher than 18 states,
+  and drag is higher too. Contract changes are proposed in 44 §7, not applied.
+- **R08:** the 80 mm liner thermally chokes; a 110 mm unit is proposed (45). The
+  existing cooling schedule and CAD do not carry over. No finding is closed.
+
 ## Status semantics
 - **ASSIGNED:** a worker owns implementation; no result accepted yet.
 - **IMPLEMENTED / REVIEWED:** a specific calculation, software or document gap
