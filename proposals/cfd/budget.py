@@ -40,7 +40,7 @@ def outward(mesh, tri):
     with open(mesh) as f:
         next(f)
         n = int(next(f).split("=")[1])
-        tets = np.array(" ".join(islice(f, n)).split(), int).reshape(n, 6)[:, 1:5]
+        tets = np.array(" ".join(islice(f, n)).split(), int).reshape(n, -1)[:, 1:5]
         n = int(next(f).split("=")[1].split()[0])
         pts = np.array(" ".join(islice(f, n)).split(), float).reshape(n, -1)[:, :3]
     on_wall = np.zeros(len(pts), bool)

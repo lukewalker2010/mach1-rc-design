@@ -13,8 +13,8 @@ BODY = il.Body(C["knots"])
 L = C["length"]
 P0, T0, G, R = 69680.5, 268.338, 1.4, 287.058
 DUCT_LEN, NOZ_R = 0.15, il.AB["throat"] / 2
-MDOT = {0.85: 0.91, 0.95: 0.9940, 1.0: 1.0351, 1.05: 1.0795, 1.1: 1.1265}  # kg/s, doc 47 engine with 1700 K reheat
-NPR = {0.85: 2.41, 0.95: 2.59, 1.0: 2.69, 1.05: 2.81, 1.1: 2.93}  # nozzle total / ambient, doc 47 model
+MDOT = {0.6: 0.7846, 0.9: 0.9542, 0.85: 0.91, 0.95: 0.9940, 1.0: 1.0351, 1.05: 1.0795, 1.1: 1.1265}  # kg/s, doc 47 engine with 1700 K reheat
+NPR = {0.6: 1.92, 0.9: 2.50, 0.85: 2.41, 0.95: 2.59, 1.0: 2.69, 1.05: 2.81, 1.1: 2.93}  # nozzle total / ambient, doc 47 model
 
 
 def duct_r(x):

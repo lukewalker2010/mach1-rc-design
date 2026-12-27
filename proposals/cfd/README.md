@@ -33,6 +33,8 @@ Run everything from this folder. Output goes to `runs/`, which git ignores.
 | `python3 run_whitcomb.py wing 1.41 1.05` | NACA Report 1273 model: `body`, `wing` or `indent` |
 | `python3 run_axi_body.py 1.05 220 euler` | Body alone, inviscid; `SA` or `SST` for friction |
 | `python3 run_air.py full+f+g 1.41 1.05` | Whole aircraft with hubs and drogue housing |
+| `python3 stability.py full 1.41 0.9 2 0` | Two degrees nose up; the last two numbers are nose-up and sideslip angle |
+| `python3 stability.py --table` | Rebuilds `stability.csv` |
 | `python3 collect.py` | Rebuilds `results.csv` from `runs/` |
 | `NP=32 ./run_bigger.sh` | The next step: finer whole-aircraft runs. Not yet run |
 

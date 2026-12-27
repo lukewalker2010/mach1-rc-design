@@ -40,6 +40,15 @@ Friction uses doc 47's 169.6 N for the body, which includes a 10% allowance for 
 simulation with friction gave 144–152 N for a smooth body, and doc 41's formula gives 154 N. Base drag
 from that run is 16 N, against the 20 N kept here.
 
+Other speeds, by the same method (`python3 proposals/cfd/drag_total.py`). The hubs and housing were simulated only at
+Mach 1.05, so their 8 N saving is assumed to be the same elsewhere:
+
+| Mach | Thrust N | Simulated pressure drag N | Total N | Range N | Spare N |
+|---|---|---|---|---|---|
+| 1.00 | 623 | 110 | 407 | 364–464 | +216 |
+| 1.05 | 650 | 188 | 510 | 455–589 | +140 |
+| 1.10 | 677 | 234 | 582 | 519–675 | +95 |
+
 ## 3. Does the solver get known cases right?
 
 **NASA TN D-3163**, a body 13 diameters long with a cut-off tail (wave drag coefficient on frontal area):
@@ -76,12 +85,14 @@ Pressure drag at Mach 1.05, base left out, whole aircraft unless stated:
 |---|---|---|
 | Fast cell growth, four skin sizes, coarse to fine | 87k, 127k, 193k, 309k | 209, 209, 207, 205 |
 | **Slow growth, second-coarsest skin** | 461k | **196** |
-| Same, smooth body with no dip | 463k | 214 |
+| Same slow growth, medium skin | 644k | 195 |
+| Slow growth, smooth body with no dip | 463k | 214 |
 | **Same as the 196 N case, with stabiliser hubs and drogue housing (used)** | 468k | **188** |
 | Body alone, fast growth, same four skins | 43k–159k | 117, 117, 116, 115 |
 | Body alone, slow growth | 236k | 104 |
 | Body alone, separate two-dimensional solver set-up, three meshes | 15k, 33k, 70k | 100, 102, 103 |
 
+On the slow-growth mesh a finer skin moves the drag by only 1 N.
 Refining the skin alone looked converged at 205–209 N but was not: cells away from the skin were too coarse and
 added about 12 N. The two-dimensional runs exposed it. With slow growth the two methods agree within 1 N on the body.
 
@@ -98,9 +109,9 @@ so friction does not upset the flow on the body at zero lift. A finer friction m
 for a smooth surface. High end: 25% on the pressure drag, for the low reading in TN D-3163, and 10% on
 the rest. These are judgement.
 
-**Left out:** lift and trim, friction and possible separation where wing and tail meet the body, control
+**Left out of the drag:** lift and trim, friction and possible separation where wing and tail meet the body, control
 deflection, the 4.5 mm blisters, pads, nose boom and cooling scoop (their friction or allowance stays in the total), and
-the hot jet, which is modelled as cold-gas air at the right pressure and temperature. The aircraft in the simulation flies at exactly zero
+the hot jet, which is modelled as cold-gas air at the right pressure and temperature. The drag runs are at exactly zero
 angle of attack.
 
 ## 5. What it says about the shape
@@ -119,7 +130,36 @@ angle of attack.
 - **The tail closure is the place to look for more.** On the body alone, the stretch from 2.15 to 2.40 m makes about 44 N
   of drag, of which about 15 N is won back behind it. A gentler closure there would help.
 
-## 6. Next steps
+## 6. Balance and yaw stability
+
+Two degrees nose up, and two degrees of sideslip on a full-width mesh, each compared with zero. All runs are inviscid, on
+the coarser fast-growth mesh, without hubs and drogue housing. Every residual reached 10⁻⁷·⁹ or lower. Data: `proposals/cfd/stability.csv`.
+
+| | Mach 0.6 | Mach 0.9 | Mach 1.05 |
+|---|---|---|---|
+| Neutral point, simulation, mm from nose | **1290** | **1261** | **1333** |
+| Neutral point, doc 41 nominal | 1288 | 1259 | 1306 |
+| Neutral point without the tail | 1117 | not run | 1157 |
+| Lift slope per radian, on 0.14 m² | 5.96 | 7.90 | 7.56 |
+| Static margin at the rear CG, 1232 mm | 37% | 18% | 65% |
+| Static margin at doc 41's worst built CG, 1298 mm | −5% | **−23%** | +23% |
+| Yaw stiffness per radian at 1232 mm, simulation | +0.33 | not run | +0.68 |
+| Yaw stiffness, doc 41 method | +0.16 | +0.22 | +0.22 |
+
+- **The nominal balance is confirmed.** Below Mach 1 the neutral point is within 3 mm of doc 41's nominal value.
+- **The worst case still fails, and Mach 0.9 sets it, not low speed.** The neutral point is 29 mm further forward at Mach 0.9 than at 0.6.
+  Doc 41 checks its worst case only at low speed, where it assumed the narrowing tail could pull the neutral point forward to 1273 mm.
+  That did not appear. For the 12% margin at Mach 0.9 the CG has to be at or ahead of 1242 mm, 10 mm behind the present rear CG.
+- **Going from Mach 0.9 to 1.05 moves the neutral point back 72 mm.** The aircraft gets much stiffer in pitch, so check that the
+  tail has enough travel and servo torque to hold and recover it.
+- **The tail does its job.** It moves the neutral point back about 175 mm at both speeds where it was tested.
+- **Yaw is more stable than estimated.** The fin alone matches doc 41 (0.69 per radian at Mach 0.6 in both). The body is less
+  destabilising, because the fin also puts pressure on the body beside it.
+
+Friction is missing here. It weakens the pull on a narrowing tail, which moves the neutral point back, and it weakens the tail
+and fin, which moves it forward. The net effect is not known. Nothing here shows behaviour at high lift.
+
+## 7. Next steps
 
 1. Run `proposals/cfd/run_bigger.sh` on a 32-core machine for the finer mesh, then a run with friction on the whole
    aircraft. The second needs a different mesher.

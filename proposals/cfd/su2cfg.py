@@ -14,6 +14,8 @@ def config(
     mesh,
     mach,
     visc=False,
+    aoa=0.0,
+    beta=0.0,
     axi=True,
     walls=("wall",),
     bcs="",
@@ -59,8 +61,8 @@ CFL_REDUCTION_TURB= 0.8
 RESTART_SOL= {'YES' if restart else 'NO'}
 AXISYMMETRIC= {'YES' if axi else 'NO'}
 {vis}{init}MACH_NUMBER= {mach}
-AOA= 0.0
-SIDESLIP_ANGLE= 0.0
+AOA= {aoa}
+SIDESLIP_ANGLE= {beta}
 REF_DIMENSIONALIZATION= DIMENSIONAL
 REF_LENGTH= {L}
 REF_AREA= {Aref}
