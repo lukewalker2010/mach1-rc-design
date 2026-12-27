@@ -44,7 +44,7 @@ for ax in (a, b):
     box(ax, 1000 * S["engine_front"], 1000 * S["engine_aft"], -87.5, 87.5, FILL["engine"])
     e, r0, r1 = 1000 * (S["exit"] - il.AB["cone"]), 500 * il.AB["clear_od"], 500 * il.AB["exit_od"]
     ax.add_patch(Polygon([(1000 * S["ab_front"], r0), (e, r0), (e + 130, r1), (2600, r1), (2600, -r1), (e + 130, -r1), (e, -r0), (1000 * S["ab_front"], -r0)], fc=FILL["ab"], ec=INK, lw=.8, alpha=.75))
-    ax.set_aspect("equal"); ax.set_xlim(-335, 2680)
+    ax.set_aspect("equal"); ax.set_xlim(-350, 2680)
     for sp in ("top", "right", "left"):
         ax.spines[sp].set_visible(False)
     ax.set_yticks([])
@@ -77,7 +77,7 @@ a.plot(rodx[:25], [skin(x) - 5 for x in rodx[:25]], color=FILL["drive"], lw=2.4)
 strip(a, 2313, 2600, 34, 1, "#f1c9d0")
 for pad in il.PADS:
     strip(a, 1000 * (pad["x"] - pad["half_len"]), 1000 * (pad["x"] + pad["half_len"]), 1000 * pad["height"], -1, INK, True)
-box(a, -315, 100, 55, 63, INK)
+box(a, -1000 * il.BOOM["ahead"], 100, 55, 63, INK)
 k = il.SKID_BAY
 box(a, 1000 * k["x0"], 1000 * k["x1"], -ro - 2 - 1000 * k["depth"], -ro - 2, FILL["drive"])
 a.add_patch(Polygon(tail(C["fin"]["area"], C["fin"]["height"], C["fin_x"], BODY.radius(2.12)), fc=FILL["wing"], ec=INK, lw=.8))

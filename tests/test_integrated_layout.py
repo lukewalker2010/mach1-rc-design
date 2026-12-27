@@ -107,8 +107,8 @@ class LoadsTests(unittest.TestCase):
         self.assertLess(g["tail_strike_deg"], g["alpha_deg"])
 
     def test_boom_mode_against_hand_value(self):
-        # 8/6 mm tube, EI 16.5 N m2, 0.0352 + 0.0476 kg/m, 0.315 m
-        self.assertAlmostEqual(al.boom_mode(), 0.5596 * (16.49 / (0.0828 * 0.315 ** 4)) ** 0.5, delta=1.0)
+        # 8/6 mm tube, EI 16.5 N m2, 0.0352 + 0.0455 kg/m, 0.330 m
+        self.assertAlmostEqual(al.boom_mode(), 0.5596 * (16.49 / (0.0807 * 0.330 ** 4)) ** 0.5, delta=1.0)
 
 
 class StiffnessTests(unittest.TestCase):

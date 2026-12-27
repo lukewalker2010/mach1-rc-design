@@ -68,6 +68,9 @@ python3 tools/structural_analysis.py
 python3 tools/aero_evaluation.py
 python3 tools/bom_v2_check.py
 python3 tools/geometry_candidates.py
+python3 tools/integrated_layout.py
+python3 tools/integrated_layout_search.py   # needs numpy and scipy
+python3 tools/wing_stiffness.py
 python3 tools/loads_recovery.py
 python3 tools/mass_mission.py
 python3 tools/propulsion_matching.py
@@ -80,9 +83,6 @@ python3 tools/fuselage_profile.py
 python3 tools/wing_box_spar.py
 python3 proposals/structure/wing_box_spar/gen_spar_step.py
 python3 tools/stabilator_candidate.py
-python3 tools/integrated_layout.py
-python3 tools/integrated_layout_search.py   # needs numpy and scipy
-python3 tools/wing_stiffness.py
 ```
 
 `python3 tools/design_checks.py --strict` currently exits **1** because design

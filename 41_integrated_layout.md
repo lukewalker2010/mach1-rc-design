@@ -14,8 +14,8 @@ layout that does fit was found. It keeps the 2.60 m length, the wing planform an
 the engine. It changes the body shape, intake, tank, tail and most stations, moves the
 CG target from 975 mm to 1215 mm, and starts at about **22.2 kg, not 13.6 kg**.
 
-Drag at Mach 1.05 is about **524 N, within 500 to 560 N** depending on how well wing and
-body waves cancel. That is above the 430 N contract. **The margin over thrust is thin and
+Drag at Mach 1.05 is about **524 N**, or 500 to 560 N depending on how well wing and body
+waves cancel. The method itself adds more uncertainty than that (see Drag). That is above the 430 N contract. **The margin over thrust is thin and
 not proven.** The propulsion work (doc 47, PR 6) uses a harsher drag model and is the place
 to read the margin. For this layout it finds 585 N of drag (533 to 664) against 658 N of thrust.
 With its inputs varied, 45% of cases reach Mach 1.05 with the 88 mm throat at 1700 K, and 72%
@@ -52,7 +52,7 @@ Stations in mm from the intake lip.
 | Fin | 0.0089 m² ventral | **0.029 m² dorsal**, mid-chord 2150, 20% chord rudder; no ventral fin |
 | Drogue | tailcone, 2300–2600 | 2350–2596, in a housing behind the fin |
 | Landing | wheeled dolly | Swing-down front skid, shoe at about 1065; inset pads at 775 and 1750, tail shoe at 2530; ground cradle for take-off |
-| Static ports | none | Boom 315 mm ahead of the lip, 8 mm tube |
+| Static ports | none | Boom 330 mm ahead of the lip, 8 mm tube |
 | Nose ballast | 1.00 kg | 2.87 kg at 130 |
 
 The spar is the piece that unlocks the rest. The duct is slim enough for a one-piece
@@ -120,6 +120,19 @@ of that benefit, a judgement made in the propulsion work. Full cancellation give
 none gives 560 N. The method has no validated error bound. Spill ignores lip suction, so it
 is likely high. An airflow simulation is under way.
 
+**These ranges are not the whole uncertainty.** The wave drag sum has not converged with the
+number of harmonics, because the lip and base have slope steps. The model stops at 50:
+
+| Harmonics | Full cancellation | 60% | None |
+|---|---|---|---|
+| 40 | 493 | 517 | 552 |
+| **50, used** | **500** | **524** | **560** |
+| 75 | 513 | 538 | 574 |
+| 100 | 525 | 549 | 585 |
+
+An independent area-rule check with cuts at the Mach 1.05 angle suggests 100 is too harsh
+at this speed, so 50 is kept as a choice, not a result.
+
 | Step | Total N | Full to no cancellation |
 |---|---|---|
 | First version, tail drive, pads and drogue missing | 537 | 484–617 |
@@ -136,7 +149,7 @@ under 5 N each. Further slimming gains little.
 |---|---|---|---|
 | Engine | 4.90 | 5.40 | Current version sold |
 | Afterburner with pump | 0.83 | 3.10 | Propulsion CAD gives 2.1 kg of metal; the rest is allowance |
-| Fuel | 1.62 | 3.00 | Sortie with one go-around needs 2.9 kg (doc 47) |
+| Fuel | 1.62 | 3.00 | Sortie with one go-around needs 2.82 kg at 1700 K, 2.95 kg at 1800 K (doc 47) |
 | Fuselage | 2.50 | 2.69 | 0.7 mm carbon forward, 0.4 mm titanium aft, 0.55 kg frames |
 | Nose ballast | 1.00 | 2.87 | Offsets the tail |
 | Tail surfaces, hubs, rods, servos | 0.20 | 1.12 | Bigger tail, and the drive was missing |

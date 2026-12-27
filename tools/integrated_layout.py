@@ -77,7 +77,7 @@ SERVO = dict(length=0.0404, thick=0.0201, height=0.0381, kg=0.070, stall_nm=7.35
 # getfpv: mini carrier 47.5 x 38.5 x 17.8 mm. Heights are added: worst stack.
 AUTOPILOT = dict(length=0.0475, width=0.0385, height=0.0178 + 0.0223, pad=0.002)
 PACK_6S = dict(length=0.108, width=0.042, height=0.034, pad=0.002)  # doc 50
-BOOM = dict(ahead=0.315, od=0.008, kg=0.06)  # static ports ahead of the lip, doc 52
+BOOM = dict(ahead=0.330, od=0.008, kg=0.06)  # 1.7 body diameters ahead of the lip, doc 52
 
 
 def candidate():
