@@ -3,7 +3,7 @@
 Rigid aircraft in heave and pitch, starting as the tail shoe touches the ground.
 Screening only: contact stiffness, friction and sink speed are assumptions, and
 only the drop test in doc 55 can validate the result. Layout and masses follow
-doc 41 on the airframe branch (16d15ed). SI units; x runs aft from the intake lip.
+doc 41 on the airframe branch (b530fde). SI units; x runs aft from the intake lip.
 """
 import math
 
@@ -13,11 +13,11 @@ RHO_FIELD, WING_AREA = 1.058, 0.14           # 1500 m elevation
 # (kg, x, length it is spread over), dry aircraft. Lengths are estimates.
 DRY_ITEMS = (
     (5.40, 1.405, 0.42), (0.60, 1.216, 0.15), (0.25, 2.430, 0.15), (0.15, 2.150, 0.17),
-    (1.11, 0.891, 1.62), (1.03, 2.065, 0.98), (0.55, 1.450, 2.30), (0.24, 2.414, 0.32),
+    (0.93, 0.774, 1.40), (1.31, 1.944, 1.20), (0.55, 1.450, 2.30), (0.24, 2.414, 0.32),
     (0.22, 1.870, 1.20), (0.26, 1.145, 0.08), (0.17, 2.473, 0.25), (0.06, -0.158, 0.32),
     (0.35, 0.598, 1.20), (0.50, 0.580, 0.12), (1.10, 0.745, 0.12), (0.81, 0.930, 0.25),
-    (0.45, 1.707, 1.50), (0.30, 1.105, 1.50), (2.77, 0.130, 0.10), (2.50, 2.088, 0.98),
-    (0.60, 0.580, 0.12))
+    (0.45, 1.707, 1.50), (0.30, 1.105, 1.50), (3.02, 0.130, 0.10), (2.60, 2.088, 0.98),
+    (0.60, 0.580, 0.12), (0.20, 1.950, 0.90))
 FUEL_X, FUEL_LEN = 0.960, 0.281
 
 BAY = dict(start=0.842, length=0.254, width=0.044, depth=0.040)

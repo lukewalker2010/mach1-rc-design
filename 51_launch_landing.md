@@ -40,21 +40,21 @@ propulsion work's estimate of unlit static thrust with a fixed 88 mm throat.
 |---|---|---|---|---|---|---|
 | 13.6 kg, old budget | 1.0 | 49 m/s | 16.2 kJ | 454 m | 172 m | 530 m |
 | 17.0 kg | 1.0 | 55 m/s | 25.3 kJ | 560 m | 209 m | 680 m |
-| **19.71 kg, landing** | 0.8 | 66 m/s | 42.5 kJ | 799 m | 262 m | 1001 m |
-| **19.71 kg, landing** | 1.0 | 59 m/s | 34.0 kJ | 645 m | 238 m | 807 m |
-| **22.41 kg, take-off** | 0.8 | 70 m/s | 55.0 kJ | 904 m | 293 m | 1167 m |
-| **22.41 kg, take-off** | 1.0 | 63 m/s | 44.0 kJ | 730 m | 266 m | 940 m |
+| **20.37 kg, landing** | 0.8 | 67 m/s | 45.4 kJ | 825 m | 270 m | 1041 m |
+| **20.37 kg, landing** | 1.0 | 60 m/s | 36.3 kJ | 666 m | 245 m | 839 m |
+| **23.07 kg, take-off** | 0.8 | 71 m/s | 58.3 kJ | 929 m | 301 m | 1208 m |
+| **23.07 kg, take-off** | 1.0 | 64 m/s | 46.6 kJ | 750 m | 273 m | 973 m |
 
 The bold masses are the airframe candidate in doc 41 (pull request 4, commit
-16d15ed) without wheels: 22.41 kg at the start, 19.41 kg dry, plus about 0.3 kg of
+b530fde) without wheels: 23.07 kg at the start, 20.07 kg dry, plus about 0.3 kg of
 landing fuel.
 
 **Plan on a 1500 m straight surface.** That covers an abort at full mass with the
-drogue failed. The take-off run at full mass is about 210–265 m, using the longer of
+drogue failed. The take-off run at full mass is about 225–280 m, using the longer of
 two runs in doc 47 (pull request 6), which include drag and thrust loss. This replaces the
 60 m stop and "roll + 150 m" abort limits in 18.
 
-A larger wing is not essential but lowers the risk. At 19.71 kg, 0.17 m² cuts
+A larger wing is not essential but lowers the risk. At 20.37 kg, 0.17 m² cuts
 touchdown by about 6 m/s and 0.20 m² by about 11 m/s, at a drag cost the
 airframe work must judge. Each kilogram saved also helps.
 
@@ -107,7 +107,7 @@ rotate on its pads. It then lifts out without rotating.
 The wing tips allow only about 5° of bank on the pads, so crosswind limits and
 wing-tip skids also need work.
 
-Option C risks. An 80 mm wheel turns at about 11,700–13,000 rpm at lift-off at 13.6 kg, up to 16,700 at 22.41 kg. No
+Option C risks. An 80 mm wheel turns at about 11,700–13,000 rpm at lift-off at 13.6 kg, up to 17,000 at 23.07 kg. No
 source gives a speed rating for these wheels, so spin-test them first. The main
 legs must sit behind the CG, where the present layout has no free volume.
 
@@ -122,21 +122,23 @@ legs must sit behind the CG, where the present layout has no free volume.
   ([Knacke values](https://nakka-rocketry.net/Appendix-K.htm)). The 1 kN limit is
   reached at 72 m/s at the field and 67 m/s at sea level.
 - A cross canopy (1.2) cuts the peak load about 30%. Test both.
-- At 19.71 kg touchdown may exceed 60 m/s, so the pilot waits for the speed to drop.
+- At 20.37 kg touchdown is about 60–67 m/s, so the pilot may have to wait for the speed
+  to drop. From 67 m/s that takes about 2.4 s and 150 m at a friction of 0.30, which
+  the "with drogue" column above does not include.
 - Add a mechanical door lock the servo must withdraw, because an in-flight
   opening at high speed would destroy the tail. A weak link may stay as damage
   protection, but if it parts in flight the attempt is void.
 
 ### Could a record flight leave it out?
 
-The drogue bay costs about 9 N of drag (doc 41). Without it, at 22.41 kg and
+The drogue bay costs about 9 N of drag (doc 41). Without it, at 23.07 kg and
 CLmax 0.8, stopping depends on skid friction:
 
-| Friction | Landing at 19.71 kg | Full-mass abort on the ground |
+| Friction | Landing at 20.37 kg | Full-mass abort on the ground |
 |---|---|---|
-| 0.30, hard dry lakebed | 799 m | 1167 m |
-| 0.25, damp lakebed (NASA TN D-3331) | 946 m | 1333 m |
-| 0.20, margin case | 1166 m | **1583 m, does not fit** |
+| 0.30, hard dry lakebed | 825 m | 1208 m |
+| 0.25, damp lakebed (NASA TN D-3331) | 976 m | 1380 m |
+| 0.20, margin case | 1203 m | **1637 m, does not fit** |
 
 **Acceptable on a 1500 m dry surface, but not yet.** Fly every test flight with
 the drogue. Leave it out only after tests on the actual surface show friction of at

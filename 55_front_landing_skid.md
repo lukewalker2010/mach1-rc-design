@@ -1,8 +1,8 @@
 # 55 — Front landing skid candidate
 
 **Status: worked candidate, not a design release. Nothing has been built or tested.**
-Layout and masses are from doc 41 (pull request 4, commit 16d15ed): 22.41 kg at the
-start, 19.72 kg at landing. Run `python3 tools/front_skid.py` for every number here.
+Layout and masses are from doc 41 (pull request 4, commit b530fde): 23.07 kg at the
+start, 20.37 kg at landing. Run `python3 tools/front_skid.py` for every number here.
 
 ## Result
 
@@ -58,18 +58,19 @@ Dry steel plates may gall or grab, so the plate facing needs a supplier's data.
 
 | Case | Shoe | Travel used | Peak at CG | Peak at nose |
 |---|---|---|---|---|
-| **1.0 m/s sink (design)** | 0.52 kN | 42% | 4.9 g | 4.2 g |
-| 0.5 m/s sink | 0.53 kN | 23% | 3.2 g | 4.4 g |
-| 1.5 m/s sink | 0.52 kN | 69% | 6.9 g | 4.2 g |
-| 2.0 m/s sink | 0.52 kN | 100%, hits the stop | 8.9 g | 15.5 g |
-| Full fuel, 62 m/s | 0.52 kN | 52% | 4.5 g | 3.6 g |
-| Hinge at 75 N·m | 0.39 kN | 63% | 4.9 g | 3.3 g |
-| Hinge at 125 N·m | 0.65 kN | 32% | 4.9 g | 5.2 g |
-| Ground friction 0.6 | 0.43 kN | 54% | 4.9 g | 3.2 g |
-| Tail shoe ten times stiffer | 0.52 kN | 49% | 16.4 g | 4.0 g |
+| **1.0 m/s sink (design)** | 0.52 kN | 44% | 4.9 g | 4.1 g |
+| 0.5 m/s sink | 0.53 kN | 24% | 3.1 g | 4.2 g |
+| 1.5 m/s sink | 0.52 kN | 72% | 7.4 g | 4.4 g |
+| 2.0 m/s sink | 0.52 kN | 100%, hits the stop | 9.0 g | 16.5 g |
+| Full fuel, 62 m/s | 0.52 kN | 54% | 4.4 g | 3.5 g |
+| Hinge at 75 N·m | 0.39 kN | 67% | 4.9 g | 3.2 g |
+| Hinge at 125 N·m | 0.65 kN | 33% | 4.9 g | 5.0 g |
+| Ground friction 0.6 | 0.43 kN | 56% | 4.8 g | 3.1 g |
+| Tail shoe ten times stiffer | 0.52 kN | 52% | 14.3 g | 3.8 g |
 
 - The 5 g peak comes from the tail hitting, so 3 g at landing is not reachable
-  with this skid alone. A softer tail-shoe mount is the next thing to work on.
+  with this skid alone. A softer tail-shoe mount is the next thing to work on. Doc 48
+  also wants that shoe on stand-offs, because the skin there reaches 450–474 K.
 - The mounting frame near 863 mm must take 125 N·m and 0.65 kN from the arm. The
   frame at the shoe end must take about 1.9 kN if the arm closes fully.
 - The aircraft tips forward only above a ground friction of about 1.0 landing, or
@@ -101,20 +102,20 @@ instead of 20 g. No g limit has been set for the airframe or its equipment.
 ## Drop test
 
 The rig is a rigid 2.5 m beam with the real skid, tail shoe and mounting frames,
-ballasted to 19.7 kg, CG at 1230 mm and pitch inertia of 9.7 kg·m². Swing it on a string to
+ballasted to 20.4 kg, CG at 1229 mm and pitch inertia of 10.2 kg·m². Swing it on a string to
 check the inertia within 5%. Measure force under the tail shoe and skid,
 acceleration at CG and nose, arm angle, and video at 240 frames a second or more.
 Clear people from the area and catch the beam with slack straps.
 
 1. **Hinge on the bench.** Turn the pack 20 times with a torque wrench. Pass: every
    reading is 75–125 N·m, with no galling.
-2. **Skid alone.** Drop an 18.9 kg guided mass on the shoe from 43, 75 and 124 mm (0.9, 1.2 and 1.55 m/s).
+2. **Skid alone.** Drop a 19.7 kg guided mass on the shoe from 43, 75 and 122 mm (0.9, 1.2 and 1.55 m/s).
 3. **Tail first.** Drop the beam 10° nose up from 13, 51 and 115 mm under the tail
    shoe (0.5, 1.0 and 1.5 m/s). Use a crane scale or pulley to carry part of the
    weight; without it the result is harsher than a landing.
 4. **Moving ground.** Repeat 1.0 m/s on a sled or belt so the shoe drags. This is the
    only step that shows side load, chatter and digging in.
-5. **Off-design.** 3° of bank; full mass of 22.41 kg; oily plates; skid not down,
+5. **Off-design.** 3° of bank; full mass of 23.07 kg; oily plates; skid not down,
    last, because it may break the beam.
 6. **Extension.** Open it 50 times on the bench, then ten with 14 N pulling the shoe aft.
 
