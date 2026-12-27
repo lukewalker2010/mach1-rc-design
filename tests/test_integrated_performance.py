@@ -27,6 +27,19 @@ class IntegratedPerformance(unittest.TestCase):
         area = ar.sears_haack(self.lay.af.length, self.lay.af.radius) * (self.lay.together + ip.LIP)
         self.assertTrue(math.isclose(wave, full["q"] * area, rel_tol=.01))
 
+    def test_simulated_drag_replaces_wave_and_spill_only(self):
+        a = ip.drag(1.05, 3048., self.lay, self.d, 1.05)
+        b = ip.drag(1.05, 3048., self.lay, self.d, 1.05, sim=1.)
+        self.assertAlmostEqual(b["simulated_pressure"], 187.9, delta=.2)
+        self.assertAlmostEqual(a["total"] - sum(a[k] for k in ip.SIM_REPLACES) + b["simulated_pressure"], b["total"])
+        self.assertAlmostEqual(sum(v for k, v in b.items() if k not in ("q", "total")), b["total"])
+        for M in (.5, .9):
+            self.assertEqual(ip.drag(M, 3048., self.lay, self.d, 1.05), ip.drag(M, 3048., self.lay, self.d, 1.05, sim=1.))
+
+    def test_simulated_drag_leaves_spare_thrust(self):
+        x = {M: ip.excess(self.e, self.lay, self.d, M, sim=1.)[0] for M in (.95, 1.0, 1.05)}
+        self.assertTrue(x[.95] > x[1.0] > x[1.05] > 100)
+
     def test_spare_thrust_depends_on_the_cancellation(self):
         x = [ip.excess(self.e, self.lay, self.d, 1.05, cancel=c)[0] for c in (0, .6, 1)]
         self.assertTrue(x[0] < 30 < x[1] < x[2])

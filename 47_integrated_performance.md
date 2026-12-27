@@ -10,24 +10,45 @@ At Mach 1.05 and 3048 m, burner at 1700 K behind the 88 mm throat:
 
 | | Thrust N | Drag N | Spare N |
 |---|---|---|---|
-| Wave drags of all the parts simply add | 650 | 664 | **−15** |
-| 60% of the area-rule cancellation is real (used here) | 650 | 585 | **+64** |
-| All of it is real | 650 | 533 | **+116** |
+| **Flow simulation of the whole aircraft (49), better estimate, unproven** | 650 | **510** (455–589) | **+140** |
+| Area rule, 60% of the cancellation real | 650 | 585 (533–664) | +64 |
 
-**On best-guess inputs the aircraft reaches Mach 1.05. With losses varied over their likely
-ranges it more often falls just short:** 37% of 900 draws keep thrust above drag at every
-checked Mach number, and the median worst point is 18 N short. With a 90 mm throat and
-1800 K, which must first be proven on the stand, that becomes **64%**, or **91%** in air 15 K
-colder than standard. The ranges are judgement, so these shares rank options and are not probabilities.
+**With the simulated drag the aircraft reaches Mach 1.05 with about 20% of thrust to spare.** Losses were then varied over their
+likely ranges. The table gives the share of 900 draws in which thrust beats drag at every checked Mach number:
+
+| Burner | Air | Simulated drag (use this) | Area rule |
+|---|---|---:|---:|
+| 1700 K, 88 mm throat | standard | **94%** | 37% |
+| | 15 K colder | over 99% | 76% |
+| | 15 K warmer | 52% | 4% |
+| 1800 K, 90 mm throat | standard | **99%** | 64% |
+| | 15 K colder | over 99% | 91% |
+| | 15 K warmer | 81% | 15% |
+
+**These shares assume that the burner works and that the simulation is right within −12% and +25%.** The ranges are judgement,
+so use the shares to rank options, not as the chance of success. The burner has never run, 1800 K must be proven on the stand, and no part
+of this drag has been measured. If the pressure drag is 25% above the simulation in every draw, the 1700 K share is 72%, and at
+40% above, which is the area-rule figure, it is 40%.
 
 Thrust includes the 1% pressure loss of the straight tailpipe (46 §5), about 8 N. An independent check from
 conservation laws gives 656 N without that loss, against 658 N here, and odds of 38% and 66% before it.
-**The odds are sensitive to how the wave drag is computed; see the end of §2.**
+**The odds depend more on the drag method than on the hardware.** That is why both are shown.
 
 Doc 41 gives 524 N by its own method, 500–560 N. It counts less friction and about 24 N less for gaps
 and probes. The two differ by about 10%, which is as well as either method can be trusted.
 
 ## 2. Why the drag is uncertain
+
+**Simulated drag.** Doc 49 (PR 8) gives 188 N of pressure drag at Mach 1.05. It replaces 263 N here: all the wave, junction and
+fairing terms, the cancellation and the spill. Friction, base, gaps, scoop and induced drag (322 N) stay. Two checks support it: its 66 N of
+drag on the air ahead of the lip matches the 68 N from a momentum balance here, and its flow of 1.05 kg/s matches the engine. It is inviscid, at zero lift, and reads 23% low
+on one tunnel body and 13% high on a wing and body, hence the uneven range.
+
+**Other Mach numbers.** The finished fine mesh covers Mach 1.05 only. At 0.95, 1.00 and 1.10 a coarser mesh gives 27, 117 and 240 N.
+These are multiplied by 0.91, the ratio of the two meshes at Mach 1.05, and 1.02 is interpolated. Below 0.95 the area rule stays.
+This matters little: spare thrust at Mach 1.00 is 220 N, so Mach 1.05 always decides. The same scale factor is drawn for all Mach numbers in one draw.
+
+The rest of this section is the older area-rule estimate, kept for comparison.
 
 Wave drag from the area rule, as a multiple of the ideal Sears-Haack body:
 
@@ -55,18 +76,40 @@ because the lip and the base are abrupt:
 
 | Terms | Drag, 60% case | Closing at 1700 K | Closing at 1800 K, 90 mm throat |
 |---:|---:|---:|---:|
-| 40 (used here) | 585 N | 0.33 | 0.64 |
+| 40 (used in the area-rule case) | 585 N | 0.33 | 0.64 |
 | 75 | 602 N | 0.21 | 0.47 |
 | 100 | 612 N | 0.12 | 0.40 |
 
 (500 draws each.) At Mach 1.05 the real waves smooth out such fine detail. A separate area-rule calculation with oblique cuts at
 Mach 1.05 gave 113 N for the body and 175–189 N for body, wing and tail, below the 40-term result with its
 lip allowance, so 100 terms is probably too harsh. The choice moves the odds by as much as the hardware does, which is one
-more reason to run CFD before cutting parts.
+more reason to prefer the simulation.
 
 An intake-lip allowance of 0.24 Sears-Haack (about 24 N) is added, as in 44.
 
 ## 3. Drag, thrust and uncertainty
+
+With simulated drag. "Range" varies only the simulated part by −12% and +25%.
+
+| Mach | Thrust | Drag | Range | Spare |
+|---|---:|---:|---|---:|
+| 0.95 | 598 | 296 | 293–302 | +302 |
+| 1.00 | 623 | 403 | 390–429 | +220 |
+| 1.05 | 650 | 510 | 487–557 | +140 |
+| 1.10 | 677 | 566 | 540–621 | +111 |
+
+| Case, 900 draws, simulated drag | Share closing | Worst-point spare, P10 / P50 / P90, N |
+|---|---|---|
+| 1700 K | **0.94** | +12 / +60 / +105 |
+| 1600 K | 0.90 | +1 / +42 / +83 |
+| 1500 K | 0.64 | −30 / +10 / +50 |
+| 1700 K, 15 K warmer | 0.52 | −44 / +2 / +46 |
+| 1700 K, 15 K colder | 0.99 | +51 / +119 / +181 |
+| 1800 K, 90 mm throat | **0.99** | +46 / +94 / +141 |
+| 1800 K, 90 mm throat, 15 K warmer | 0.81 | −14 / +34 / +78 |
+| 1800 K, 90 mm throat, 15 K colder | over 0.99 | +86 / +157 / +219 |
+
+Area rule, for comparison:
 
 | Mach | Thrust | Drag, none | Drag, 60% | Drag, full |
 |---|---|---|---|---|
@@ -100,6 +143,8 @@ towards the bad side: median sampled thrust is 586 N at 1700 K, not 650 N.
 
 ## 4. What still helps
 
+This table uses the area rule, because only the chosen shape has been simulated. Read it as a ranking.
+
 | Trade, body re-optimised each time | Nominal spare N | Median worst point N | Share closing |
 |---|---|---|---|
 | Wing 0.14 m², closure 300 mm (chosen) | +66 | −16 | 0.38 |
@@ -110,8 +155,8 @@ towards the bad side: median sampled thrust is 586 N at 1700 K, not 650 N.
    1690 K once the tailpipe loss is included. The nominal liner estimate rises from 1332 to 1381 K, so its already short life gets shorter.
 2. **Fly the record attempt on a cold day.** It is worth more than any design change here and costs
    nothing. On a warm day the attempt should not be made.
-3. **Settle the wave cancellation with whole-aircraft CFD** at Mach 0.95, 1.00, 1.05 and 1.10,
-   validated on a Whitcomb model. It decides 131 N, more than any other open item.
+3. **Confirm the simulation.** Finish the finer mesh and add friction on the whole aircraft (49 §6), then compare with
+   measured flight drag below Mach 1 before the attempt.
 4. **Keep the wing at 0.14 m².**
 
 **Lip.** 80 mm is acceptable. Lip Mach in static running is 0.49, or 0.53 if the open throat makes the compressor pass 5%
@@ -120,12 +165,13 @@ lip suction. A smaller lip is not worth it: 78 mm gains 3 N more and runs at up 
 inlet throat must be no more than about 2 mm smaller than the lip, and static running needs a bellmouth
 or a check for separation.
 
-**Do not change the 430 N drag contract in 18 on this evidence.** Until the CFD exists, use 585 N as
-the working drag, with 530–665 N as the range.
+**Do not change the 430 N drag contract in 18 on this evidence alone.** Use 510 N as the working drag, with 455–590 N
+as the range, and check that a design still copes with 585 N.
 
 ## 5. Sortie
 
-Site at 1500 m, burner at 1700 K, lit at Mach 0.6, 7 s held at Mach 1.05.
+Site at 1500 m, burner at 1700 K, lit at Mach 0.6, 7 s held at Mach 1.05. Area-rule drag, to stay on the safe side; with the
+simulated drag the total is 2.80 kg, or 2.95 kg at 1800 K.
 
 | Phase | Time s | Fuel kg |
 |---|---|---|
@@ -151,7 +197,7 @@ Site at 1500 m, burner at 1700 K, lit at Mach 0.6, 7 s held at Mach 1.05.
 
 ## 6. Limits
 
-- The wave drag is a slender-body, Mach 1 method. It has no shock-boundary-layer
+- The simulated drag has no friction in the flow, lift, trim or control deflection (49 §4). The area-rule drag is a slender-body, Mach 1 method. It has no shock-boundary-layer
   separation, jet interaction or canopy. The rise with Mach number is an assumed shape (44).
 - The burner has never run. Flame holding (46 §7) is still the biggest propulsion risk.
 - The shape is a snapshot of PR 4. If the layout changes, rerun
