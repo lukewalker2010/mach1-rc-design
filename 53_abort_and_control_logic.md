@@ -43,8 +43,8 @@ then chokes it and drives engine exhaust temperature up. So:
 - The provisional ceiling on the engine's own probe is 750 °C, the top of the
   datasheet range. JetCat has not confirmed a trip value.
 - For a fixed nozzle, feed `nozzle_pos = 1`. The moving-nozzle logic stays.
-- Burn time is a caller-set limit. Doc 47 computes 19 s lit per dash. Use
-  25 s as the limit, which leaves margin. The 20 s
+- Burn time is a caller-set limit. Doc 47 computes 20 s lit per dash. Use
+  25 s as the limit, which leaves some margin. The 20 s
   value in the tests must not be carried into flight.
 
 ## Burn-through loop
