@@ -15,7 +15,7 @@ Prices are list prices seen on the linked pages, before tax and shipping.
 | AB29 thermocouple amps | MAX31856, not MAX6675 | Quote | Doc 53 |
 | L3–L9 dolly parts | Hold | — | Conflicts with rule 3.1 |
 | L15 weak link and jettison | Remove jettison | — | Conflicts with rule 3.1 |
-| New: wheels, if needed | Electron ER-40 set with brakes | $860 | Fallback, doc 51; rated to 17 kg only |
+| New: wheels, if needed | Electron ER-40 set with brakes | $860 | Fallback, doc 51; rated to 17 kg, below the 21.1 kg candidate |
 | AB10 fuel pump | Still no maker's page found for "Speck ZY-4S-12V" | — | Propulsion work owns the choice |
 
 The $9,662 total in 22 is not a budget until the engine quote arrives.

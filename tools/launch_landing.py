@@ -83,7 +83,7 @@ def exposed_wheel_drag(q_pa, dia_m=0.08, width_m=0.025, count=3, cd=1.0):
 def main():
     rho = isa_density(FIELD_ALT_M)
     print(f"Field density {rho:.3f} kg/m3 at {FIELD_ALT_M:.0f} m; S=0.14 m2")
-    for mass in (12.0, 13.6, 17.0, 20.0):
+    for mass in (13.6, 17.0, 18.6, 21.1):
         for clmax in (0.8, 1.0, 1.2):
             s = speeds(mass, clmax)
             v = s["touchdown"]

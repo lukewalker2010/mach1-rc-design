@@ -38,17 +38,23 @@ propulsion work's estimate of unlit static thrust with a fixed 88 mm throat.
 
 | Mass | CLmax | Touchdown | Energy | Stop, skid only | Stop, with drogue | Accelerate then stop |
 |---|---|---|---|---|---|---|
-| 12.0 kg | 0.8 | 51 m/s | 15.8 kJ | 498 m | 171 m | 551 m |
-| 13.6 kg | 0.8 | 55 m/s | 20.2 kJ | 560 m | 190 m | 630 m |
-| 13.6 kg | 1.0 | 49 m/s | 16.2 kJ | 454 m | 172 m | 509 m |
+| 13.6 kg, old budget | 1.0 | 49 m/s | 16.2 kJ | 454 m | 172 m | 509 m |
 | 17.0 kg | 1.0 | 55 m/s | 25.3 kJ | 560 m | 209 m | 647 m |
-| 20.0 kg | 0.8 | 66 m/s | 43.8 kJ | 810 m | 265 m | 961 m |
-| 20.0 kg | 1.0 | 59 m/s | 35.0 kJ | 654 m | 241 m | 775 m |
+| **18.6 kg, landing** | 0.8 | 64 m/s | 37.9 kJ | 756 m | 249 m | 886 m |
+| **18.6 kg, landing** | 1.0 | 57 m/s | 30.3 kJ | 611 m | 226 m | 715 m |
+| **21.1 kg, take-off** | 0.8 | 68 m/s | 48.7 kJ | 853 m | 278 m | 1021 m |
+| **21.1 kg, take-off** | 1.0 | 61 m/s | 39.0 kJ | 689 m | 252 m | 823 m |
 
-A site with 1000 m of usable straight surface covers every row up to 17 kg, even
-with the drogue failed. At 20 kg plan on 1500 m, because 961 m leaves no margin.
-The take-off run itself stays under about 155 m. That makes a fast landing workable, and no larger wing
-is needed. It replaces the 60 m stop and "roll + 150 m" abort limits in 18.
+The bold masses are the airframe candidate in doc 39 of pull request 4: 21.1 kg at
+the start, 18.25 kg dry, plus about 0.3 kg of landing fuel.
+
+**Plan on a 1500 m straight surface.** That covers an abort at full mass with the
+drogue failed. The take-off run itself is about 135–170 m. This replaces the
+60 m stop and "roll + 150 m" abort limits in 18.
+
+A larger wing is not essential but lowers the risk. At 18.6 kg, 0.17 m² cuts
+touchdown by about 6 m/s and 0.20 m² by about 10 m/s, at a drag cost the
+airframe work must judge. Each kilogram saved also helps.
 
 ## Options
 
@@ -56,7 +62,7 @@ is needed. It replaces the 60 m stop and "roll + 150 m" abort limits in 18.
 |---|---|---|
 | A. Dolly released in flight | Conflicts with 3.1 | Reject |
 | B. Ground cradle plus two belly skids | Unclear until Boom answers | **Preferred if Boom agrees.** Lightest, least drag |
-| C. Retractable wheels with brakes | Clearly allowed | **Fallback, reserve space now.** About 1.1 kg and $860 for the [Electron ER-40 set](https://www.turbines-rc.com/en/struts-sets-and-full-sets/2731-electron-er-40evo-tricycle-full-set-with-brakes-cc-viper-jet-225m-controller.html), rated to 17 kg, so **not enough for a 20 kg aircraft** |
+| C. Retractable wheels with brakes | Clearly allowed | **Fallback, reserve space now.** About 1.1 kg and $860 for the [Electron ER-40 set](https://www.turbines-rc.com/en/struts-sets-and-full-sets/2731-electron-er-40evo-tricycle-full-set-with-brakes-cc-viper-jet-225m-controller.html), rated to 17 kg, so **not enough for the 21.1 kg candidate**. No heavier set has been sourced |
 | D. Fixed exposed wheels | Allowed | Reject: about 320 N extra drag at Mach 1.05 |
 | E. Catapult or bungee | Not "own power" | Reject |
 
@@ -65,7 +71,12 @@ on a rear stop, and lift raises it straight out. The cradle brakes itself when
 empty. Supports go ahead of and behind every CG state. Steering at low speed must
 come from the aircraft's own controls to respect "under its own control".
 
-Option C risks. An 80 mm wheel turns at about 11,700–13,000 rpm at lift-off at 13.6 kg, up to 15,800 at 20 kg. No
+For the doc 39 candidate (CG 1242–1275 mm) use a front pad near 975 mm and a
+rear pad near 1750 mm, which leaves over 260 mm of margin each side. The rear pad
+sits under the hot section, at about 510 °C shell temperature unlit. Plastic will
+not survive there: use a steel shoe on an insulated, metal-framed mount.
+
+Option C risks. An 80 mm wheel turns at about 11,700–13,000 rpm at lift-off at 13.6 kg, up to 16,200 at 21.1 kg. No
 source gives a speed rating for these wheels, so spin-test them first. The main
 legs must sit behind the CG, where the present layout has no free volume.
 
@@ -79,6 +90,7 @@ legs must sit behind the CG, where the present layout has no free volume.
   ([Knacke values](https://nakka-rocketry.net/Appendix-K.htm)). The 1 kN limit is
   reached at 72 m/s at the field and 67 m/s at sea level.
 - A cross canopy (1.2) cuts the peak load about 30%. Test both.
+- At 18.6 kg touchdown may exceed 60 m/s, so the pilot waits for the speed to drop.
 - Add a mechanical door lock the servo must withdraw, because an in-flight
   opening at high speed would destroy the tail. A weak link may stay as damage
   protection, but if it parts in flight the attempt is void.
@@ -90,7 +102,7 @@ legs must sit behind the CG, where the present layout has no free volume.
 - **I-11:** gate becomes weight on ground and under 60 m/s; door moves off the
   hot tail section.
 - **18 §5.4:** replace 30 m/s and 60 m with the measured stall speed and a
-  1000 m site (1500 m at 20 kg).
+  1500 m site.
 
 ## Tests needed to close
 

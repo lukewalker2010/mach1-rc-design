@@ -72,6 +72,12 @@ mentioned, so ask Boom or carry two charged packs only as a backup.
 No published P550 running power was found. Measure it on the bench; the 1.8 Ah
 size depends on it. Margin over the calculated minimum is only 10%.
 
+## Fit
+
+The airframe candidate offers 690–810 mm, 38 mm deep above the duct. The 6S pack
+fits only on its side (108 long, 42 wide, 34 mm tall), with 4 mm to spare before
+padding and curvature. The autopilot on its standard carrier has not been checked.
+
 ## Tests needed to close
 
 1. Engine start and full run on 6S, logging voltage and current.
