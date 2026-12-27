@@ -45,6 +45,7 @@ Passing software checks do not constitute aircraft qualification.
 | [44 — Flight performance](44_flight_performance.md) | Engine cycle, drag, mission and uncertainty: documented configuration does not reach M1.05; four proposed changes |
 | [45 — Afterburner re-match](45_afterburner_rematch.md) | Why the 80 mm liner and 45/55 mm throats cannot work; 110 mm proposal, stand test order and stop rule |
 | [46 — Afterburner candidate](46_afterburner_candidate.md) | 110 mm fixed-throat candidate: flameholder, fuel, cooling, CAD, mass 3.1 kg installed, flame-stability stand plan |
+| [47 — Integrated performance](47_integrated_performance.md) | Layout 39 with afterburner 46: 658 N thrust, 563 N drag (501–657), about 14 N median spare; CFD of wave cancellation is the deciding evidence |
 
 ## Geometry and manufacture
 

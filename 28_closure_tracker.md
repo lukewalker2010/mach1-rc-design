@@ -38,6 +38,8 @@ in [25](25_readiness_review.md).
   existing cooling schedule and CAD do not carry over. No finding is closed.
 - **R07/R08:** a 110 mm fixed-throat candidate with validated CAD and a stand plan is in 46.
   Ram-air film cooling is ruled out: ram pressure is below duct pressure.
+- **R07:** the integrated layout with that afterburner closes only thinly at M1.05 (47).
+  Drag is 501–657 N depending on wave cancellation; whole-aircraft CFD is needed.
 
 ## Status semantics
 - **ASSIGNED:** a worker owns implementation; no result accepted yet.
