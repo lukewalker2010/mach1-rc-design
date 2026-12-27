@@ -50,6 +50,7 @@ Passing software checks do not constitute aircraft qualification.
 | [54 — Systems parts and actions](54_systems_bom_and_actions.md) | Changes to 22, questions for Boom, test order |
 | [55 — Front landing skid](55_front_landing_skid.md) | Friction-hinge skid candidate, landing loads, drop test; untested |
 | [34 — Bench software](34_bench_software.md) | Implemented event ingestion, force-domain calibration, static screening and concurrent-log checking |
+| [49 — Transonic flow simulation](49_transonic_simulation.md) | Inviscid 3-D run of the proposed layout (41): about 510 N drag at Mach 1.05 (455–589) against 650 N estimated thrust; not test data, no friction on wing or tail |
 | [35 — Rig/manufacturing](35_manufacturing_rig.md) | Bolt/beam/anchor equilibrium and evidence-record integrity validation |
 | [36 — AB CAD repair](36_afterburner_cad_repair.md) | STEP import defects repaired; all parts and assembly now single solids, z = 0–385 mm |
 | [37 — Wing box-spar candidate](37_box_spar_candidate.md) | Fit-first 50%-chord closed box, sized caps and contained front/rear rib DXFs; laminate and joint qualification open |
@@ -98,6 +99,7 @@ python3 tools/front_skid.py
 python3 tools/mach_error_budget.py
 python3 tools/power_architecture.py
 python3 tools/rig_loads.py
+python3 proposals/cfd/drag_total.py
 python3 tools/step_validate.py
 python3 tools/ab_cooling.py
 python3 tools/cg_candidates.py

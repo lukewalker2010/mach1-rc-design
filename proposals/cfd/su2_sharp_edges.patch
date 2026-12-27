@@ -1,0 +1,137 @@
+diff --git a/Common/include/geometry/CGeometry.hpp b/Common/include/geometry/CGeometry.hpp
+index f515e03..3dbd7f2 100644
+--- a/Common/include/geometry/CGeometry.hpp
++++ b/Common/include/geometry/CGeometry.hpp
+@@ -243,6 +243,10 @@ class CGeometry {
+   /*!< \brief Corrected normals on nodes with shared symmetry markers. */
+   vector<std::unordered_map<unsigned long, std::array<su2double, MAXNDIM>>> symmetryNormals;
+ 
++  /*!< \brief Euler-wall nodes on sharp edges, where one averaged normal is meaningless. The wall pressure
++   * is applied weakly there. The array is the normal of a symmetry plane sharing the node (or zero). */
++  vector<std::unordered_map<unsigned long, std::array<su2double, MAXNDIM>>> sharpWallNodes;
++
+   /*!< \brief Bool if boundary-marker is straight(2D)/plane(3D) for each local marker. */
+   vector<bool> boundIsStraight;
+   vector<su2double> SurfaceAreaCfgFile; /*!< \brief Total Surface area for all markers. */
+diff --git a/Common/src/geometry/CGeometry.cpp b/Common/src/geometry/CGeometry.cpp
+index 4af47d3..d76e2da 100644
+--- a/Common/src/geometry/CGeometry.cpp
++++ b/Common/src/geometry/CGeometry.cpp
+@@ -2574,12 +2574,68 @@ void CGeometry::ComputeModifiedSymmetryNormals(const CConfig* config) {
+        * normals, in this case we don't need to store the corrected normal, using the original in the gradient
+        * correction will have no effect since previous corrections will remove components in this direction). ---*/
+       const su2double area = GeometryToolbox::Norm(int(MAXNDIM), iNormal.data());
+-      if (area > 1e-12) {
++      /* Surfaces that meet at under ~17 deg (sharp edges on a symmetry plane) keep their own
++       * normals; orthogonalizing them would force a stagnation point there. */
++      if (area > 0.3) {
+         for (auto iDim = 0ul; iDim < MAXNDIM; ++iDim) iNormal[iDim] /= area;
+         symmetryNormals[iMarker][iVertex] = iNormal;
+       }
+     }
+   }
++
++  /*--- Flag sharp Euler-wall nodes: the vector sum of the adjacent face areas is much smaller than
++   * their scalar sum, or the wall meets a symmetry plane at a shallow angle. ---*/
++  sharpWallNodes.clear();
++  sharpWallNodes.resize(nMarker);
++  for (auto iMarker = 0u; iMarker < nMarker; ++iMarker) {
++    if (config->GetMarker_All_KindBC(iMarker) != EULER_WALL) continue;
++    std::vector<su2double> scalarArea(nVertex[iMarker], 0.0);
++    for (auto iElem = 0ul; iElem < nElem_Bound[iMarker]; ++iElem) {
++      const auto* elem = bound[iMarker][iElem];
++      const auto nNode = elem->GetnNodes();
++      su2double n[MAXNDIM] = {};
++      const auto* a = nodes->GetCoord(elem->GetNode(0));
++      const auto* b = nodes->GetCoord(elem->GetNode(1));
++      if (nDim == 2) {
++        n[0] = b[1] - a[1];
++        n[1] = a[0] - b[0];
++      } else {
++        const auto* c = nodes->GetCoord(elem->GetNode(2));
++        su2double u[3], v[3];
++        if (nNode == 4) {
++          const auto* d = nodes->GetCoord(elem->GetNode(3));
++          for (int k = 0; k < 3; ++k) { u[k] = 0.5 * (c[k] - a[k]); v[k] = d[k] - b[k]; }
++        } else {
++          for (int k = 0; k < 3; ++k) { u[k] = 0.5 * (b[k] - a[k]); v[k] = c[k] - a[k]; }
++        }
++        GeometryToolbox::CrossProduct(u, v, n);
++      }
++      const su2double area = GeometryToolbox::Norm(int(MAXNDIM), n) / nNode;
++      for (auto iNode = 0u; iNode < nNode; ++iNode) {
++        const auto iVertex = nodes->GetVertex(elem->GetNode(iNode), iMarker);
++        if (iVertex >= 0) scalarArea[iVertex] += area;
++      }
++    }
++    for (auto iVertex = 0ul; iVertex < nVertex[iMarker]; ++iVertex) {
++      const auto iPoint = vertex[iMarker][iVertex]->GetNode();
++      if (!nodes->GetDomain(iPoint)) continue;
++      su2double normal[MAXNDIM] = {};
++      vertex[iMarker][iVertex]->GetNormal(normal);
++      const su2double area = GeometryToolbox::Norm(int(MAXNDIM), normal);
++      bool sharp = area < 0.9 * scalarArea[iVertex];
++      std::array<su2double, MAXNDIM> sym = {};
++      for (auto jMarker = 0u; jMarker < nMarker; ++jMarker) {
++        if (config->GetMarker_All_KindBC(jMarker) != SYMMETRY_PLANE) continue;
++        const auto jVertex = nodes->GetVertex(iPoint, jMarker);
++        if (jVertex < 0) continue;
++        vertex[jMarker][jVertex]->GetNormal(sym.data());
++        const su2double symArea = GeometryToolbox::Norm(int(MAXNDIM), sym.data());
++        for (auto& x : sym) x /= symArea;
++        if (fabs(GeometryToolbox::DotProduct(int(MAXNDIM), sym.data(), normal)) > 0.5 * area) sharp = true;
++      }
++      if (sharp) sharpWallNodes[iMarker][iVertex] = sym;
++    }
++  }
+ }
+ 
+ void CGeometry::ComputeSurfStraightness(const CConfig* config, bool print_on_screen) {
+diff --git a/SU2_CFD/include/gradients/correctGradientsSymmetry.hpp b/SU2_CFD/include/gradients/correctGradientsSymmetry.hpp
+index 3a63534..678681f 100644
+--- a/SU2_CFD/include/gradients/correctGradientsSymmetry.hpp
++++ b/SU2_CFD/include/gradients/correctGradientsSymmetry.hpp
+@@ -122,6 +122,9 @@ void correctGradientsSymmetry(CGeometry& geometry, const CConfig& config, const
+ 
+       const auto iPoint = geometry.vertex[iMarker][iVertex]->GetNode();
+ 
++      /*--- No reflection at sharp wall edges. ---*/
++      if (geometry.sharpWallNodes[iMarker].count(iVertex)) continue;
++
+       /*--- Get the normal of the current symmetry. This may be the original normal of the vertex
+        * or a modified normal if there are intersecting symmetries. ---*/
+ 
+diff --git a/SU2_CFD/include/solvers/CFVMFlowSolverBase.inl b/SU2_CFD/include/solvers/CFVMFlowSolverBase.inl
+index 1d88295..03d67e9 100644
+--- a/SU2_CFD/include/solvers/CFVMFlowSolverBase.inl
++++ b/SU2_CFD/include/solvers/CFVMFlowSolverBase.inl
+@@ -1134,6 +1134,29 @@ void CFVMFlowSolverBase<V, FlowRegime>::BC_Sym_Plane(CGeometry* geometry, CSolve
+ 
+     su2double Normal[MAXNDIM] = {}, UnitNormal[MAXNDIM] = {};
+     geometry->vertex[val_marker][iVertex]->GetNormal(Normal);
++
++    /*--- Sharp Euler-wall edges: apply the wall pressure weakly and leave the velocity free. ---*/
++    const auto itSharp = geometry->sharpWallNodes[val_marker].find(iVertex);
++    if (itSharp != geometry->sharpWallNodes[val_marker].end()) {
++      const auto& sym = itSharp->second;
++      su2double proj = 0.0;
++      for (auto iDim = 0u; iDim < nDim; iDim++) proj += Normal[iDim] * sym[iDim];
++      const su2double pressure = nodes->GetPressure(iPoint);
++      const su2double gm1 = config->GetGamma() - 1.0;
++      su2double dp[MAXNVAR] = {};
++      dp[0] = 0.5 * gm1 * nodes->GetVelocity2(iPoint);
++      for (auto iDim = 0u; iDim < nDim; iDim++) dp[iDim + 1] = -gm1 * nodes->GetVelocity(iPoint, iDim);
++      dp[nDim + 1] = gm1;
++      auto* block = implicit ? Jacobian.GetBlock(iPoint, iPoint) : nullptr;
++      for (auto iDim = 0u; iDim < nDim; iDim++) {
++        const su2double area = -(Normal[iDim] - proj * sym[iDim]);
++        LinSysRes(iPoint, iDim + iVel) += pressure * area;
++        if (implicit)
++          for (auto jVar = 0u; jVar < nDim + 2; jVar++)
++            block[(iDim + iVel) * nVar + jVar] += SU2_TYPE::GetValue(area * dp[jVar]);
++      }
++      continue;
++    }
+     const auto it = geometry->symmetryNormals[val_marker].find(iVertex);
+ 
+     if (it != geometry->symmetryNormals[val_marker].end()) {
