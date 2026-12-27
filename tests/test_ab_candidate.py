@@ -14,9 +14,10 @@ class Candidate(unittest.TestCase):
         self.e, self.g = Engine(), ab.G
 
     def test_agreed_envelope(self):
-        self.assertEqual(self.g.total_len, 925)
+        self.assertEqual(self.g.total_len, 975)
         self.assertLessEqual(self.g.envelope, 130)
-        self.assertLessEqual(self.g.exit_od, 96)
+        self.assertEqual(self.g.neck_z + 1625, 2430)
+        self.assertLessEqual(round(self.g.exit_od, 3), 94)
         self.assertTrue(.27 <= self.g.blockage <= .33)
 
     def test_fixed_throat_reproduces_normal_match(self):
@@ -50,12 +51,17 @@ class Candidate(unittest.TestCase):
         c = ab.liner(1700, 1118, 1.05, .085, .45)
         self.assertTrue(1118 < c["shell"] < c["liner"] < 1700)
 
+    def test_tailpipe_needs_its_film(self):
+        self.assertLess(ab.tailpipe()["wall"], 1450)
+        self.assertGreater(ab.tailpipe(eta_film=0)["wall"], ab.tailpipe()["wall"] + 80)
+        self.assertLess(ab.tailpipe()["loss"], .02)
+
     def test_committed_cad_and_hole_table(self):
         for part in ("diffuser", "spray_ring", "gutter", "liner", "shell", "throat_ring_88", "assembly"):
             self.assertTrue((HERE / f"abc_{part}.step").exists(), part)
         rows = list(csv.DictReader((HERE / "abc_cooling_holes.csv").open()))
-        self.assertEqual(sum(int(r["holes"]) for r in rows), self.g.cool_rows * self.g.cool_per_row)
-        self.assertLess(max(float(r["z_mm"]) for r in rows), self.g.burner_end)
+        self.assertEqual(sum(int(r["holes"]) for r in rows), (self.g.cool_rows + self.g.pipe_rows) * self.g.cool_per_row)
+        self.assertLess(max(float(r["z_mm"]) for r in rows), self.g.total_len - self.g.ring_len)
 
     def test_step_solids_when_ocp_available(self):
         from tools import step_validate as sv
@@ -63,7 +69,7 @@ class Candidate(unittest.TestCase):
         if ocp is None:
             self.skipTest("OCP not installed")
         for part, z0, z1 in (("diffuser", 0, 125), ("spray_ring", 15.5, 20.5), ("gutter", 94, 122),
-                             ("liner", 126, 899), ("shell", 125, 900), ("throat_ring_88", 900, 925)):
+                             ("liner", 126, 949), ("shell", 125, 950), ("throat_ring_88", 942, 975)):
             r = sv.inspect(HERE / f"abc_{part}.step", ocp)
             self.assertEqual((r["solids"], r["zero_volume"]), (1, 0), part)
             self.assertTrue(math.isclose(r["zmin"], z0, abs_tol=.75) and math.isclose(r["zmax"], z1, abs_tol=.75), part)

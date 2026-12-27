@@ -25,9 +25,11 @@ RI = g.shell_id / 2
 RO = g.shell_od / 2
 LI = g.bore / 2
 LO = LI + g.liner_t
-ZB, ZL = g.burner_end, g.total_len
+ZB, ZN, ZL = g.burner_end, g.neck_z, g.total_len
+RP = g.pipe_d / 2              # straight tailpipe behind the cone
+RS = g.exit_od / 2             # shell outside radius there
 ZR = ZL - g.ring_len          # throat ring starts here
-FL_R = RI + 4.6               # flange outer radius, inside the 130 mm envelope
+FL_R = RI + 4.6               # flange outer radius, inside the 133 mm envelope
 
 
 def rev(pts):
@@ -39,10 +41,6 @@ def polar(n, r, d, z0, h, start=0.0):
     """n axial holes as one cutter."""
     return (cq.Workplane("XY").workplane(offset=z0)
             .polarArray(r, start, 360, n).circle(d / 2).extrude(h))
-
-
-def taper(z, r0, r1):
-    return r0 + (r1 - r0) * (z - ZB) / (ZL - ZB)
 
 
 def radial(d, r0, r1, z, ang):
@@ -109,8 +107,8 @@ def gutter():
 def liner():
     z0 = g.diffuser_len + 1.0
     zt = ZR - 1.0
-    ri = taper(zt, LI, g.throat_d / 2)
-    body = rev([(LI, z0), (LI, ZB), (ri, zt), (ri + g.liner_t, zt), (LO, ZB), (LO, z0)])
+    t = g.liner_t
+    body = rev([(LI, z0), (LI, ZB), (RP, ZN), (RP, zt), (RP + t, zt), (RP + t, ZN), (LO, ZB), (LO, z0)])
     # three rows of stand-off pads; they do not touch the shell when cold
     pads = None
     for z in (z0 + 40, (z0 + ZB) / 2, ZB - 40):
@@ -138,14 +136,11 @@ def liner():
 
 def shell():
     z0, t = g.diffuser_len, g.shell_t
-    re = g.exit_od / 2 - t
-    zt = ZR
-    r_end = taper(zt, RI, re)
-    body = rev([(RI, z0), (RI, ZB), (r_end, zt), (r_end + t, zt), (RI + t, ZB), (RI + t, z0)])
+    body = rev([(RI, z0), (RI, ZB), (RS - t, ZN), (RS - t, ZR), (RS, ZR), (RS, ZN), (RI + t, ZB), (RI + t, z0)])
     body = body.union(rev([(RI, z0), (FL_R, z0), (FL_R, z0 + 1.5), (RI, z0 + 1.5)]))
-    # rear flange carrying the throat ring: small screws, inside the closure
-    body = body.union(rev([(r_end, zt - 2), (r_end + 6, zt - 2), (r_end + 6, zt), (r_end, zt)]))
-    body = body.cut(polar(N_BOLT, r_end + 3.4, 2.2, zt - 3, 4))
+    # six radial screws hold the throat ring; no room for a flange inside the tail
+    for i in range(6):
+        body = body.cut(radial(2.1, RS - 2, RS + 2, ZR - 4, 60 * i))
     boss = radial(16, RI - .2, RI + 5, g.gutter_z + 22, 0)
     body = body.union(boss.cut(cq.Workplane("XY").circle(RI).extrude(ZL)))
     return body.cut(radial(10, 40, 80, g.gutter_z + 22, 0))
@@ -153,15 +148,20 @@ def shell():
 
 def throat_ring(d=None):
     d = d or g.throat_d
-    re = g.exit_od / 2 - g.shell_t
-    r0 = taper(ZR, RI, re)
-    rin = taper(ZR, LI, g.throat_d / 2)
     t = .8
-    ring = rev([(rin + .6, ZR), (d / 2, ZL - 4), (d / 2, ZL), (d / 2 + t, ZL), (d / 2 + t, ZL - 4), (rin + .6 + t, ZR)])
-    # perforated support disc: lets annulus gas out along the throat ring
-    disc = rev([(rin + .6, ZR), (r0 + 6, ZR), (r0 + 6, ZR + 1.5), (rin + .6, ZR + 1.5)])
-    disc = disc.cut(polar(N_BOLT, r0 + 3.4, 2.2, ZR - 1, 4))
-    return ring.union(disc)
+    ring = rev([(RP, ZR), (d / 2, ZL - 4), (d / 2, ZL), (d / 2 + t, ZL), (d / 2 + t, ZL - 4), (RP + t, ZR)])
+    # sleeve over the shell end (95 mm outside) on a disc; the notches in the
+    # disc let annulus gas out along the outside of the ring
+    so = RS + .5
+    ring = ring.union(rev([(RP + .3, ZR), (so, ZR), (so, ZR + 1.5), (RP + .3, ZR + 1.5)]))
+    ring = ring.union(rev([(RS + .05, ZR - 8), (so, ZR - 8), (so, ZR + 1.5), (RS + .05, ZR + 1.5)]))
+    for i in range(24):        # g.vent_area: this gas is what cools the tailpipe
+        slot = (cq.Workplane("XY").box(1.0, g.vent_w, 4, centered=(False, True, True))
+                .translate((RP + .8, 0, ZR)).rotate((0, 0, 0), (0, 0, 1), 15 * i + 7.5))
+        ring = ring.cut(slot)
+    for i in range(6):
+        ring = ring.cut(radial(2.1, RS - 2, RS + 2, ZR - 4, 60 * i))
+    return ring
 
 
 def write_hole_table():
@@ -171,6 +171,9 @@ def write_hole_table():
     for k in range(g.cool_rows):
         p = 360 / g.cool_per_row
         rows.append(f"{k+1},{z0+12+k*step:.2f},{g.cool_per_row},{g.cool_d},{90+p*.5*(k%2):.2f},{p:.2f}")
+    for k in range(g.pipe_rows):      # film rows along the straight tailpipe
+        z = g.neck_z + 5 + k * (ZR - 45 - g.neck_z) / (g.pipe_rows - 1)
+        rows.append(f"{g.cool_rows+k+1},{z:.2f},{g.cool_per_row},{g.pipe_hole_d},{90+p*.5*(k%2):.2f},{p:.2f}")
     (HERE / "abc_cooling_holes.csv").write_text("\n".join(rows) + "\n")
 
 

@@ -24,18 +24,21 @@ SIGMA = 5.67e-8
 @dataclass(frozen=True)
 class Geometry:
     """Millimetres. z = 0 at the engine turbine-exit flange, +z aft.
-    Envelope agreed with the airframe candidate: 925 mm long, 130 mm clear to
-    z = 675, closing to 96 mm at the exit. Station = 1675 + z."""
+    Envelope agreed with the airframe layout (41): 975 mm long, 133 mm clear to
+    z = 675, 94 mm outside from z = 805 to the exit. Station = 1625 + z."""
     inlet_d: float = 95.0        # ASSUMED turbine-exit duct bore, stock nozzle removed
     diffuser_len: float = 125.0  # diffuser grows to the shell bore; liner starts here
     bore: float = 110.0          # liner inside diameter
     liner_t: float = 0.3         # carries only the cooling pressure drop
     gap: float = 4.0             # turbine-gas cooling annulus
-    exit_gap: float = 1.5
+    exit_gap: float = 1.3
     shell_t: float = 0.4
     blanket: float = 4.0
     burner_end: float = 675.0    # start of the convergent closure
-    total_len: float = 925.0
+    cone_len: float = 130.0      # short cone, then a straight tailpipe beside the tail hubs
+    pipe_d: float = 90.0         # tailpipe bore; also the largest throat that fits
+    total_len: float = 975.0
+    vent_w: float = 7.5          # 24 slots of 1.0 mm that let annulus gas out at the ring
     ring_len: float = 25.0       # exchangeable throat ring
     throat_d: float = 88.0
     spray_z: float = 18.0
@@ -53,6 +56,8 @@ class Geometry:
     cool_rows: int = 24
     cool_per_row: int = 24
     cool_d: float = 2.0
+    pipe_rows: int = 4           # film rows in the tailpipe
+    pipe_hole_d: float = 1.5
 
     @property
     def shell_id(self):
@@ -68,7 +73,11 @@ class Geometry:
 
     @property
     def exit_od(self):
-        return self.throat_d + 2 * (self.liner_t + self.exit_gap + self.shell_t)
+        return self.pipe_d + 2 * (self.liner_t + self.exit_gap + self.shell_t)
+
+    @property
+    def neck_z(self):
+        return self.burner_end + self.cone_len
 
     @property
     def burner_len(self):
@@ -257,6 +266,31 @@ def liner_buckling_margin(p6=2.0e5, dp_frac=.025, E=1.3e11, knock=.5, g=G):
     return pcr / (dp_frac * p6)
 
 
+def tailpipe(T7=1700., T5=1118., p6=1.95e5, w=1.1, cd=.62, eta_film=.35, h_scale=1.0, g=G):
+    """Wall of the straight tailpipe. Annulus gas leaves through film rows in
+    the pipe and 24 slots at the ring; both see a near-choked pressure ratio.
+    eta_film is ASSUMED; 0 is no film. Returns K, kg/s and the pipe's friction loss as a
+    fraction of total pressure with the design throat behind it."""
+    r, L = g.pipe_d / 2e3, (g.total_len - g.ring_len - g.neck_z) / 1e3
+    choked = cd * p6 * flow_parameter(1.0, GT) / math.sqrt(R * T5)
+    slots = choked * 24 * g.vent_w * 1.0e-6
+    film = choked * g.pipe_rows * g.cool_per_row * math.pi / 4 * (g.pipe_hole_d / 1e3) ** 2
+    m = slots + film / 2       # mean over the pipe length
+    gap = math.pi * ((g.exit_od / 2 - g.shell_t) ** 2 - (g.pipe_d / 2 + g.liner_t) ** 2) * 1e-6
+    mu, k, Pr = 4.5e-5, .075, .7
+
+    def h(flux, D):
+        return .023 * (flux * D / mu) ** .8 * Pr ** .4 * k / D
+    hg = h_scale * h(w / (math.pi * r * r), 2 * r)
+    ha = h(m / gap, 2 * g.exit_gap / 1e3)
+    Tg, Tc, A = T7 - eta_film * (T7 - T5), T5, 2 * math.pi * r * L
+    for _ in range(50):        # downstream end, where the annulus gas is hottest
+        Tw = (hg * Tg + ha * Tc) / (hg + ha)
+        Tc = T5 + hg * A * (Tg - Tw) / (m * 1150.)
+    M = subsonic_mach(flow_parameter(1.0, GW) * (g.throat_d / g.pipe_d) ** 2, GW) or 1.0
+    return dict(wall=Tw, slots=slots, film=film, loss=.5 * GW * M * M * 4 * .004 * L / (2 * r))
+
+
 def cooling_holes(mcool, p6=2.0e5, T5=1118., dp_frac=.025, d_mm=2.0, cd=.62):
     """Liner holes needed to pass the annulus flow at the available drop."""
     rho = p6 / (R * T5)
@@ -267,7 +301,7 @@ def cooling_holes(mcool, p6=2.0e5, T5=1118., dp_frac=.025, d_mm=2.0, cd=.62):
 def main():
     e, g = Engine(), G
     print("CANDIDATE 110 mm AFTERBURNER - proposal, no hardware evidence (46)")
-    print(f"  length {g.total_len:.0f} mm, station 1675-2600, shell OD {g.shell_od:.0f}, clear diameter with blanket {g.envelope:.0f}, "
+    print(f"  length {g.total_len:.0f} mm, station 1625-2600, shell OD {g.shell_od:.0f}, clear diameter with blanket {g.envelope:.0f}, "
           f"exit OD {g.exit_od:.0f}, flame length {g.burner_len:.0f} mm, blockage {100*g.blockage:.0f}%")
     m = match(e, 1.05, 3048, 1700)
     print("\n[1] FIXED THROAT, engine at max rpm (flow cap 1.05 / 1.15 of normal)")
@@ -327,6 +361,11 @@ def main():
     u = match(e, .5, 3048, None)
     c = liner(u["T5"], u["T5"], u["m9"], .08 * u["m9"], 0)
     print(f"  unlit cruise M0.5: shell {c['shell']:.0f} K")
+    for T7 in (1700, 1800):
+        w = [tailpipe(T7, m["T5"], eta_film=ef, h_scale=hs)["wall"] for ef, hs in ((.45, 1), (.35, 1), (.25, 1.3), (0, 1))]
+        print(f"  tailpipe wall at {T7} K: {w[0]:.0f} / {w[1]:.0f} / {w[2]:.0f} K good, nominal, poor film; {w[3]:.0f} K with none")
+    q = tailpipe()
+    print(f"  tailpipe cooling {1e3*q['slots']:.0f} g/s through slots, {1e3*q['film']:.0f} g/s through film rows; friction loss {100*q['loss']:.1f}% of total pressure")
     c = liner(1700, m["T5"], m["m9"], .08 * m["m9"], .45)
     for air in (.015, .033, .06):
         for b in (4., 8.):

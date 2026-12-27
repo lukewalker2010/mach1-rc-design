@@ -20,7 +20,7 @@ for n,c in col.items():
                 xs=[V[i].z for i in tr]; ys=[V[i].x for i in tr]
                 a.fill(xs,ys,color=c,lw=.6,ec=c,label=lab[n] if first and a is ax[0] else None); first=False if a is ax[0] else first
 for a in ax: a.set_aspect('equal'); a.set_ylabel('Radius, mm')
-ax[0].set_xlim(-10,935); ax[1].set_xlim(-8,200); ax[1].set_ylim(-68,68); ax[0].set_ylim(-75,75)
+ax[0].set_xlim(-10,985); ax[1].set_xlim(-8,200); ax[1].set_ylim(-68,68); ax[0].set_ylim(-75,75)
 ax[1].set_xlabel('Distance aft of the engine flange, mm')
 ax[0].set_title('110 mm afterburner candidate, lengthwise section (gas flows left to right)',loc='left')
 ax[1].set_title('Front end enlarged',loc='left')
