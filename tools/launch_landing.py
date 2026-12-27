@@ -18,6 +18,9 @@ FIELD_ALT_M = 1500.0          # representative high-desert field, assumption
 CX_FLAT_CIRCULAR = 1.7        # infinite-mass opening coefficient, Knacke via
 CX_CROSS = 1.2                # nakka-rocketry.net Appendix K
 CHUTE_CDS_M2 = 0.75 * 0.283   # legacy 08 §3.2 canopy
+# Doc 47 finds a 210 m run to 63 m/s at 22.15 kg with drag and thrust falling with
+# speed (90 mm throat). The constant-force formula below gives 152 m.
+RUN_FACTOR = 210 / 152
 HARDPOINT_N = 1000.0          # 18 §5.4 design reference, not a rating
 
 
@@ -27,12 +30,12 @@ def speeds(mass_kg, clmax, area=0.14, rho=None):
             "approach": APPROACH_RATIO * vs, "touchdown": TOUCHDOWN_RATIO * vs}
 
 
-def takeoff_roll(mass_kg, v_m_s, thrust_n, mu=0.05):
-    """Constant net force; ignores aerodynamic drag and thrust lapse."""
+def takeoff_roll(mass_kg, v_m_s, thrust_n, mu=0.05, factor=RUN_FACTOR):
+    """Constant net force, scaled by `factor` for drag and thrust lapse."""
     a = thrust_n / mass_kg - mu * G
     if a <= 0:
         raise ValueError("no net acceleration")
-    return v_m_s**2 / (2 * a)
+    return factor * v_m_s**2 / (2 * a)
 
 
 def stop_distance(mass_kg, v_m_s, mu, rho, cds=0.0, delay_s=1.0, lift_fraction=0.0):
@@ -88,21 +91,6 @@ def tail_first_slap(sink_m_s, pitch_deg, lift_fraction, cg_m=1.233, tail_m=2.53,
     omega = math.sqrt((sink_m_s * d / i)**2
                       + 2 * G * (1 - lift_fraction) * d * math.sin(math.radians(pitch_deg)) / i)
     return {"front_pad_m_s": omega * (tail_m - front_m), "nose_m_s": omega * tail_m}
-
-
-def front_skid_loads(mass_kg, front_pad_m_s, travel_m=0.10, efficiency=0.6, arm_m=0.23,
-                     swing_deg=26.0, damper_arm_m=0.04, cg_m=1.233, tail_m=2.53,
-                     front_m=1.065, length_m=2.6):
-    """Shoe force to stop the slap-down in `travel_m`, with full weight share.
-    efficiency = mean/peak damper force (assumed). Rigid airframe, no side load."""
-    if min(mass_kg, travel_m, arm_m, damper_arm_m) <= 0 or front_pad_m_s < 0 or not 0 < efficiency <= 1:
-        raise ValueError("invalid skid inputs")
-    d, r = tail_m - cg_m, tail_m - front_m
-    effective = mass_kg * (length_m**2 / 12 + d**2) / r**2
-    weight = mass_kg * G * d / r
-    force = (0.5 * effective * front_pad_m_s**2 / travel_m + weight) / efficiency
-    moment = force * arm_m * math.cos(math.radians(swing_deg))
-    return {"shoe_n": force, "arm_moment_nm": moment, "damper_n": moment / damper_arm_m}
 
 
 def pitchover_mu(front_m, cg_m, cg_height_m):

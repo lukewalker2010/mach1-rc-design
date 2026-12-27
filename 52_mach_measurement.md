@@ -23,9 +23,11 @@ the error falls towards that of the probe alone
 ([NACA Report 1364](https://ntrs.nasa.gov/api/citations/19930092348/downloads/19930092348.pdf)).
 
 The present probe projects about 20 mm (07 §3.1), or 0.1 diameter. **It needs a
-boom at least 315 mm ahead of the nose (1.7 × 185 mm), carrying both pitot and
-static ports.** An open intake adds its own error that changes with engine
-airflow, so the calibration must include a running engine.
+boom at least 1.7 body diameters ahead of the nose, carrying both pitot and
+static ports.** That is 315 mm for the original 185 mm body and 328 mm for the 193 mm
+body proposed in doc 41, which now carries a 330 mm boom.
+
+An open intake adds its own error that changes with engine airflow, so the calibration must include a running engine.
 
 ## Error budget at 10,000 ft
 

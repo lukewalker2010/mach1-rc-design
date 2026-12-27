@@ -38,19 +38,20 @@ propulsion work's estimate of unlit static thrust with a fixed 88 mm throat.
 
 | Mass | CLmax | Touchdown | Energy | Stop, skid only | Stop, with drogue | Accelerate then stop |
 |---|---|---|---|---|---|---|
-| 13.6 kg, old budget | 1.0 | 49 m/s | 16.2 kJ | 454 m | 172 m | 509 m |
-| 17.0 kg | 1.0 | 55 m/s | 25.3 kJ | 560 m | 209 m | 647 m |
-| **19.45 kg, landing** | 0.8 | 65 m/s | 41.4 kJ | 789 m | 259 m | 931 m |
-| **19.45 kg, landing** | 1.0 | 58 m/s | 33.1 kJ | 637 m | 235 m | 751 m |
-| **22.15 kg, take-off** | 0.8 | 70 m/s | 53.7 kJ | 894 m | 290 m | 1079 m |
-| **22.15 kg, take-off** | 1.0 | 62 m/s | 43.0 kJ | 721 m | 263 m | 870 m |
+| 13.6 kg, old budget | 1.0 | 49 m/s | 16.2 kJ | 454 m | 172 m | 530 m |
+| 17.0 kg | 1.0 | 55 m/s | 25.3 kJ | 560 m | 209 m | 680 m |
+| **19.45 kg, landing** | 0.8 | 65 m/s | 41.4 kJ | 789 m | 259 m | 986 m |
+| **19.45 kg, landing** | 1.0 | 58 m/s | 33.1 kJ | 637 m | 235 m | 795 m |
+| **22.15 kg, take-off** | 0.8 | 70 m/s | 53.7 kJ | 894 m | 290 m | 1150 m |
+| **22.15 kg, take-off** | 1.0 | 62 m/s | 43.0 kJ | 721 m | 263 m | 927 m |
 
 The bold masses are the airframe candidate in doc 41 (pull request 4, commit
 47a41a1) without wheels: 22.15 kg at the start, 19.15 kg dry, plus about 0.3 kg of
 landing fuel.
 
 **Plan on a 1500 m straight surface.** That covers an abort at full mass with the
-drogue failed. The take-off run itself is about 150–185 m. This replaces the
+drogue failed. The take-off run at full mass is about 205–260 m, using the longer of
+two runs in doc 47 (pull request 6), which include drag and thrust loss. This replaces the
 60 m stop and "roll + 150 m" abort limits in 18.
 
 A larger wing is not essential but lowers the risk. At 19.45 kg, 0.17 m² cuts
@@ -91,32 +92,14 @@ touches at 1.8° (doc 41). The aircraft therefore lands on its tail and drops fl
 This treats the aircraft as a uniform rod with no bounce or damping. A gentle
 sink rate barely helps, because the drop from 10° supplies most of the speed.
 
-Holding the front pad to the 3 g landing limit needs roughly 50–85 mm of travel.
-Fixed pads cannot give that, so the candidate adds **a front skid that
-swings down for landing, with 100 mm of damped travel**. Doc 41 reserves a bay at
-842–1096 mm, 254 × 44 × 40 mm, for a 230 mm arm swinging 26°.
+Fixed pads cannot absorb that, so the candidate adds **a front skid that swings
+down for landing, with 100 mm of travel**. [Doc 55](55_front_landing_skid.md) works it
+out: a friction hinge, about 5 g at 1.0 m/s sink, 0.8 kg, inside the bay doc 41
+reserves. A stock damper did not work in that depth.
 
-**Pivot at the front, shoe trailing at about 1065 mm.** A rear pivot would put the
-shoe further forward but point the arm into the ground, where it could dig in. At
-1065 mm the shoe is still 130 mm ahead of the full-fuel CG. The aircraft would tip
-forward only above a friction of about 0.66 with the skid down, or 1.3 closed,
-against 0.30–0.46 measured for X-15 skids on dry lakebed. The CG heights used,
-0.20 m and 0.10 m, are assumptions. Soft or rutted ground can exceed 0.66, so keep
-a small fixed pad ahead of the bay, at 775 mm.
-
-| Skid contact speed | Peak at shoe | Bending in arm | Damper force, 40 mm lever |
-|---|---|---|---|
-| 1.7 m/s | 0.8 kN | 157 N·m | 3.9 kN |
-| 2.2 m/s | 1.1 kN | 231 N·m | 5.8 kN |
-
-These assume a damper whose mean force is 60% of its peak. A 36 × 24 mm tube with
-2 mm walls carries 231 N·m at about 140 MPa, which common aluminium alloys can take
-with margin, and weighs about 0.14 kg. The 0.45 kg allowance is therefore plausible.
-
-Still open: the damper, whose high force in a 40 mm deep bay is the hardest part;
-the lock, door and side loads; and the tail-shoe load on the nozzle area. The skid
-must fail safe: if it does not lock down, the pilot needs a clear warning before
-landing. **Option B stays unproven until a drop test.**
+The shoe trails behind its pivot so it cannot dig in, and at 1065 mm it is still
+130 mm ahead of the full-fuel CG. Keep a small fixed pad at 775 mm for soft or rutted
+ground. **Option B stays unproven until the drop test in doc 55.**
 
 The cradle must hold the aircraft at about **10° nose up**, since it cannot
 rotate on its pads. It then lifts out without rotating.
@@ -150,14 +133,14 @@ CLmax 0.8, stopping depends on skid friction:
 
 | Friction | Landing at 19.45 kg | Full-mass abort on the ground |
 |---|---|---|
-| 0.30, hard dry lakebed | 789 m | 1079 m |
-| 0.25, damp lakebed (NASA TN D-3331) | 934 m | 1244 m |
-| 0.20, margin case | 1151 m | 1491 m |
+| 0.30, hard dry lakebed | 789 m | 1150 m |
+| 0.25, damp lakebed (NASA TN D-3331) | 934 m | 1315 m |
+| 0.20, margin case | 1151 m | **1562 m, does not fit** |
 
 **Acceptable on a 1500 m dry surface, but not yet.** Fly every test flight with
 the drogue. Leave it out only after tests on the actual surface show friction of at
-least 0.25 and a stall speed no higher than assumed here. Below 0.25, the abort
-uses up the whole site. This is a safety trade for Luke to decide.
+least 0.25 and a stall speed no higher than assumed here. At 0.20 the abort
+overruns the site. This is a safety trade for Luke to decide.
 
 ## Interface changes proposed for review (none made)
 

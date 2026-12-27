@@ -48,7 +48,7 @@ No finding is closed. Each document lists the tests its finding still needs.
 
 | Finding | New candidate | Still needed |
 |---|---|---|
-| R06 | Launch cradle or wheels, two skids, attached drogue, 1000 m site (51) | Boom's ruling on the cradle, stall speed, skid drag, drogue loads |
+| R06 | Launch cradle or wheels, two skids, attached drogue, 1500 m site (51), front skid (55) | Boom's ruling on the cradle, stall speed, skid drag, drogue loads |
 | R09, R15 | Nose boom of 1.7 diameters or more, error budget, two methods, prize-run checker (52) | Transonic calibration, Boom's measurement protocol |
 | R10 | Separate 6S propulsion and 2S flight packs, step-down 12 V (50) | Engine variant, measured currents, pump choice |
 | R12 | Tested fuel-cut logic and a separate series cut (53) | Target hardware, valve, timed fault injection |

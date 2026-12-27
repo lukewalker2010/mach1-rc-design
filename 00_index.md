@@ -42,6 +42,7 @@ Passing software checks do not constitute aircraft qualification.
 | [52 — Mach measurement](52_mach_measurement.md) | Error budget, static boom length, flight targets and log-pair checker |
 | [53 — Abort logic](53_abort_and_control_logic.md) | Defects in 16, tested fuel-cut code, radio and time allowances |
 | [54 — Systems parts and actions](54_systems_bom_and_actions.md) | Changes to 22, questions for Boom, test order |
+| [55 — Front landing skid](55_front_landing_skid.md) | Friction-hinge skid candidate, landing loads, drop test; untested |
 | [34 — Bench software](34_bench_software.md) | Implemented event ingestion, force-domain calibration, static screening and concurrent-log checking |
 | [35 — Rig/manufacturing](35_manufacturing_rig.md) | Bolt/beam/anchor equilibrium and evidence-record integrity validation |
 | [36 — AB CAD repair](36_afterburner_cad_repair.md) | STEP import defects repaired; all parts and assembly now single solids, z = 0–385 mm |
@@ -76,6 +77,7 @@ python3 tools/mass_mission.py
 python3 tools/propulsion_matching.py
 python3 tools/hardware_budget.py
 python3 tools/launch_landing.py
+python3 tools/front_skid.py
 python3 tools/mach_error_budget.py
 python3 tools/power_architecture.py
 python3 tools/rig_loads.py

@@ -1,5 +1,7 @@
+import math
 import unittest
 
+from tools import front_skid as fs
 from tools import launch_landing as ll
 from tools import mach_error_budget as mb
 from tools import power_architecture as pa
@@ -49,11 +51,41 @@ class LandingTests(unittest.TestCase):
         self.assertGreater(ll.tail_first_slap(1.0, 10, 0)["nose_m_s"], flat["nose_m_s"])
 
 
-    def test_front_skid_energy_balance(self):
-        still = ll.front_skid_loads(19, 0, efficiency=1)["shoe_n"]
-        self.assertAlmostEqual(still, 19 * ll.G * (2.53 - 1.233) / (2.53 - 1.065))
+    def test_pitchover(self):
         self.assertAlmostEqual(ll.pitchover_mu(1.0, 1.2, 0.2), 1.0)
-        self.assertGreater(ll.front_skid_loads(19, 2)["shoe_n"], still)
+
+    def test_takeoff_run_matches_doc_47(self):
+        self.assertAlmostEqual(ll.takeoff_roll(22.15, 63, 300), 210, delta=2)
+
+
+class FrontSkidTests(unittest.TestCase):
+    def test_travel_and_fit(self):
+        reach, closed, swing = fs.linkage()
+        drop = reach * (math.sin(closed + swing) - math.sin(closed))
+        self.assertAlmostEqual(drop, fs.TRAVEL)
+        self.assertGreater(min(fs.fit().values()), 0)
+
+    def test_hinge_energy_is_moment_times_angle(self):
+        r = fs.simulate()
+        angle = r["travel_used"] * fs.linkage()[2]
+        # Slightly under, because slow creep is resisted by less than the full moment.
+        self.assertAlmostEqual(r["energy_j"] / (fs.PACK["slip_nm"] * angle), 1, delta=0.05)
+
+    def test_design_case_and_failure_to_extend(self):
+        down, up = fs.simulate(), fs.simulate(skid=False)
+        self.assertEqual(down["front pad"], 0)
+        self.assertLess(down["travel_used"], 0.8)
+        self.assertGreater(up["cg_g"], 2 * down["cg_g"])
+
+    def test_time_step_converged(self):
+        a, b = fs.simulate(), fs.simulate(dt=1e-5)
+        for key in ("cg_g", "nose_g", "skid_n", "travel_used", "tail shoe"):
+            self.assertAlmostEqual(a[key] / b[key], 1, delta=0.03)
+
+    def test_invalid_inputs(self):
+        for bad in (dict(sink=-1), dict(pitch_deg=0), dict(fuel_kg=-1), dict(dt=0)):
+            with self.assertRaises(ValueError):
+                fs.simulate(**bad)
 
 
 class MachBudgetTests(unittest.TestCase):
