@@ -32,11 +32,18 @@ gives 10–35 V. Cell range used: 3.3–4.2 V.
 | 4S | 13.2–16.8 | yes | marginal at cutoff |
 | **6S** | **19.8–25.2** | **yes** | **yes** |
 
-The regulator is a true step-down part, rated about 4.5 A typical at 36 V input,
-against a declared 2.3 A load. The maker marks it "rationed", so check stock.
-The 2.3 A uses the unverified pump figure in 23 §5. If the propulsion work picks
-another pump, rerun the tool; the 9 A
-[D42V110F12](https://www.pololu.com/product/5677/specs) is the larger option.
+Both regulators below are true step-down parts, and the maker marks both
+"rationed", so check stock.
+
+| Regulator | Typical maximum | Price |
+|---|---|---|
+| [D36V50F12](https://www.pololu.com/product/4095) | 4.5 A at 36 V in | $44.95 |
+| [**D42V110F12**](https://www.pololu.com/product/5677/specs) | 9 A at 42 V in, 15 g | $69.95 |
+
+The propulsion work asks for about 10 A at 12 V until a pump is qualified, so
+the larger part is the candidate. It is still 1 A short of that reservation,
+and its limit at 6S voltage must be read from the maker's graph and tested hot.
+If the pump needs more, choose one that runs directly from 6S.
 
 ## Constraints from the JetCat PRO manual
 
@@ -53,8 +60,8 @@ another pump, rerun the tool; the 9 A
 
 | Item | Value | Basis |
 |---|---|---|
-| Propulsion energy per flight | 27.8 Wh | 2 starts, 7 min running at an **assumed** 150 W, 40 s of afterburner |
-| Minimum 6S capacity | 1.57 Ah | 80% usable |
+| Propulsion energy per flight | 28.9 Wh | 2 starts, 7 min running at an **assumed** 150 W, 40 s of 12 V at 10 A |
+| Minimum 6S capacity | 1.63 Ah | 80% usable |
 | Candidate | 1.8 Ah | [Gens Ace 6S 1800](https://www.gensace.de/gens-ace-1800mah-22-2v-45c-6s1p-lipo-battery-pack-2444.html), 108×34×42 mm; page gives both 270 g and 321 g |
 | Each 2S flight pack | 0.74 Ah minimum | 20 min alone on the 23 §5 average load |
 
@@ -62,7 +69,7 @@ Rule 3.6 allows recharging between flights. Swapping packs is not explicitly
 mentioned, so ask Boom or carry two charged packs only as a backup.
 
 No published P550 running power was found. Measure it on the bench; the 1.8 Ah
-size depends on it. Margin over the calculated minimum is only 15%.
+size depends on it. Margin over the calculated minimum is only 10%.
 
 ## Tests needed to close
 

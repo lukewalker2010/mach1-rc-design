@@ -5,12 +5,12 @@ packs feed the flight-control side. Loads marked ASSUMED are not measured.
 """
 CELL_MIN_V, CELL_NOM_V, CELL_MAX_V = 3.3, 3.7, 4.2
 ENGINE_V = (10.0, 35.0)        # P550-PRO datasheet V1.1 p1
-BUCK_V = (13.3, 50.0)          # Pololu D36V50F12 #4095
+BUCK_V = (13.3, 50.0)          # tighter of Pololu #4095 (13.3-50 V) and #5677 (12-60 V)
 BUCK_EFF = 0.90                # low end of the maker's 90-95% typical range
 START_W = 300.0                # JetCat PRO manual peak start-up power
 RUN_W = 150.0                  # ASSUMED; no published P550 figure found
 START_S, FLIGHT_S, GROUND_S = 60.0, 300.0, 120.0   # ASSUMED durations
-AB_A_12V, AB_S = 1.8 + 0.5, 40.0   # 23 §5 declared maximum, unverified pump
+AB_A_12V, AB_S = 10.0, 40.0   # reservation until a pump is qualified; 23 §5 had 2.3 A
 FC_AVG_W = 0.5 * 7.4 + 5 * 1.7 / 0.90   # 23 §5 servos + logic
 USABLE = 0.80
 

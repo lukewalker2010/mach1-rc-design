@@ -9,7 +9,7 @@ Prices are list prices seen on the linked pages, before tax and shipping.
 |---|---|---|---|
 | P1 engine | $4,500 looks far too low. The repo's own link report lists the smaller P350 at $7,399 | **Get a quote** | Order variant with 10–35 V input |
 | S11 main battery | One 6S 1800 mAh pack plus two 2S packs of at least 1000 mAh | Quote | Doc 50 |
-| S20 12 V converter | [Pololu D36V50F12](https://www.pololu.com/product/4095) | $44.95 | Candidate; was a $20 allowance |
+| S20 12 V converter | [Pololu D42V110F12](https://www.pololu.com/product/5677/specs) | $69.95 | Candidate; was a $20 allowance |
 | S5 pitot probe | Boom at least 315 mm long with static ports, plus calibration | Quote | Doc 52; the $25 probe cannot do this |
 | S6 pressure sensors | TE 50 psi differential plus an absolute sensor such as [Honeywell HSCDAND015PASA3](https://www.digikey.com/en/products/detail/honeywell-sensing-and-productivity-solutions/HSCDAND015PASA3/3934658) | HSC $47.09 each at 100 off | Not stocked, 12-week lead time |
 | AB29 thermocouple amps | MAX31856, not MAX6675 | Quote | Doc 53 |
