@@ -83,7 +83,7 @@ The method has no validated error bound. Spill ignores lip suction, so it is lik
 |---|---|---|---|
 | Engine | 4.90 | 5.40 | Current version sold |
 | Afterburner with pump | 0.83 | 3.10 | Propulsion CAD gives 2.1 kg of metal; the rest is allowance |
-| Fuel | 1.62 | 2.84 | Sortie needs about 2.6 kg |
+| Fuel | 1.62 | 2.84 | Sortie needs about 2.8 kg, so there is no real reserve |
 | Landing gear and skids | 0.35 | 1.55 | A dropped dolly breaks the rules (systems work, doc 51) |
 | Intake duct | none | 0.37 | Was missing |
 | Fuselage and hot tail skin | 2.50 | 3.15 | Scaled by surface area |
@@ -115,7 +115,7 @@ Each kilogram off the afterburner hot section saves about 1.7 kg overall.
 ## What still does not work
 
 1. **Tail servos have no home.** Between skin and afterburner there is almost no room
-   at the stabilator, and the shell runs near 900 °C all flight. They need root pods outside the skin or a long linkage
+   at the stabilator, and the shell runs near 900 °C lit and 510 °C unlit. They need root pods outside the skin or a long linkage
    from ahead of the engine. Hinge loads are not sized.
 2. **Landing gear is only partly placed.** Two 80 × 30 mm wheels fit under the duct.
    Legs, pivots, doors and the nose leg are not modelled. The gear set in doc 51 is
