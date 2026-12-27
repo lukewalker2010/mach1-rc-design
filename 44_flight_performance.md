@@ -150,7 +150,7 @@ inside the site, radio range and any flight authorisation.
 |---|---|---|
 | Net wet thrust | ≥ 450 N at M1.0 | **≥ 600 N at M1.05, 3048 m** |
 | Drag | ≤ 430 N hump | **≤ 520 N at M1.05**, from an area-ruled shape |
-| Dash Mach | 1.10 sustain | **1.05 indicated for ≥ 7 s** (54) |
+| Dash Mach | 1.10 sustain | **1.05 indicated for ≥ 7 s** (52) |
 | Inlet lip / throat | 105 / 103 mm | about 82 / 80 mm |
 | Exhaust throat | 45 / 55 mm | about 75 / 88 mm |
 | Fuel | 2.0 L | 3.5 L, one sortie |

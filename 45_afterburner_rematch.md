@@ -45,7 +45,7 @@ should rest **open** at the lit size:
 - Unlit with the nozzle open, the model still gives about 340 N static at
   1500 m and 230 N at M0.88. That is enough to fly home.
 - The full dry thrust at 75–77 mm is needed only for take-off and climb.
-- This agrees with the interlock in 53 and 54: no fuel until measured open, and
+- This agrees with the interlock in 53: no fuel until measured open, and
   open until 2 s after the last flame.
 
 With the nozzle open and unlit the model needs 11–19% more airflow at the same
