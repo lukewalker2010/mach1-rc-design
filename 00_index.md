@@ -36,14 +36,14 @@ Passing software checks do not constitute aircraft qualification.
 | [30 — Structure/recovery](30_structure_recovery.md) | Distributed loads, cap fit, braking/chute energy and aeroelastic evidence |
 | [31 — Mass/CG resolution](31_mass_cg_resolution.md) | Fuel/uncertainty sweeps, coupled ballast feasibility proof and mission fuel accounting |
 | [32 — Propulsion/thermal](32_propulsion_thermal.md) | Choked-flow/pressure-thrust/energy bookkeeping and conditional thermal equilibria |
+| [44 — Flight performance](44_flight_performance.md) | Engine cycle, drag, mission and uncertainty: documented configuration does not reach M1.05; four proposed changes |
+| [45 — Afterburner re-match](45_afterburner_rematch.md) | Why the 80 mm liner and 45/55 mm throats cannot work; 110 mm proposal, stand test order and stop rule |
 | [33 — Instrumentation/power](33_instrumentation_power.md) | Manufacturer-source checks, candidate ranges, P550 supply conflict, ADC pin/scale/timing |
 | [34 — Bench software](34_bench_software.md) | Implemented event ingestion, force-domain calibration, static screening and concurrent-log checking |
 | [35 — Rig/manufacturing](35_manufacturing_rig.md) | Bolt/beam/anchor equilibrium and evidence-record integrity validation |
 | [36 — AB CAD repair](36_afterburner_cad_repair.md) | STEP import defects repaired; all parts and assembly now single solids, z = 0–385 mm |
 | [37 — Wing box-spar candidate](37_box_spar_candidate.md) | Fit-first 50%-chord closed box, sized caps and contained front/rear rib DXFs; laminate and joint qualification open |
 | [38 — Stabilator candidate](38_stabilator_candidate.md) | Tapered 2.5→1.4 mm spar plus external clevis removes tip breakout and bearing pockets; strength/flutter open |
-| [44 — Flight performance](44_flight_performance.md) | Engine cycle, drag, mission and uncertainty: documented configuration does not reach M1.05; four proposed changes |
-| [45 — Afterburner re-match](45_afterburner_rematch.md) | Why the 80 mm liner and 45/55 mm throats cannot work; 110 mm proposal, stand test order and stop rule |
 
 ## Geometry and manufacture
 
@@ -71,6 +71,9 @@ python3 tools/geometry_candidates.py
 python3 tools/loads_recovery.py
 python3 tools/mass_mission.py
 python3 tools/propulsion_matching.py
+python3 tools/flight_performance.py
+python3 tools/area_rule.py
+python3 tools/ab_rematch.py
 python3 tools/hardware_budget.py
 python3 tools/rig_loads.py
 python3 tools/step_validate.py
@@ -80,9 +83,6 @@ python3 tools/fuselage_profile.py
 python3 tools/wing_box_spar.py
 python3 proposals/structure/wing_box_spar/gen_spar_step.py
 python3 tools/stabilator_candidate.py
-python3 tools/flight_performance.py
-python3 tools/area_rule.py
-python3 tools/ab_rematch.py
 ```
 
 `python3 tools/design_checks.py --strict` currently exits **1** because design

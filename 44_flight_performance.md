@@ -2,6 +2,11 @@
 
 **2026-12-27 · E2 support · First-order estimates. R07, R08 and R14 stay OPEN.**
 
+> **Superseded for the current aircraft.** The margins below are for a generic 16.5 kg smooth body, before
+> an airframe was laid out around the engine. Doc 47 (PR 6) flies the real layout at about 22 kg: the share
+> of draws closing at 1700 K is then **about 4 in 10, not 99%**. Use 46 for the burner and 47 for
+> thrust, drag, odds, fuel and tank size. The checks of the old baseline in §2 still stand.
+
 ```sh
 python3 tools/flight_performance.py     # engine cycle, drag, mission, uncertainty
 python3 tools/area_rule.py              # wave drag of a body shape
@@ -110,6 +115,9 @@ tail friction 16, interference 14, base 10, cooling scoop 9 N. Total 501 N.
 judgement, not measured statistics.** The shares below rank options; they are
 not probabilities of winning, and assume the burner works at the stated temperature.
 
+**These shares are for the generic 16.5 kg body only.** For the real layout use 47, where about 4 in 10
+draws close at 1700 K and about 7 in 10 at 1800 K.
+
 | Reheat temperature | Samples closing M0.95–1.05 | Worst-point margin P10/P50/P90 N |
 |---:|---:|---|
 | 1400 K | 40% | −49 / −7 / +35 |
@@ -140,20 +148,22 @@ makes the landing problem in R06 worse, so it is a fallback.
 | One go-around in reserve | 60 | 0.31 |
 | **Total** | | **2.57 (3.2 L)** |
 
-Plan a **3.5 L** tank. Part-throttle fuel is interpolated between catalogue idle
+A **3.5 L** tank would do for this body; the real layout needs **3.0 kg** usable, a 4.07 L tank (47 §5). Part-throttle fuel is interpolated between catalogue idle
 and maximum. Phase durations are assumptions. The 5.7 km run-in must also fit
 inside the site, radio range and any flight authorisation.
 
 ## 7. Proposed changes to the contracts (18 §2.3, INTERFACES §2)
 
-| Contract | Now | Proposed |
-|---|---|---|
-| Net wet thrust | ≥ 450 N at M1.0 | **≥ 600 N at M1.05, 3048 m** |
-| Drag | ≤ 430 N hump | **≤ 520 N at M1.05**, from an area-ruled shape |
-| Dash Mach | 1.10 sustain | **1.05 indicated for ≥ 7 s** (52) |
-| Inlet lip / throat | 105 / 103 mm | about 82 / 80 mm |
-| Exhaust throat | 45 / 55 mm | about 75 / 88 mm |
-| Fuel | 2.0 L | 3.5 L, one sortie |
+The last column replaces the third wherever they differ.
+
+| Contract | Now | First proposal, generic body | **Current proposal (46, 47)** |
+|---|---|---|---|
+| Net wet thrust | ≥ 450 N at M1.0 | ≥ 600 N at M1.05, 3048 m | ≥ 650 N at M1.05, 3048 m |
+| Drag | ≤ 430 N hump | ≤ 520 N at M1.05, from an area-ruled shape | Leave the contract until CFD; working figure 585 N, range 530–665 N |
+| Dash Mach | 1.10 sustain | 1.05 indicated for ≥ 7 s (52) | Same |
+| Inlet lip / throat | 105 / 103 mm | about 82 / 80 mm | 80 / 78 mm |
+| Exhaust throat | 45 / 55 mm | about 75 / 88 mm | Fixed 88 mm, 90 mm once proven; no moving nozzle |
+| Fuel | 2.0 L | 3.5 L, one sortie | 3.0 kg usable in 4.07 L, one sortie |
 
 ## 8. What would settle it
 
