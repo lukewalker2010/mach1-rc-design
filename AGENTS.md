@@ -84,8 +84,8 @@ clevis/laminate/flutter evidence.
 |---|---|---|---|
 | A. Airframe | E1 | 🟡 candidate geometry/load/CG tools reviewed | resolve coupled packaging/mass decision in 29–31; material/trim/flutter evidence open |
 | B. Propulsion/AB | E2 | 🟡 matching/thermal/rig models reviewed | obtain nozzle/engine pressure map and qualified pump/rig; 32/35 |
-| C. Systems/M&V | E3 | 🟡 offline bench/calibration/pair tools reviewed | correct 10–35 V engine supply, qualify exact hardware/DRDY/abort; 33/34 |
-| D. Launch/Recovery | E4 | 🟡 lift/braking/chute loads quantified | resolve landing lift and excessive M0.6 chute loads; validate hardware per 30 |
+| C. Systems/M&V | E3 | 🟡 offline bench/calibration/pair tools reviewed | bench-test 6S supply and abort chain, calibrate nose boom; 33/34, 50/52/53 |
+| D. Launch/Recovery | E4 | 🟡 lift/braking/chute loads quantified | get Boom's ruling on a ground cradle; measure stall speed, skid and drogue loads; 51 |
 | E. Manufacturing/QC | E5 | 🟡 record integrity checker implemented | generate reviewed matched CAD; obtain physical process/inspection evidence per 35 |
 
 Legend: 🔴 needs work · 🟡 in progress · 🟢 complete/verified

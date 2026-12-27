@@ -42,6 +42,11 @@ Passing software checks do not constitute aircraft qualification.
 | [36 — AB CAD repair](36_afterburner_cad_repair.md) | STEP import defects repaired; all parts and assembly now single solids, z = 0–385 mm |
 | [37 — Wing box-spar candidate](37_box_spar_candidate.md) | Fit-first 50%-chord closed box, sized caps and contained front/rear rib DXFs; laminate and joint qualification open |
 | [38 — Stabilator candidate](38_stabilator_candidate.md) | Tapered 2.5→1.4 mm spar plus external clevis removes tip breakout and bearing pockets; strength/flutter open |
+| [50 — Power architecture](50_power_architecture.md) | 6S propulsion pack, duplicated flight packs, step-down 12 V rail; currents unmeasured |
+| [51 — Launch and landing](51_launch_landing.md) | Prize-compliant options, support faults, landing speeds and drogue limits |
+| [52 — Mach measurement](52_mach_measurement.md) | Error budget, static boom length, flight targets and log-pair checker |
+| [53 — Abort logic](53_abort_and_control_logic.md) | Defects in 16, tested fuel-cut code, radio and time allowances |
+| [54 — Systems parts and actions](54_systems_bom_and_actions.md) | Changes to 22, questions for Boom, test order |
 
 ## Geometry and manufacture
 
@@ -70,6 +75,9 @@ python3 tools/loads_recovery.py
 python3 tools/mass_mission.py
 python3 tools/propulsion_matching.py
 python3 tools/hardware_budget.py
+python3 tools/launch_landing.py
+python3 tools/mach_error_budget.py
+python3 tools/power_architecture.py
 python3 tools/rig_loads.py
 python3 tools/step_validate.py
 python3 tools/ab_cooling.py

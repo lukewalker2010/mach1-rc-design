@@ -1,7 +1,5 @@
 # P550-PRO Afterburner Control Electronics Design
 
-> **2026-12-27:** the control code and fault table here have safety defects, including an over-temperature abort that cannot fire. Use [53](53_abort_and_control_logic.md).
-
 ## Overview
 
 This document specifies the complete control electronics system for a P550-PRO turbojet afterburner on a Mach 1 RC aircraft. The afterburner adds secondary fuel injection, a variable iris nozzle, and an ignition system, all controlled by a dedicated microcontroller that interfaces with the existing engine ECU and flight controller.
@@ -428,6 +426,8 @@ GND ────────────────┬── 4N25 pin 2 (cathod
 ---
 
 ## Task 5: Control Logic and State Machine
+
+> **2026-12-27:** the control code and fault table here have safety defects, including an over-temperature abort that cannot fire. Use [53](53_abort_and_control_logic.md).
 
 ### State Machine Diagram
 
