@@ -46,7 +46,7 @@ propulsion work's estimate of unlit static thrust with a fixed 88 mm throat.
 | **21.7 kg, take-off** | 1.0 | 62 m/s | 41.2 kJ | 707 m | 259 m | 850 m |
 
 The bold masses are the airframe candidate in doc 41 (pull request 4) without
-wheels: 21.69 kg at the start, 18.85 kg dry, plus about 0.3 kg of landing fuel.
+wheels: 21.72 kg at the start, 18.88 kg dry, plus about 0.3 kg of landing fuel.
 
 **Plan on a 1500 m straight surface.** That covers an abort at full mass with the
 drogue failed. The take-off run itself is about 145–180 m. This replaces the
@@ -71,8 +71,8 @@ on a rear stop, and lift raises it straight out. The cradle brakes itself when
 empty. Supports go ahead of and behind every CG state. Steering at low speed must
 come from the aircraft's own controls to respect "under its own control".
 
-For the doc 41 candidate (CG 1242–1276 mm) use a front pad near 870 mm and a
-rear pad near 1750 mm, which leaves over 370 mm of margin each side. The rear pad
+For the doc 41 candidate (CG 1244–1278 mm) use a front pad at 825 mm and a
+rear pad near 1750 mm, which leaves over 410 mm of margin each side. The rear pad
 sits under the hot section, at about 510 °C shell temperature unlit. Plastic will
 not survive there: use a steel shoe on an insulated, metal-framed mount.
 
@@ -95,13 +95,13 @@ Fixed 8 mm pads cannot give that, so the candidate adds **a front skid that
 swings down for landing, with 100 mm of damped travel**. Doc 41 reserves a bay at
 892–1146 mm, 254 × 44 × 40 mm, for a 230 mm arm swinging 26°.
 
-**Pivot at the front, shoe trailing at about 1110 mm.** A rear pivot would put the
+**Pivot at the front, shoe trailing at about 1115 mm.** A rear pivot would put the
 shoe further forward but point the arm into the ground, where it could dig in. At
 1110 mm the shoe is still 130 mm ahead of the full-fuel CG. The aircraft would tip
 forward only above a friction of about 0.66 with the skid down, or 1.3 closed,
 against 0.30–0.46 measured for X-15 skids on dry lakebed. The CG heights used,
 0.20 m and 0.10 m, are assumptions. Soft or rutted ground can exceed 0.66, so keep
-a small fixed pad ahead of the bay, near 870 mm.
+a small fixed pad ahead of the bay, at 825 mm.
 
 | Skid contact speed | Peak at shoe | Bending in arm | Damper force, 40 mm lever |
 |---|---|---|---|
