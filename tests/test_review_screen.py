@@ -47,6 +47,15 @@ class ReviewScreenTests(unittest.TestCase):
         self.assertLess(rs.yaw_balance(0.0089), 0)
         self.assertGreater(rs.yaw_balance(0.045), 0)
 
+    def test_wave_ratio_of_sears_haack_is_one(self):
+        def radius(x):
+            u = x / 2.6
+            return 0.0925 * max(0.0, 4 * u * (1 - u)) ** 0.75
+        self.assertAlmostEqual(rs.wave_ratio(radius), 1.0, places=2)
+
+    def test_current_shape_does_not_close_dry(self):
+        self.assertGreater(rs.revised_drag_m105(False), rs.dry_thrust(1.05)["net"])
+
     def test_dash_is_marginal(self):
         self.assertTrue(rs.level_dash()["closes"])
         self.assertFalse(rs.level_dash(0.85)["closes"])

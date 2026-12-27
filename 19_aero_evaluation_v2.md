@@ -27,7 +27,9 @@ convention (25 R03).
 > **2026-12-27:** 0.78 m² understates the body. Integrating the candidate body
 > (`fuselage_stations_v3.csv`) gives **1.16 m²**, which adds about 44 N at M1.05
 > (338 → 382 N). Intake pre-entry drag is also missing: up to about 240 N before
-> lip suction for the 105 mm lip. See [39](39_prize_design_review.md) F4.
+> lip suction for the 105 mm lip. Body and wing wave drag are also low: with an
+> area-rule integral and an unclamped wing term, M1.05 drag is about **480–530 N**
+> before spillage and trim. See [39](39_prize_design_review.md) F4.
 
 ## 2. Model outputs (rounded, reproduced by the script)
 

@@ -50,7 +50,8 @@ This file is the **single source of truth for how AI tools work on this reposito
 - Engine: JetCat P550-PRO. ṁ at M1/10 kft = **1.10 kg/s** (corrected-flow model, 13 Method B). **NOT 0.69** (see 18 §2.1 — that value breaks the program).
 - Net dry thrust @ M1/10 kft ≈ **257 N**; wet (AB, 1800 K) ≈ **465 N** (450–475 N band).
   **Disputed 2026-12-27:** both omit nozzle pressure thrust. Independent screen: about
-  440 N dry; present AB bores cannot pass the engine flow. See 39 F1/F3 before using these.
+  440 N dry; present AB bores cannot pass the engine flow. M1.05 drag is also about
+  480–530 N, not 338 N, so dry flight does not close with the current shape. See 39 F1/F3 before using these.
 - Design contracts: wet ≥ 450 N, hump drag ≤ 430 N, dash at 10–12 kft.
 - AB fuel: dedicated Speck ZY-4S-12V pump (tapping the engine pump is impossible).
 

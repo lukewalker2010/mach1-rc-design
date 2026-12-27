@@ -9,19 +9,21 @@ not a substitute for an engine map, CFD or test data.
 
 ## 1. Verdict
 
-**The design as documented cannot make a qualifying flight, but the goal is more
-reachable than the documents say.**
+**The design as documented cannot make a qualifying flight. Dry thrust is much better
+than the documents say, but drag is worse too, so a dry Mach 1.05 is unlikely with the
+current shape. A re-matched afterburner stays the main path.**
 
 - It breaks one rule outright: the dolly and the drogue both separate in flight.
 - It cannot run: the exhaust path is about a quarter to a half of the flow area
   the engine needs, so the engine would choke on its own tailpipe.
 - It is unstable in yaw, and it has no rudder to correct that.
-- The dry-thrust figure that made the afterburner "mandatory" is too low by
-  roughly 180 N. A dry P550-PRO looks able to reach Mach 1.05, with almost no margin.
+- Dry thrust at Mach 1 was understated by roughly 180 N. Drag at Mach 1.05 was
+  understated by roughly 140–190 N. The two errors largely cancel, and leave the dry
+  aircraft short by at least 30–80 N before intake spillage and installation losses.
 
-The most useful next decision is whether to drop the afterburner and spend the
-effort on drag. That choice also eases the centre-of-gravity, heat, fuel, cost and
-reliability problems.
+The most useful next work is to reduce drag, and to redesign the afterburner around a
+bore of 110 mm or more. Dry flight is worth revisiting only if a new body shape and a
+smaller intake recover well over 100 N.
 
 The mass limit is not a constraint. At 13.6 kg there are 11.4 kg spare, so landing
 gear, a larger fin and more fuel are all affordable in mass. Their drag is not free.
@@ -33,7 +35,7 @@ Source: [boomsupersonic.com/prize](https://boomsupersonic.com/prize), read 2026-
 
 | Rule | Status | Reason |
 |---|---|---|
-| Level, true Mach ≥ 1.0 for ≥ 5 s | **Not shown** | Dry thrust exceeds drag by about 54 N at best (F1, F4) |
+| Level, true Mach ≥ 1.0 for ≥ 5 s | **Not shown** | Estimated dry thrust is below estimated drag; no workable afterburner exists yet (F1, F3, F4) |
 | ≤ 10 m below highest altitude from M0.8 on | Achievable | A slight climb satisfies it; the old "monotonic" test was too strict |
 | Air-breathing, liquid fuel, no oxidizer | Meets | Turbojet on Jet A1. Afterburning is not mentioned in the terms |
 | Nothing separates in flight | **Breaks the rule** | Dolly released after climb-out; drogue weak link and jettison (F2) |
@@ -56,7 +58,7 @@ raises the pressure ahead of the nozzle, so neither holds.
 Matching the engine at constant maximum rpm, with pressure ratio 3.8 and the static
 point fitted to the 550 N, 0.93 kg/s datasheet values, gives at 10,000 ft:
 
-| Mach | Net dry thrust | Of which pressure term | Drag, repo model with corrected body area |
+| Mach | Net dry thrust | Of which pressure term | Drag, repo model with corrected body area only (too low, F4) |
 |---:|---:|---:|---:|
 | 0.80 | 401 N | 124 N | 212 N |
 | 1.00 | 441 N | 188 N | 342 N |
@@ -112,19 +114,31 @@ Two further problems remain even with larger openings:
   afterburner. The design point is 727 °C and 1527 °C, so it could neither arm nor
   stay lit.
 
-If the drag work in F4 falls short, a mild reheat in a larger duct is a better fallback
-than repairing this one.
+A re-matched unit needs a bore of at least 110 mm, a dry throat of about 70 mm and a
+larger wet throat, and interlocks derived from its own design point.
 
 ### F4. Drag is understated, and the intake is much too large
 
 - **Body friction.** The drag tool uses 0.78 m² of body skin. The candidate body
   integrates to 1.16 m², which raises Mach 1.05 drag from 338 to **382 N**.
+- **Body wave drag.** The tool uses 1.38 times the Sears–Haack minimum. A sonic
+  area-rule integral of the candidate body gives **2.6 times** with the waist and 2.0
+  without it. The waist hurts here because the body alone is not smooth.
+- **Wing wave drag.** The tool's term sits at its 0.004 floor at Mach 1.05. Transonic
+  similarity suggests 0.011–0.014 on exposed area for a 4% section.
 - **Intake spillage.** At Mach 1 the engine swallows a stream tube about 67 mm across.
   The 105 mm lip must turn away most of what it meets. Pre-entry drag is about 240 N
   before lip suction, against 11–12 N in the budget. A thin sharp lip recovers little.
   An 80 mm lip cuts that to about 50 N and still passes full static flow.
 
-The level run from Mach 0.8 to 1.06 plus 7 seconds shows how thin the margin is:
+With the first three corrected, drag at Mach 1.05 is about **480–530 N before spillage
+and trim**. The propulsion workstream reached 470–530 N separately. Dry thrust there is
+454 N uninstalled, and about 400–445 N by that workstream's installed estimate. **The dry
+aircraft does not close with this shape.**
+
+The first draft of this review called the dry aircraft viable by 54 N. It had kept the
+repository's two wave-drag terms. The table below keeps that optimistic 382 N baseline
+to show sensitivity; the revised drag corresponds to 100–150 N of extra drag.
 
 | Thrust | +0 N drag | +25 N | +50 N | +100 N |
 |---|---|---|---|---|
@@ -133,10 +147,9 @@ The level run from Mach 0.8 to 1.06 plus 7 seconds shows how thin the margin is:
 | −10% | closes, 9.9 km | stalls at M1.03 | stalls at M1.00 | stalls at M0.94 |
 | −15% | stalls at M1.03 | stalls at M1.00 | stalls at M0.97 | stalls at M0.91 |
 
-The added drag is measured at Mach 1.05 and scales with dynamic pressure. Trim drag,
-a larger fin and landing gear are not in the baseline and would all use this margin.
-**Every newton matters.** Body diameter and length, wing area and intake size deserve
-more attention than any other part of the design.
+Body shape, wing area and intake size deserve more attention than any other part of the
+design. The area-rule figures are for a closed nose and no wing volume, so an integrated
+shape must be optimised with the intake flow and wing included.
 
 ### F5. The engine, wing and body do not fit together
 
@@ -161,7 +174,7 @@ drag that F4 must absorb.
 R05 and R06 are confirmed. Landing at 30 m/s needs a lift coefficient of 1.73, which a 4%
 biconvex wing will not provide. Balance moves 71 mm aft as fuel burns, beyond the limit.
 A rough neutral-point estimate, assuming the wing root starts at 0.95 m, puts the empty
-aircraft between 9% unstable and 7% stable below Mach 0.8. A dry layout removes 0.83 kg from the tail and helps directly. Landing
+aircraft between 9% unstable and 7% stable below Mach 0.8. Landing
 damage would end the attempt, because the same airframe must fly twice in a day.
 
 ### F8. The dash outruns the radio plan
@@ -201,11 +214,12 @@ superseded documents to an archive folder.
 ## 4. What to do first
 
 1. Send Boom three questions: the protocol document, ground-dolly launch, and
-   afterburning if it is kept.
+   whether afterburning is allowed.
 2. Ask JetCat for the exhaust drawing, flight thrust data, and how the controller limits
    fuel, rpm and temperature under ram pressure.
-3. Decide between a dry aircraft and one with reheat, using F1 and F4.
-4. Make one integrated layout around that decision: 80 mm intake, real engine length,
+3. Reshape the body for low wave drag, and re-match the afterburner at 110 mm or more.
+   Compare that with a dry aircraft again once the new drag figure exists.
+4. Make one integrated layout around that: 80 mm intake, real engine length,
    attached landing gear, larger fin with a rudder, and fuel near the balance point.
 5. Start the airspace conversation now.
 6. Before any tooling, run CFD on that layout. A 10% drag error decides the outcome.

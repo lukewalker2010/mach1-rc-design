@@ -191,6 +191,56 @@ def drag(mach, h, extra_area=0.0):
     return d["D_total"] + friction + extra_area * d["q"]
 
 
+def wave_ratio(radius, length=2.6, terms=20, points=2000):
+    """Sonic area-rule wave drag relative to a Sears-Haack body.
+
+    Same length and 185 mm maximum diameter. Solid closed nose, no intake flow,
+    no wing area. radius: function of station (m) returning radius (m).
+    """
+    step, slopes = 1e-4, []
+    angles = [math.pi * (i + 0.5) / points for i in range(points)]
+    for t in angles:
+        x = length / 2 * (1 - math.cos(t))
+        a, b = max(0.0, x - step), min(length, x + step)
+        slopes.append(math.pi * (radius(b) ** 2 - radius(a) ** 2) / (b - a) / length)
+    total = 0.0
+    for n in range(1, terms + 1):
+        coeff = 2 / points * sum(v * math.sin(n * t) for v, t in zip(slopes, angles))
+        total += n * coeff ** 2
+    drag_area = math.pi * length ** 2 / 4 * total
+    r_max = 0.0925
+    return drag_area / (4.5 * math.pi ** 3 * r_max ** 4 / length ** 2)
+
+
+def body_law(waist=True):
+    knots = [(0, 0), (0.85, 0.0925), (1.05, 0.086), (1.39, 0.0925),
+             (1.80, 0.0925), (2.60, 0.055)]
+    if not waist:
+        del knots[2:4]
+
+    def radius(x):
+        for (a, ra), (b, rb) in zip(knots, knots[1:]):
+            if x <= b + 1e-9:
+                t = (x - a) / (b - a)
+                return ra + (rb - ra) * (3 * t * t - 2 * t ** 3)
+        raise ValueError("station is aft of the body")
+    return radius
+
+
+def revised_drag_m105(waist, wing_wave_cd=0.0125, h=3048.0):
+    """M1.05 drag with area-rule body wave drag and unclamped wing wave drag.
+
+    wing_wave_cd is the middle of a 0.011-0.014 transonic-similarity estimate
+    for a 4% biconvex section, applied to 0.1033 m2 exposed area. The tail is
+    25% of the wing, as in the drag tool.
+    """
+    d = AERO.drag(1.05, h)
+    reference = d["D_wave_body"] / d["ft"]
+    body = wave_ratio(body_law(waist)) * reference - d["D_wave_body"]
+    wing = 1.25 * (wing_wave_cd * 0.1033 * d["q"] - d["D_wave_wing"])
+    return drag(1.05, h) + body + wing
+
+
 def level_dash(thrust_factor=1.0, extra_drag=0.0, mass=13.0, h=3048.0,
                target=1.06, hold=7.0):
     """Level run from Mach 0.8 to target plus hold. extra_drag: N at M1.05."""
@@ -254,6 +304,10 @@ def main():
         np = neutral_point(m)
         print(f"  M{m}: full {(np - 0.9748) / 0.001564:.0f}, "
               f"empty {(np - 1.0458) / 0.001564:.0f}")
+    print("REVISED M1.05 DRAG, before intake spillage and trim")
+    for name, waist in (("no waist", False), ("current body law", True)):
+        print(f"  {name}: body wave {wave_ratio(body_law(waist)):.1f}x Sears-Haack, "
+              f"total {revised_drag_m105(waist):.0f} N")
     print("LEVEL DASH M0.8 to M1.06 plus 7 s, dry")
     for k in (1.0, 0.95, 0.9, 0.85):
         for e in (0, 25, 50, 100):
