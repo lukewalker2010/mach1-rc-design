@@ -17,8 +17,9 @@ CG target from 975 mm to 1215 mm, and starts at about **22.2 kg, not 13.6 kg**.
 Drag at Mach 1.05 is about **524 N, within 500 to 560 N** depending on how well wing and
 body waves cancel. That is above the 430 N contract. **The margin over thrust is thin and
 not proven.** The propulsion work (doc 47, PR 6) uses a harsher drag model and is the place
-to read the margin. On the previous version it found 610 N of drag against 658 N of thrust,
-and only a quarter of its varied cases reached Mach 1.05.
+to read the margin. For this layout it finds 585 N of drag (533 to 664) against 658 N of thrust.
+With its inputs varied, 45% of cases reach Mach 1.05 with the 88 mm throat at 1700 K, and 72%
+with a 90 mm throat at 1800 K, which is a stand-test target. A cold day raises that to 94%.
 
 ## Why the present layout cannot close
 
@@ -209,8 +210,11 @@ and nose gear are not modelled, and the set in doc 51 is rated to 17 kg.
 5. **Thrust margin is thin** (doc 47). The drogue housing costs 9 N. It stays: doc 51
    accepts a record flight without it only after skid friction of 0.25 or more and the stall
    speed are measured, and removal is Luke's decision.
-6. **Control rods share the cooling air ring with the burner.** Their temperature and the air
-   they block need checking on the stand.
+6. **Heat at the tail drive.** Behind 2430 mm there is no room for a blanket, so bare shell near
+   1200 K sits beside the hubs, spindle bearings and drogue bay. They need a radiation shield
+   and moving air, which have no design. The rods need a shield too. They block about
+   1% of the cooling ring, and their growth could be cancelled in the linkage or measured
+   at the tail.
 7. **Fuel lines pass the avionics bay.** They need a continuous sleeve with an outside drain.
 8. **Control authority in roll, and flutter with free play**, are not checked.
 
