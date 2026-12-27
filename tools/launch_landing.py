@@ -93,14 +93,6 @@ def tail_first_slap(sink_m_s, pitch_deg, lift_fraction, cg_m=1.233, tail_m=2.53,
     return {"front_pad_m_s": omega * (tail_m - front_m), "nose_m_s": omega * tail_m}
 
 
-def pitchover_mu(front_m, cg_m, cg_height_m):
-    """Friction coefficient at which braking tips the aircraft over its front
-    support: weight moment m g x equals drag moment mu m g h."""
-    if cg_height_m <= 0:
-        raise ValueError("CG height must be positive")
-    return (cg_m - front_m) / cg_height_m
-
-
 def exposed_wheel_drag(q_pa, dia_m=0.08, width_m=0.025, count=3, cd=1.0):
     return q_pa * cd * dia_m * width_m * count
 
@@ -136,15 +128,6 @@ def main():
             r = tail_first_slap(sink, 10, lift)
             print(f"Tail-first from 10 deg, sink {sink} m/s, residual lift {lift:.0%}: "
                   f"front pad {r['front_pad_m_s']:.2f} m/s, nose {r['nose_m_s']:.2f} m/s")
-
-    for v in (tail_first_slap(1.0, 10, k)["front_pad_m_s"] for k in (0.5, 0.0)):
-        f = front_skid_loads(19.45, v)
-        print(f"Front skid at {v:.2f} m/s: shoe {f['shoe_n']:.0f} N, arm {f['arm_moment_nm']:.0f} N m, "
-              f"damper {f['damper_n']/1e3:.1f} kN on a 40 mm lever")
-
-    for name, h in (("extended", 0.20), ("closed", 0.10)):
-        print(f"Skid {name}: tips forward above friction {pitchover_mu(1.065, 1.196, h):.2f} "
-              f"(full, assumed CG height {h:.2f} m)")
 
 
 if __name__ == "__main__":

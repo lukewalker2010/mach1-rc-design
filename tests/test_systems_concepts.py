@@ -1,3 +1,5 @@
+import contextlib
+import io
 import math
 import unittest
 
@@ -51,8 +53,11 @@ class LandingTests(unittest.TestCase):
         self.assertGreater(ll.tail_first_slap(1.0, 10, 0)["nose_m_s"], flat["nose_m_s"])
 
 
-    def test_pitchover(self):
-        self.assertAlmostEqual(ll.pitchover_mu(1.0, 1.2, 0.2), 1.0)
+    def test_landing_script_runs(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            ll.main()
+            fs.main()
+        self.assertIn("Drop rig", out.getvalue())
 
     def test_takeoff_run_matches_doc_47(self):
         self.assertAlmostEqual(ll.takeoff_roll(22.15, 63, 300), 210, delta=2)
