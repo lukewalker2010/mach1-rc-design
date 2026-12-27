@@ -129,9 +129,10 @@ of that benefit, a judgement made in the propulsion work. Full cancellation give
 none gives 560 N. The method has no validated error bound. Spill ignores lip suction, so it
 is likely high.
 
-The simulation in doc 49 finds no cancellation, but only 104 N of pressure drag from the body
-with its spill, against 210 N from this method. The two errors partly offset, which is why
-the totals agree. Use this method to compare shapes, and doc 49 for the drag level.
+The simulation in doc 49 makes the body much cheaper: 104 N of pressure drag with its spill, against
+210 N from this method. The body's shallow dip does work. With wing and tail fitted, a smooth body of
+the same nose, largest and tail radii makes 213 N of pressure drag against 196 N for this one, so the
+dip saves about 17 N and stays. Use this method to compare shapes, and doc 49 for the drag level.
 
 **These ranges are not the whole uncertainty.** The wave drag sum has not converged with the
 number of harmonics, because the lip and base have slope steps. The model stops at 50:
