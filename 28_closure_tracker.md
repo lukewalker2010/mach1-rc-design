@@ -36,6 +36,8 @@ in [25](25_readiness_review.md).
   and drag is higher too. Contract changes are proposed in 44 §7, not applied.
 - **R08:** the 80 mm liner thermally chokes; a 110 mm unit is proposed (45). The
   existing cooling schedule and CAD do not carry over. No finding is closed.
+- **R07/R08:** a 110 mm fixed-throat candidate with validated CAD and a stand plan is in 46.
+  Ram-air film cooling is ruled out: ram pressure is below duct pressure.
 
 ## Status semantics
 - **ASSIGNED:** a worker owns implementation; no result accepted yet.

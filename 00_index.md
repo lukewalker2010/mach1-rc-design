@@ -44,6 +44,7 @@ Passing software checks do not constitute aircraft qualification.
 | [38 — Stabilator candidate](38_stabilator_candidate.md) | Tapered 2.5→1.4 mm spar plus external clevis removes tip breakout and bearing pockets; strength/flutter open |
 | [44 — Flight performance](44_flight_performance.md) | Engine cycle, drag, mission and uncertainty: documented configuration does not reach M1.05; four proposed changes |
 | [45 — Afterburner re-match](45_afterburner_rematch.md) | Why the 80 mm liner and 45/55 mm throats cannot work; 110 mm proposal, stand test order and stop rule |
+| [46 — Afterburner candidate](46_afterburner_candidate.md) | 110 mm fixed-throat candidate: flameholder, fuel, cooling, CAD, mass 3.1 kg installed, flame-stability stand plan |
 
 ## Geometry and manufacture
 
@@ -83,6 +84,7 @@ python3 tools/stabilator_candidate.py
 python3 tools/flight_performance.py
 python3 tools/area_rule.py
 python3 tools/ab_rematch.py
+python3 tools/ab_candidate.py
 ```
 
 `python3 tools/design_checks.py --strict` currently exits **1** because design
