@@ -51,7 +51,8 @@ class LandingTests(unittest.TestCase):
 
     def test_front_skid_energy_balance(self):
         still = ll.front_skid_loads(19, 0, efficiency=1)["shoe_n"]
-        self.assertAlmostEqual(still, 19 * ll.G * (2.53 - 1.276) / (2.53 - 0.975))
+        self.assertAlmostEqual(still, 19 * ll.G * (2.53 - 1.276) / (2.53 - 1.11))
+        self.assertAlmostEqual(ll.pitchover_mu(1.0, 1.2, 0.2), 1.0)
         self.assertGreater(ll.front_skid_loads(19, 2)["shoe_n"], still)
 
 

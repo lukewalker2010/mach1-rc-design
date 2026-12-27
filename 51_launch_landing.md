@@ -71,8 +71,8 @@ on a rear stop, and lift raises it straight out. The cradle brakes itself when
 empty. Supports go ahead of and behind every CG state. Steering at low speed must
 come from the aircraft's own controls to respect "under its own control".
 
-For the doc 41 candidate (CG 1242–1276 mm) use a front pad near 975 mm and a
-rear pad near 1750 mm, which leaves over 260 mm of margin each side. The rear pad
+For the doc 41 candidate (CG 1242–1276 mm) use a front pad near 870 mm and a
+rear pad near 1750 mm, which leaves over 370 mm of margin each side. The rear pad
 sits under the hot section, at about 510 °C shell temperature unlit. Plastic will
 not survive there: use a steel shoe on an insulated, metal-framed mount.
 
@@ -81,28 +81,35 @@ not survive there: use a steel shoe on an insulated, metal-framed mount.
 A lift coefficient of 1.0 needs about 10° nose up, but with 8 mm pads the tail
 touches at 3° (doc 41). The aircraft therefore lands on its tail and drops flat:
 
-| Sink speed | Lift kept while dropping | Front pad hits at | Nose moves at |
+| Sink speed | Lift kept while dropping | Front skid (1110 mm) hits at | Nose moves at |
 |---|---|---|---|
-| 1.0 m/s | none | 2.4 m/s | 3.9 m/s |
-| 1.0 m/s | half | 1.8 m/s | 2.9 m/s |
-| 0.5 m/s | half | 1.6 m/s | 2.6 m/s |
+| 1.0 m/s | none | 2.2 m/s | 3.9 m/s |
+| 1.0 m/s | half | 1.7 m/s | 2.9 m/s |
+| 0.5 m/s | half | 1.5 m/s | 2.6 m/s |
 
 This treats the aircraft as a uniform rod with no bounce or damping. A gentle
 sink rate barely helps, because the drop from 10° supplies most of the speed.
 
-Holding the front pad to the 3 g landing limit needs roughly 55–95 mm of travel.
+Holding the front pad to the 3 g landing limit needs roughly 45–80 mm of travel.
 Fixed 8 mm pads cannot give that, so the candidate adds **a front skid that
 swings down for landing, with 100 mm of damped travel**. Doc 41 reserves a bay at
-892–1146 mm, 254 × 44 × 40 mm, for a 230 mm arm swinging 26°. Its shoe doubles as
-the front belly pad, so it adds no drag when closed.
+892–1146 mm, 254 × 44 × 40 mm, for a 230 mm arm swinging 26°.
 
-| Front pad speed | Peak at shoe | Bending in arm | Damper force, 40 mm lever |
+**Pivot at the front, shoe trailing at about 1110 mm.** A rear pivot would put the
+shoe further forward but point the arm into the ground, where it could dig in. At
+1110 mm the shoe is still 130 mm ahead of the full-fuel CG. The aircraft would tip
+forward only above a friction of about 0.66 with the skid down, or 1.3 closed,
+against 0.30–0.46 measured for X-15 skids on dry lakebed. The CG heights used,
+0.20 m and 0.10 m, are assumptions. Soft or rutted ground can exceed 0.66, so keep
+a small fixed pad ahead of the bay, near 870 mm.
+
+| Skid contact speed | Peak at shoe | Bending in arm | Damper force, 40 mm lever |
 |---|---|---|---|
-| 1.8 m/s | 0.7 kN | 147 N·m | 3.7 kN |
-| 2.4 m/s | 1.1 kN | 221 N·m | 5.5 kN |
+| 1.7 m/s | 0.7 kN | 152 N·m | 3.8 kN |
+| 2.2 m/s | 1.1 kN | 223 N·m | 5.6 kN |
 
 These assume a damper whose mean force is 60% of its peak. A 36 × 24 mm tube with
-2 mm walls carries 221 N·m at about 130 MPa, which common aluminium alloys can take
+2 mm walls carries 223 N·m at about 130 MPa, which common aluminium alloys can take
 with margin, and weighs about 0.14 kg. The 0.45 kg allowance is therefore plausible.
 
 Still open: the damper, whose high force in a 40 mm deep bay is the hardest part;

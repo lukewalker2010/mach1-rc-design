@@ -77,7 +77,7 @@ def nose_slap_speed(sink_m_s, contact_offset_m, length_m=2.6, nose_arm_m=1.0):
 
 
 def tail_first_slap(sink_m_s, pitch_deg, lift_fraction, cg_m=1.276, tail_m=2.53,
-                    front_m=0.975, length_m=2.6):
+                    front_m=1.11, length_m=2.6):
     """Vertical speeds of the front pad and nose when a tail-first landing
     pitches flat about the tail contact. Uniform-rod inertia about the CG, no
     bounce or aerodynamic damping, constant residual lift at the CG."""
@@ -92,7 +92,7 @@ def tail_first_slap(sink_m_s, pitch_deg, lift_fraction, cg_m=1.276, tail_m=2.53,
 
 def front_skid_loads(mass_kg, front_pad_m_s, travel_m=0.10, efficiency=0.6, arm_m=0.23,
                      swing_deg=26.0, damper_arm_m=0.04, cg_m=1.276, tail_m=2.53,
-                     front_m=0.975, length_m=2.6):
+                     front_m=1.11, length_m=2.6):
     """Shoe force to stop the slap-down in `travel_m`, with full weight share.
     efficiency = mean/peak damper force (assumed). Rigid airframe, no side load."""
     if min(mass_kg, travel_m, arm_m, damper_arm_m) <= 0 or front_pad_m_s < 0 or not 0 < efficiency <= 1:
@@ -103,6 +103,14 @@ def front_skid_loads(mass_kg, front_pad_m_s, travel_m=0.10, efficiency=0.6, arm_
     force = (0.5 * effective * front_pad_m_s**2 / travel_m + weight) / efficiency
     moment = force * arm_m * math.cos(math.radians(swing_deg))
     return {"shoe_n": force, "arm_moment_nm": moment, "damper_n": moment / damper_arm_m}
+
+
+def pitchover_mu(front_m, cg_m, cg_height_m):
+    """Friction coefficient at which braking tips the aircraft over its front
+    support: weight moment m g x equals drag moment mu m g h."""
+    if cg_height_m <= 0:
+        raise ValueError("CG height must be positive")
+    return (cg_m - front_m) / cg_height_m
 
 
 def exposed_wheel_drag(q_pa, dia_m=0.08, width_m=0.025, count=3, cd=1.0):
@@ -141,10 +149,14 @@ def main():
             print(f"Tail-first from 10 deg, sink {sink} m/s, residual lift {lift:.0%}: "
                   f"front pad {r['front_pad_m_s']:.2f} m/s, nose {r['nose_m_s']:.2f} m/s")
 
-    for v in (1.8, 2.4):
+    for v in (tail_first_slap(1.0, 10, k)["front_pad_m_s"] for k in (0.5, 0.0)):
         f = front_skid_loads(19.2, v)
-        print(f"Front skid at {v} m/s: shoe {f['shoe_n']:.0f} N, arm {f['arm_moment_nm']:.0f} N m, "
+        print(f"Front skid at {v:.2f} m/s: shoe {f['shoe_n']:.0f} N, arm {f['arm_moment_nm']:.0f} N m, "
               f"damper {f['damper_n']/1e3:.1f} kN on a 40 mm lever")
+
+    for name, h in (("extended", 0.20), ("closed", 0.10)):
+        print(f"Skid {name}: tips forward above friction {pitchover_mu(1.11, 1.242, h):.2f} "
+              f"(full, assumed CG height {h:.2f} m)")
 
 
 if __name__ == "__main__":
