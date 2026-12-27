@@ -2,7 +2,7 @@
 
 **2026-12-27 · ESTIMATE, not test data. No controlled value is changed. R07 stays open.**
 Tool: `tools/integrated_performance.py`. It flies the airframe layout of doc 41 (PR 4, commit
-47a41a1, 22.15 kg start mass, 80 mm lip) with the 110 mm fixed-throat afterburner (46).
+a57f6ab, 22.41 kg start mass, 80 mm lip) with the 110 mm fixed-throat afterburner (46).
 
 ## 1. Result
 
@@ -104,7 +104,7 @@ towards the bad side: median sampled thrust is 586 N at 1700 K, not 650 N.
 |---|---|---|---|
 | Wing 0.14 m², closure 300 mm (chosen) | +66 | −16 | 0.38 |
 | Closure 250 mm | +25 | −57 | 0.09 |
-| Wing 0.18 m² | +37 | −45 | 0.16 |
+| Wing 0.18 m² | +37 | −45 | 0.15 |
 
 1. **Prove 1800 K behind a 90 mm throat** (46 §8, step 6b). The 88 mm throat cannot use more than about
    1690 K once the tailpipe loss is included. The nominal liner estimate rises from 1332 to 1381 K, so its already short life gets shorter.
@@ -130,22 +130,22 @@ Site at 1500 m, burner at 1700 K, lit at Mach 0.6, 7 s held at Mach 1.05.
 | Phase | Time s | Fuel kg |
 |---|---|---|
 | Start and checks | 45 | 0.18 |
-| Take-off run, 191 m, lift-off at 63 m/s | 6 | 0.08 |
+| Take-off run, 195 m, lift-off at 63 m/s | 6 | 0.08 |
 | Climb to 3048 m at Mach 0.5, unlit | 21 | 0.27 |
 | Position and turn | 40 | 0.31 |
-| Accelerate and hold, 7.6 km of track, burner lit 19 s | 29 | 0.98 |
+| Accelerate and hold, 7.7 km of track, burner lit 19 s | 29 | 0.99 |
 | Decelerate and return | 45 | 0.35 |
 | Circuit and approach | 60 | 0.32 |
 | One go-around | 60 | 0.35 |
-| **Total** | | **2.82 kg, 3.48 L** |
+| **Total** | | **2.83 kg, 3.50 L** |
 
 - **The 3.0 kg fill covers this with one go-around.** With 1800 K and the 90 mm throat the total is
-  2.95 kg, so almost nothing is left. On a day 15 K warmer it is 3.4 kg and does not fit.
+  2.96 kg, so almost nothing is left. On a day 15 K warmer it is 3.4 kg and does not fit.
 - The run assumes a lift coefficient of 0.9, rolling friction of 0.03 (the layout has no wheels, so this
   is the launch cradle) and about 300 N of unlit thrust, which needs stand step 3 of 46. It allows
-  nothing for rotation, wind, slope or a rejected take-off. With the 90 mm throat the run is 205 m.
+  nothing for rotation, wind, slope or a rejected take-off. With the 90 mm throat the run is 210 m.
   Doc 51 plans on 150–185 m, with different friction and thrust. Use the longer figure until the stand test.
-- The dash covers 7.6 km. Whether the pilot can keep the aircraft in sight is a rules and safety
+- The dash covers 7.7 km. Whether the pilot can keep the aircraft in sight is a rules and safety
   question outside this document.
 
 ## 6. Limits
