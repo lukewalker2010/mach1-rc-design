@@ -39,6 +39,7 @@ Passing software checks do not constitute aircraft qualification.
 | [32 — Propulsion/thermal](32_propulsion_thermal.md) | Choked-flow/pressure-thrust/energy bookkeeping and conditional thermal equilibria |
 | [44 — Flight performance](44_flight_performance.md) | Engine cycle, drag, mission and uncertainty: documented configuration does not reach M1.05; four proposed changes |
 | [45 — Afterburner re-match](45_afterburner_rematch.md) | Why the 80 mm liner and 45/55 mm throats cannot work; 110 mm proposal, stand test order and stop rule |
+| [46 — Afterburner candidate](46_afterburner_candidate.md) | 110 mm fixed-throat candidate: flameholder, fuel, cooling, CAD, mass 3.1 kg installed, flame-stability stand plan |
 | [33 — Instrumentation/power](33_instrumentation_power.md) | Manufacturer-source checks, candidate ranges, P550 supply conflict, ADC pin/scale/timing |
 | [50 — Power architecture](50_power_architecture.md) | 6S propulsion pack, duplicated flight packs, step-down 12 V rail; currents unmeasured |
 | [51 — Launch and landing](51_launch_landing.md) | Prize-compliant options, support faults, landing speeds and drogue limits |
@@ -86,6 +87,7 @@ python3 tools/propulsion_matching.py
 python3 tools/flight_performance.py
 python3 tools/area_rule.py
 python3 tools/ab_rematch.py
+python3 tools/ab_candidate.py
 python3 tools/hardware_budget.py
 python3 tools/launch_landing.py
 python3 tools/front_skid.py
