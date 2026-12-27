@@ -45,9 +45,12 @@ Mach 1.05, so their 8 N saving is assumed to be the same elsewhere:
 
 | Mach | Thrust N | Simulated pressure drag N | Total N | Range N | Spare N |
 |---|---|---|---|---|---|
+| 0.95 | 599 | 20 | 292 | 262–324 | +307 |
 | 1.00 | 623 | 110 | 407 | 364–464 | +216 |
 | 1.05 | 650 | 188 | 510 | 455–589 | +140 |
 | 1.10 | 677 | 234 | 582 | 519–675 | +95 |
+
+The Mach 0.95 run had not fully settled: residual 10⁻⁶·⁰, with the drag still moving by about 1 N per 100 steps.
 
 ## 3. Does the solver get known cases right?
 
@@ -133,7 +136,8 @@ angle of attack.
 ## 6. Balance and yaw stability
 
 Two degrees nose up, and two degrees of sideslip on a full-width mesh, each compared with zero. All runs are inviscid, on
-the coarser fast-growth mesh, without hubs and drogue housing. Every residual reached 10⁻⁷·⁹ or lower. Data: `proposals/cfd/stability.csv`.
+the coarser fast-growth mesh, without hubs and drogue housing. Every residual reached 10⁻⁷·⁹ or lower.
+The slow-growth mesh puts the Mach 1.05 neutral point at 1340 mm, 7 mm from the table. Data: `proposals/cfd/stability.csv`.
 
 | | Mach 0.6 | Mach 0.9 | Mach 1.05 |
 |---|---|---|---|
