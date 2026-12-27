@@ -10,6 +10,8 @@
 ## 1. Launch Dolly
 
 ### 1.1 Requirements
+
+> **2026-12-27:** do not build. Releasing the dolly in flight and jettisoning the drogue conflict with prize rule 3.1. See [51](51_launch_landing.md).
 - Accelerate 12.2 kg aircraft from 0 to 70 m/s (252 km/h, 136 kn) for takeoff
 - **Thrust-to-weight ratio (aircraft):** 4.67
 - **Acceleration:** 4.5 g (limited by dolly wheel traction and structural margins)

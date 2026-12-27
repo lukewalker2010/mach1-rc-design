@@ -433,6 +433,8 @@ GND ────────────────┬── 4N25 pin 2 (cathod
 
 ## Task 5: Control Logic and State Machine
 
+> **2026-12-27:** the control code and fault table here have safety defects, including an over-temperature abort that cannot fire. Use [53](53_abort_and_control_logic.md).
+
 ### State Machine Diagram
 
 ```

@@ -48,6 +48,20 @@ An item cannot be closed by inventing material properties, changing acceptance
 limits, marking simulated samples as measurements or assuming an approval.
 Controlled interfaces stay fixed until the existing owner-review process is met.
 
+## 2026-12-27 systems, measurement and recovery progress
+
+No finding is closed. Each document lists the tests its finding still needs.
+
+| Finding | New candidate | Still needed |
+|---|---|---|
+| R06 | Launch cradle or wheels, two skids, attached drogue, 1500 m site (51), front skid (55) | Boom's ruling on the cradle, stall speed, skid drag, drogue loads |
+| R09, R15 | Nose boom of 1.7 diameters or more, error budget, two methods, prize-run checker (52) | Transonic calibration, Boom's measurement protocol |
+| R10 | Separate 6S propulsion and 2S flight packs, step-down 12 V (50) | Engine variant, measured currents, pump choice |
+| R12 | Tested fuel-cut logic and a separate series cut (53) | Target hardware, valve, timed fault injection |
+| R16 | Parts changes; engine price flagged as too low (54) | Quotes |
+
+R11 and R13 have no change.
+
 ## Assignment and file ownership
 
 The initial implementation workers use provider-listed zero-price models. MiMo
