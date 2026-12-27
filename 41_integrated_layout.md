@@ -162,16 +162,16 @@ on the fixed pads.
 | Change from the proposed layout | Drag N | Start kg | Ballast kg | Aft CG mm | Touchdown m/s |
 |---|---|---|---|---|---|
 | Proposed | 555 | 21.7 | 2.52 | 1279 | 58 |
-| **Wing 0.18 m²** | 578 | 22.0 | 2.67 | 1271 | **52** |
-| Wing 0.20 m² | 591 | 22.2 | 2.72 | 1268 | 49 |
-| Fallback with wheels | 559 | 22.7 | 2.33 | 1277 | 59 |
-| Nozzle closure 155 mm instead of 250 | 647 | 21.2 | 1.88 | 1363 | 57 |
-| Nozzle closure 300 mm | 546 | 22.1 | 2.88 | 1235 | 58 |
-| Body 2.30 m | 580 | 23.8 | 4.86 | 991 | 61 |
-| Body 2.80 m | 568 | 21.0 | 1.53 | 1467 | 57 |
+| **Wing 0.18 m²** | 578 | 22.0 | 2.67 | 1270 | **52** |
+| Wing 0.20 m² | 590 | 22.2 | 2.72 | 1268 | 49 |
+| Fallback with wheels | 559 | 22.6 | 2.33 | 1277 | 59 |
+| Nozzle closure 155 mm instead of 250 | 649 | 21.1 | 1.88 | 1363 | 57 |
+| Nozzle closure 300 mm | 544 | 22.0 | 2.89 | 1235 | 59 |
+| Body 2.30 m | 570 | 23.8 | 4.88 | 991 | 61 |
+| Body 2.80 m | 569 | 20.9 | 1.52 | 1467 | 57 |
 | Stabilator 0.055 m² | 572 | 21.3 | 1.96 | 1321 | 57 |
-| Afterburner hot section 1.5 kg, not 2.5 | 555 | 20.0 | 1.79 | 1279 | 55 |
-| Lighter P550-PRO-GH engine, 4.90 kg | 555 | 21.2 | 2.44 | 1279 | 57 |
+| Afterburner hot section 1.5 kg, not 2.5 | 555 | 20.0 | 1.80 | 1279 | 55 |
+| Lighter P550-PRO-GH engine, 4.90 kg | 555 | 21.1 | 2.45 | 1279 | 57 |
 
 Differences under about 15 N are within the scatter of the search. Touchdown assumes a lift
 coefficient of 1.0 at 1500 m elevation. The wing stays at 0.14 m² until the simulation
