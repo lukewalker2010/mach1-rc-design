@@ -151,8 +151,8 @@ def build():
     # rods lie in the ring round the afterburner, with blisters only beside the engine
     hx, hub, rod, dr = il.hinge_x(C), il.HUB, il.SPINE, il.DROGUE
     st, fn = C["stab"], C["fin"]
-    for name, area, height, xm, tc in (("stabilator", st["area"] / 2, st["semi"], C["stab_x"], 0.06),
-                                       ("dorsal fin", fn["area"], fn["height"], C["fin_x"], 0.05)):
+    for name, area, height, xm, tc in (("stabilator", st["area"] / 2, st["semi"], C["stab_x"], il.STAB_TC),
+                                       ("dorsal fin", fn["area"], fn["height"], C["fin_x"], il.FIN_TC)):
         c0 = 2 * area / (height * (1 + il.TAIL_TAPER))
         le = xm - 0.25 * area / height - 0.45 * height * math.tan(il.TAIL_SWEEP)
         if name == "dorsal fin":

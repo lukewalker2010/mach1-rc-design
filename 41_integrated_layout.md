@@ -22,6 +22,10 @@ With its inputs varied, 37% of cases reach Mach 1.05 with the 88 mm throat at 17
 with a 90 mm throat at 1800 K, which is a stand-test target. Air 15 K colder raises that to 91%.
 The shares fall further if the wave-drag sum keeps more terms.
 
+**An airflow simulation is more favourable** (doc 49, PR 8): about 510 N, range 455 to 590 N by judgement. The
+shares above were worked out before it. It also found that the wing and body waves do not cancel
+at all. The body simply makes less wave drag than the area rule says.
+
 ## Why the present layout cannot close
 
 | Fact | Consequence |
@@ -119,7 +123,11 @@ after weighing. The static-margin failure needs a tunnel or CFD neutral point.
 The area rule only helps if wing and body pressures really cancel. The total assumes 60%
 of that benefit, a judgement made in the propulsion work. Full cancellation gives 500 N and
 none gives 560 N. The method has no validated error bound. Spill ignores lip suction, so it
-is likely high. An airflow simulation is under way.
+is likely high.
+
+The simulation in doc 49 finds no cancellation, but only 104 N of pressure drag from the body
+with its spill, against 210 N from this method. The two errors partly offset, which is why
+the totals agree. Use this method to compare shapes, and doc 49 for the drag level.
 
 **These ranges are not the whole uncertainty.** The wave drag sum has not converged with the
 number of harmonics, because the lip and base have slope steps. The model stops at 50:
@@ -143,6 +151,10 @@ at this speed, so 50 is kept as a choice, not a result.
 
 So the outside parts now cost about 18 N. The drogue housing is 9 N of that, the rest are
 under 5 N each. Further slimming gains little.
+
+The simulation points to the tail closure, stations 2150 to 2400, as the place to gain more. It makes
+about 44 N on the bare body and wins back 15 N. The burner fills the body to station 2300, so a
+gentler closure needs a longer nozzle or a longer body.
 
 ## Where the mass went
 

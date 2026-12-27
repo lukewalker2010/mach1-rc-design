@@ -30,8 +30,8 @@ against the paper. Its author calls it crude. The target is Mach 1.15 with 20% m
 | Surface | 0.5 mm skin | Skin needed at 3048 m |
 |---|---|---|
 | Wing | 1.18, **fails** | 0.77 mm |
-| Stabilator, 0.038 m² | 3.6 | under 0.1 mm |
-| Dorsal fin, 0.029 m² | 5.2 | under 0.1 mm |
+| Stabilator, 0.038 m² | 3.0 | under 0.1 mm |
+| Dorsal fin, 0.029 m² | 4.1 | under 0.1 mm |
 
 At sea level the 0.8 mm wing meets the same 20% margin only up to about Mach 0.95.
 That calls for a low-altitude speed limit. The tail result covers the panels only.

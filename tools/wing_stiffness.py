@@ -14,11 +14,11 @@ surfaces on missiles; not a flutter clearance.
 import math
 
 if __package__:
-    from .integrated_layout import isa, candidate, cg_sweep
+    from .integrated_layout import FIN_TC, STAB_TC, candidate, cg_sweep, isa
     from .loads_recovery import analytic_semispan, wing_planform
     from .wing_box_spar import SIGMA_SENSITIVITY_MPA, SKIN_MM, station_table
 else:
-    from integrated_layout import isa, candidate, cg_sweep
+    from integrated_layout import FIN_TC, STAB_TC, candidate, cg_sweep, isa
     from loads_recovery import analytic_semispan, wing_planform
     from wing_box_spar import SIGMA_SENSITIVITY_MPA, SKIN_MM, station_table
 
@@ -84,8 +84,8 @@ def surfaces():
     st, fn = c["stab"], c["fin"]
     return {
         "wing": (semi ** 2 / area, ct / c0, 0.04, 1000 * area / semi),
-        "stabilator": (st["semi"] ** 2 / (st["area"] / 2), 0.43, 0.06, 1000 * st["area"] / 2 / st["semi"]),
-        "dorsal fin": (fn["height"] ** 2 / fn["area"], 0.43, 0.05, 1000 * fn["area"] / fn["height"]),
+        "stabilator": (st["semi"] ** 2 / (st["area"] / 2), 0.43, STAB_TC, 1000 * st["area"] / 2 / st["semi"]),
+        "dorsal fin": (fn["height"] ** 2 / fn["area"], 0.43, FIN_TC, 1000 * fn["area"] / fn["height"]),
     }
 
 
