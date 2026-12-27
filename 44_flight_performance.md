@@ -159,7 +159,7 @@ The last column replaces the third wherever they differ.
 | Contract | Now | First proposal, generic body | **Current proposal (46, 47)** |
 |---|---|---|---|
 | Net wet thrust | ≥ 450 N at M1.0 | ≥ 600 N at M1.05, 3048 m | ≥ 650 N at M1.05, 3048 m |
-| Drag | ≤ 430 N hump | ≤ 520 N at M1.05, from an area-ruled shape | Leave the contract until CFD; working figure 585 N, range 530–665 N |
+| Drag | ≤ 430 N hump | ≤ 520 N at M1.05, from an area-ruled shape | Leave the contract for now; working figure 510 N, range 455–590 N, by simulation (49, unproven) |
 | Dash Mach | 1.10 sustain | 1.05 indicated for ≥ 7 s (52) | Same |
 | Inlet lip / throat | 105 / 103 mm | about 82 / 80 mm | 80 / 78 mm |
 | Exhaust throat | 45 / 55 mm | about 75 / 88 mm | Fixed 88 mm, 90 mm once proven; no moving nozzle |

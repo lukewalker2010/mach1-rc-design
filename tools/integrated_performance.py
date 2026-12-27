@@ -26,6 +26,22 @@ PIPE_LOSS = .01   # total pressure lost in the straight tailpipe (46 sec 5)
 LIP = .24     # lip-slope allowance, x Sears-Haack: the same absolute amount as 44
 CANCEL = .60  # share of the area-rule cancellation assumed real; range .2-.95 (47 sec 2)
 
+# Pressure drag of the whole aircraft from the flow simulation in 49 (PR 8), N at
+# 3048 m and zero lift: spill included, base excluded. Mach 1.05 is the slow-growth
+# mesh with hubs and housing. The others are the fast-growth mesh times the ratio of
+# the two meshes at Mach 1.05, until their own fine runs exist.
+_RATIO = 187.9 / 206.6
+SIM = [(.95, 27.03 * _RATIO), (1.0, 117.0 * _RATIO), (1.05, 187.9), (1.1, 239.7 * _RATIO)]
+SIM_RANGE = (.88, 1.0, 1.25)      # multiplier: low, best, high. JUDGEMENT, 49 sec 4
+SIM_REPLACES = ("body_wave", "wing_wave", "tail_wave", "interference", "spillage", "fairing_wave", "cancellation")
+
+
+def simulated_pressure(M, q):
+    """Newtons at dynamic pressure q, or None below the simulated range."""
+    if M < SIM[0][0]:
+        return None
+    return fp.interp(M, SIM) * q / (.5 * 1.4 * fp.atmos(3048.)[1] * M * M)
+
 
 def smooth_table(ys, step, length):
     """Cubic Hermite through equally spaced values (last cell may be short)."""
@@ -102,10 +118,12 @@ def limited_lit(e, M, alt, T7, dT=0.0, throat=.088):
     return dict(net=w["net"], mair=w["mair"], fuel=w["fuel"] + w["ab_fuel"], T7=lo, limited=True)
 
 
-def drag(M, alt, lay, d, mdot, dT=0.0, cancel=CANCEL):
+def drag(M, alt, lay, d, mdot, dT=0.0, cancel=CANCEL, sim=None):
     """44's drag sum plus fairings, with the wave part blended between two
     limits: cancel 0 adds the wave drag of body, wing, tail, fairings and
-    junctions; cancel 1 is the area rule on their combined cross-section."""
+    junctions; cancel 1 is the area rule on their combined cross-section.
+    sim, if given, multiplies the simulated pressure drag, which then replaces
+    all of those terms and the spill from Mach 0.95 up."""
     af = lay.af
     D = fp.drag(M, alt, af, d, mdot, dT)
     T, _, rho, a = fp.atmos(alt, dT)
@@ -117,30 +135,35 @@ def drag(M, alt, lay, d, mdot, dT=0.0, cancel=CANCEL):
     parts = ("body_wave", "wing_wave", "tail_wave", "interference", "fairing_wave")
     D["cancellation"] = cancel * (unit * (lay.together + LIP) - sum(D[k] for k in parts))
     D["total"] += sum(D[k] for k in ("fairing_friction", "fairing_wave", "drogue_base", "cancellation"))
+    p = None if sim is None else simulated_pressure(M, D["q"])
+    if p is not None:
+        D["total"] += sim * p - sum(D.pop(k) for k in SIM_REPLACES)
+        D["simulated_pressure"] = sim * p
     return D
 
 
-def excess(e, lay, d, M, alt=3048., T7=1700., dT=0.0, cancel=CANCEL):
+def excess(e, lay, d, M, alt=3048., T7=1700., dT=0.0, cancel=CANCEL, sim=None):
     t = limited_lit(e, M, alt, T7, dT, lay.af.nozzle_d)
-    D = drag(M, alt, lay, d, t["mair"], dT, cancel)
+    D = drag(M, alt, lay, d, t["mair"], dT, cancel, sim)
     return t["net"] - D["total"], t, D
 
 
-def monte_carlo(lay, n, T7=1700., dT=0.0, seed=1, gate=(.95, 1.0, 1.02, 1.05), cancel=None):
+def monte_carlo(lay, n, T7=1700., dT=0.0, seed=1, gate=(.95, 1.0, 1.02, 1.05), cancel=None, sim=False):
     rng, X, T, D = random.Random(seed), [], [], []
     for _ in range(n):
         e, d, dT7 = fp.sample(rng, fp.P550)
         e = engine(e)
         c = rng.triangular(.2, .95, CANCEL)
         c = c if cancel is None else cancel
-        r = [excess(e, lay, d, M, T7=T7 + dT7, dT=dT, cancel=c) for M in gate]
+        k = rng.triangular(SIM_RANGE[0], SIM_RANGE[2], SIM_RANGE[1]) if sim else None
+        r = [excess(e, lay, d, M, T7=T7 + dT7, dT=dT, cancel=c, sim=k) for M in gate]
         X.append(min(x[0] for x in r)); T.append(r[-1][1]["net"]); D.append(r[-1][2]["total"])
     q = lambda v: [fp.pct(v, p) for p in (.1, .5, .9)]
     return dict(p=sum(x > 0 for x in X) / n, excess=q(X), thrust=q(T), drag=q(D))
 
 
 def sortie(e, lay, d=fp.DragParams(), T7=1700., light=.60, hold_s=7., field=1500., dash=3048.,
-           dT=0.0, mu=.03, cl_to=.9, flow_limit=1.05, dt=.1, cancel=CANCEL):
+           dT=0.0, mu=.03, cl_to=.9, flow_limit=1.05, dt=.1, cancel=CANCEL, sim=None):
     """Fixed-throat sortie from start-up to one go-around. Phase times other
     than climb, acceleration and take-off are planning assumptions (44)."""
     af = lay.af
@@ -153,7 +176,7 @@ def sortie(e, lay, d=fp.DragParams(), T7=1700., light=.60, hold_s=7., field=1500
 
     def unlit(M, h):
         r = ab.match(e, max(M, .01), h, None, af.nozzle_d * 1e3, flow_limit=flow_limit, dT=dT)
-        return r, drag(max(M, .1), h, lay, d, r["mair"], dT, cancel)["total"]
+        return r, drag(max(M, .1), h, lay, d, r["mair"], dT, cancel, sim)["total"]
     add("start, taxi, checks", 45, 45 * idle)
     _, _, rho, a = fp.atmos(field, dT)
     W = af.mass * 9.81
@@ -188,7 +211,7 @@ def sortie(e, lay, d=fp.DragParams(), T7=1700., light=.60, hold_s=7., field=1500
     while held < hold_s:
         lit = M >= light
         if lit:
-            ex, s, _ = excess(e, lay, d, M, dash, T7, dT, cancel); burn = s["fuel"]
+            ex, s, _ = excess(e, lay, d, M, dash, T7, dT, cancel, sim); burn = s["fuel"]
         else:
             r, D = unlit(M, dash); ex, burn = r["net"] - D, r["fuel"]
         if M < 1.05:
@@ -232,6 +255,21 @@ def main(argv=None):
         m = monte_carlo(lay, n, T7, dT, cancel=c)
         print(f"  {lab:<18} share closing {m['p']:.2f}, worst spare P10/50/90 " + "/".join(f"{x:+.0f}" for x in m["excess"])
               + ", thrust P50 {:.0f}, drag P50 {:.0f}".format(m["thrust"][1], m["drag"][1]))
+    print("  WITH THE SIMULATED PRESSURE DRAG OF 49, the figures to use:")
+    hot = load(throat=.090)
+    for M in (.95, 1.0, 1.05, 1.1):
+        x, t, D = excess(e, lay, d, M, sim=1.)
+        lo, hi = (excess(e, lay, d, M, sim=k)[2]["total"] for k in (SIM_RANGE[0], SIM_RANGE[2]))
+        print(f"  {M:.2f} thrust {t['net']:.0f}, drag {D['total']:.0f} ({lo:.0f} to {hi:.0f} from the pressure part alone), spare {x:+.0f}")
+    for v, T7 in ((lay, 1700), (lay, 1600), (lay, 1500), (hot, 1800)):
+        for dT in (0, 15, -15):
+            m = monte_carlo(v, n, T7, dT, sim=True)
+            x = excess(e, v, d, 1.05, T7=T7, dT=dT, sim=1.)[0]
+            print(f"  {T7} K, {dT:+d} K air: spare {x:+.0f}, share closing {m['p']:.2f}, worst spare P10/50/90 "
+                  + "/".join(f"{y:+.0f}" for y in m["excess"]) + f", drag P50 {m['drag'][1]:.0f}")
+    for v, T7 in ((lay, 1700.), (hot, 1800.)):
+        rows = sortie(e, v, T7=T7, sim=1.)
+        print(f"  sortie at {T7:.0f} K: {rows[-1]['total']:.2f} kg, dash {rows[4]['distance']:.0f} m, lit {rows[4]['lit']:.0f} s")
     print("  Airframe trades, each re-optimised (M1.05 spare; median worst-point spare; share closing; sortie):")
     for name in ("search_base", "wing_018", "closure_250"):
         v = load(name)

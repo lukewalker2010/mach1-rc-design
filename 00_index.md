@@ -39,7 +39,7 @@ Passing software checks do not constitute aircraft qualification.
 | [44 — Flight performance](44_flight_performance.md) | Engine cycle, drag, mission and uncertainty: documented configuration does not reach M1.05; four proposed changes |
 | [45 — Afterburner re-match](45_afterburner_rematch.md) | Why the 80 mm liner and 45/55 mm throats cannot work; 110 mm proposal, stand test order and stop rule |
 | [46 — Afterburner candidate](46_afterburner_candidate.md) | 110 mm fixed-throat candidate: flameholder, fuel, cooling, CAD, mass 3.1 kg installed, flame-stability stand plan |
-| [47 — Integrated performance](47_integrated_performance.md) | Layout 41 with afterburner 46: 650 N thrust, 585 N drag (533–664); under even odds at 1700 K, better at 1800 K and in cold air |
+| [47 — Integrated performance](47_integrated_performance.md) | Layout 41 with afterburner 46: 650 N thrust at M1.05; drag 510 N by simulation (49) or 585 N by area rule; odds, trades and sortie fuel |
 | [33 — Instrumentation/power](33_instrumentation_power.md) | Manufacturer-source checks, candidate ranges, P550 supply conflict, ADC pin/scale/timing |
 | [34 — Bench software](34_bench_software.md) | Implemented event ingestion, force-domain calibration, static screening and concurrent-log checking |
 | [35 — Rig/manufacturing](35_manufacturing_rig.md) | Bolt/beam/anchor equilibrium and evidence-record integrity validation |

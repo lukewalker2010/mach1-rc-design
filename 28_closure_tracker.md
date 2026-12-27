@@ -162,6 +162,6 @@ checks remain separate from physical qualification.
   existing cooling schedule and CAD do not carry over. No finding is closed.
 - **R07/R08:** a 110 mm fixed-throat candidate with validated CAD and a stand plan is in 46.
   Ram-air film cooling is ruled out: ram pressure is below duct pressure.
-- **R07:** the integrated layout with that afterburner has a thin margin at M1.05 (47):
-  650 N thrust against 533–664 N drag depending on wave cancellation. A 90 mm throat at
-  1800 K and cold air widen it on paper; the stand test and CFD are needed.
+- **R07:** the integrated layout with that afterburner has 650 N thrust at M1.05 (47).
+  Drag is 510 N (455–589) by flow simulation (49), or 585 N (533–664) by area rule. Neither is
+  measured; the burner stand test is still needed.
