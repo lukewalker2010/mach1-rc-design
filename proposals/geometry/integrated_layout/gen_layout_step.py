@@ -165,6 +165,9 @@ def build():
                                               hub["width"], hub["height"], ang, half=True)
     for pad, name in zip(il.PADS, ("front belly pad", "rear belly pad", "tail shoe")):
         p[name] = outside(pad["x"] - pad["half_len"], pad["x"] + pad["half_len"], pad["height"], pad["width"], 180, half=True)
+    k = il.SKID_BAY
+    p["landing skid bay"] = (cq.Workplane("XY").box((k["x1"] - k["x0"]) * MM, k["width"] * MM, k["depth"] * MM, centered=(False, True, False))
+                             .translate((k["x0"] * MM, 0, -(ro + 0.002 + k["depth"]) * MM)))
     b = il.BOOM
     zb = (BODY.radius(0.0) + b["od"] / 2 + 0.0135) * MM  # clears the swelling nose skin
     p["static boom"] = (cq.Workplane("YZ").workplane(offset=-b["ahead"] * MM).center(0, zb)

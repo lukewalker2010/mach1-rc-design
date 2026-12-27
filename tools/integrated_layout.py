@@ -63,7 +63,10 @@ HUB = dict(width=0.026, height=0.022, half_len=0.160, spindle=0.010, bearing_spa
 DROGUE = dict(width=0.032, height=0.034, x0=2.200, x1=2.600, bay=(2.350, 2.596), end=0.75)
 # Belly pads (doc 51) as low faired strips, and a tail shoe because the landing
 # attitude puts the tail down first (tools/airframe_loads.py). x is mid-pad.
-PADS = (dict(x=0.975, width=0.040, height=0.008, half_len=0.12, kg=0.20),
+# The front pad is the shoe of a skid that swings down for landing: about 100 mm of
+# damped travel (doc 51), stowed in the 54 deg gap the tank leaves under the duct.
+SKID_BAY = dict(x0=0.892, x1=1.146, width=0.044, depth=0.040)
+PADS = (dict(x=0.975, width=0.040, height=0.008, half_len=0.12, kg=0.45),
         dict(x=1.750, width=0.040, height=0.008, half_len=0.12, kg=0.25),
         dict(x=2.530, width=0.030, height=0.008, half_len=0.07, kg=0.10))
 SERVO = dict(length=0.0404, thick=0.0201, height=0.0381, kg=0.070, stall_nm=7.35)
@@ -86,7 +89,7 @@ def candidate():
         lip_d=0.082, duct_d=0.088, face_d=0.115, duct_wall=0.0006,
         skin=0.0010, engine_gap=0.0055, joint_gap=0.010,
         box_x=1.195, box_w=0.080, tank_len=0.264, tank_sector=0.85, fuel_kg=2.84,
-        pump_x=0.58, avionics_x=0.76, autopilot_x=0.80, ballast_x=0.13, ballast_kg=2.67, gear_kg=0.0,
+        pump_x=0.58, avionics_x=0.76, autopilot_x=0.80, ballast_x=0.13, ballast_kg=2.61, gear_kg=0.0,
         stab_x=2.43, stab=dict(area=0.038, semi=0.188),
         fin_x=2.15, fin=dict(area=0.031, height=0.179), rudder_frac=0.20)
 
@@ -202,6 +205,9 @@ def fits(c, body):
     bay = [s["box_front"] + c["box_w"] * i / 8 for i in range(9)]
     out["tail servos above spar, corner to skin"] = min(inner(x) for x in bay) - math.hypot(
         SERVO["thick"] / 2, ro + 0.001 + SERVO["height"])
+    half = math.pi * (1 - c["tank_sector"])
+    out["landing skid bay, side to tank"] = (ro + 0.005) * math.sin(half) - SKID_BAY["width"] / 2
+    out["landing skid bay, depth"] = min(inner(x) for x in (SKID_BAY["x0"], SKID_BAY["x1"])) - ro - 0.002 - SKID_BAY["depth"]
     out["wing box to engine front face, axial"] = s["engine_front"] - s["box_aft"] - 0.010
     # low wing: 6 mm box centred z_box below the axis, 3 mm to the duct, inside the skin
     z = box_z(c)

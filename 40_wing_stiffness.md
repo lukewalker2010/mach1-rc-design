@@ -31,7 +31,7 @@ against the paper. Its author calls it crude. The target is Mach 1.15 with 20% m
 |---|---|---|
 | Wing | 1.18, **fails** | 0.77 mm |
 | Stabilator, 0.038 m² | 3.6 | under 0.1 mm |
-| Dorsal fin, 0.025 m² | 5.4 | under 0.1 mm |
+| Dorsal fin, 0.031 m² | 5.1 | under 0.1 mm |
 
 At sea level the 0.8 mm wing meets the same 20% margin only up to about Mach 0.95.
 That calls for a low-altitude speed limit. The tail result covers the panels only.
@@ -52,7 +52,7 @@ project's T300 laminate needs its own tests.
 
 ## Loads at the new mass
 
-At 21.1 kg the centreline moment is 84 N·m at 4g, 126 N·m at 6g and 190 N·m at 9g.
+At 21.7 kg the centreline moment is 87 N·m at 4g, 130 N·m at 6g and 195 N·m at 9g.
 The 150 N·m ultimate in INTERFACES §3 still covers the 6g ultimate case. It no longer
 covers "9g equivalent", so that wording should go.
 
