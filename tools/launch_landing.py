@@ -90,6 +90,21 @@ def tail_first_slap(sink_m_s, pitch_deg, lift_fraction, cg_m=1.276, tail_m=2.53,
     return {"front_pad_m_s": omega * (tail_m - front_m), "nose_m_s": omega * tail_m}
 
 
+def front_skid_loads(mass_kg, front_pad_m_s, travel_m=0.10, efficiency=0.6, arm_m=0.23,
+                     swing_deg=26.0, damper_arm_m=0.04, cg_m=1.276, tail_m=2.53,
+                     front_m=0.975, length_m=2.6):
+    """Shoe force to stop the slap-down in `travel_m`, with full weight share.
+    efficiency = mean/peak damper force (assumed). Rigid airframe, no side load."""
+    if min(mass_kg, travel_m, arm_m, damper_arm_m) <= 0 or front_pad_m_s < 0 or not 0 < efficiency <= 1:
+        raise ValueError("invalid skid inputs")
+    d, r = tail_m - cg_m, tail_m - front_m
+    effective = mass_kg * (length_m**2 / 12 + d**2) / r**2
+    weight = mass_kg * G * d / r
+    force = (0.5 * effective * front_pad_m_s**2 / travel_m + weight) / efficiency
+    moment = force * arm_m * math.cos(math.radians(swing_deg))
+    return {"shoe_n": force, "arm_moment_nm": moment, "damper_n": moment / damper_arm_m}
+
+
 def exposed_wheel_drag(q_pa, dia_m=0.08, width_m=0.025, count=3, cd=1.0):
     return q_pa * cd * dia_m * width_m * count
 
@@ -97,7 +112,7 @@ def exposed_wheel_drag(q_pa, dia_m=0.08, width_m=0.025, count=3, cd=1.0):
 def main():
     rho = isa_density(FIELD_ALT_M)
     print(f"Field density {rho:.3f} kg/m3 at {FIELD_ALT_M:.0f} m; S=0.14 m2")
-    for mass in (13.6, 17.0, 19.0, 21.5):
+    for mass in (13.6, 17.0, 19.2, 21.7):
         for clmax in (0.8, 1.0, 1.2):
             s = speeds(mass, clmax)
             v = s["touchdown"]
@@ -125,6 +140,11 @@ def main():
             r = tail_first_slap(sink, 10, lift)
             print(f"Tail-first from 10 deg, sink {sink} m/s, residual lift {lift:.0%}: "
                   f"front pad {r['front_pad_m_s']:.2f} m/s, nose {r['nose_m_s']:.2f} m/s")
+
+    for v in (1.8, 2.4):
+        f = front_skid_loads(19.2, v)
+        print(f"Front skid at {v} m/s: shoe {f['shoe_n']:.0f} N, arm {f['arm_moment_nm']:.0f} N m, "
+              f"damper {f['damper_n']/1e3:.1f} kN on a 40 mm lever")
 
 
 if __name__ == "__main__":

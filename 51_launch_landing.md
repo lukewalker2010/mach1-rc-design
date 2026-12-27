@@ -40,19 +40,19 @@ propulsion work's estimate of unlit static thrust with a fixed 88 mm throat.
 |---|---|---|---|---|---|---|
 | 13.6 kg, old budget | 1.0 | 49 m/s | 16.2 kJ | 454 m | 172 m | 509 m |
 | 17.0 kg | 1.0 | 55 m/s | 25.3 kJ | 560 m | 209 m | 647 m |
-| **19.0 kg, landing** | 0.8 | 65 m/s | 39.5 kJ | 771 m | 254 m | 907 m |
-| **19.0 kg, landing** | 1.0 | 58 m/s | 31.6 kJ | 623 m | 230 m | 732 m |
-| **21.5 kg, take-off** | 0.8 | 69 m/s | 50.6 kJ | 868 m | 283 m | 1043 m |
-| **21.5 kg, take-off** | 1.0 | 61 m/s | 40.5 kJ | 701 m | 257 m | 841 m |
+| **19.2 kg, landing** | 0.8 | 65 m/s | 40.4 kJ | 779 m | 256 m | 918 m |
+| **19.2 kg, landing** | 1.0 | 58 m/s | 32.3 kJ | 629 m | 232 m | 740 m |
+| **21.7 kg, take-off** | 0.8 | 69 m/s | 51.6 kJ | 876 m | 285 m | 1054 m |
+| **21.7 kg, take-off** | 1.0 | 62 m/s | 41.2 kJ | 707 m | 259 m | 850 m |
 
 The bold masses are the airframe candidate in doc 41 (pull request 4) without
-wheels: 21.5 kg at the start, 18.66 kg dry, plus about 0.3 kg of landing fuel.
+wheels: 21.69 kg at the start, 18.85 kg dry, plus about 0.3 kg of landing fuel.
 
 **Plan on a 1500 m straight surface.** That covers an abort at full mass with the
-drogue failed. The take-off run itself is about 140–175 m. This replaces the
+drogue failed. The take-off run itself is about 145–180 m. This replaces the
 60 m stop and "roll + 150 m" abort limits in 18.
 
-A larger wing is not essential but lowers the risk. At 19 kg, 0.17 m² cuts
+A larger wing is not essential but lowers the risk. At 19.2 kg, 0.17 m² cuts
 touchdown by about 6 m/s and 0.20 m² by about 10 m/s, at a drag cost the
 airframe work must judge. Each kilogram saved also helps.
 
@@ -62,7 +62,7 @@ airframe work must judge. Each kilogram saved also helps.
 |---|---|---|
 | A. Dolly released in flight | Conflicts with 3.1 | Reject |
 | B. Ground cradle plus two belly skids | Unclear until Boom answers | **Preferred if Boom agrees.** Lightest, least drag |
-| C. Retractable wheels with brakes | Clearly allowed | **Fallback, reserve space now.** About 1.1 kg and $860 for the [Electron ER-40 set](https://www.turbines-rc.com/en/struts-sets-and-full-sets/2731-electron-er-40evo-tricycle-full-set-with-brakes-cc-viper-jet-225m-controller.html), rated to 17 kg, so **not enough for the 22.4 kg candidate with wheels**. No heavier set has been sourced |
+| C. Retractable wheels with brakes | Clearly allowed | **Fallback, reserve space now.** About 1.1 kg and $860 for the [Electron ER-40 set](https://www.turbines-rc.com/en/struts-sets-and-full-sets/2731-electron-er-40evo-tricycle-full-set-with-brakes-cc-viper-jet-225m-controller.html), rated to 17 kg, so **not enough for the candidate (over 22 kg with wheels)**. No heavier set has been sourced |
 | D. Fixed exposed wheels | Allowed | Reject: about 320 N extra drag at Mach 1.05 |
 | E. Catapult or bungee | Not "own power" | Reject |
 
@@ -76,7 +76,7 @@ rear pad near 1750 mm, which leaves over 260 mm of margin each side. The rear pa
 sits under the hot section, at about 510 °C shell temperature unlit. Plastic will
 not survive there: use a steel shoe on an insulated, metal-framed mount.
 
-### Unsolved: the tail lands first
+### The tail lands first
 
 A lift coefficient of 1.0 needs about 10° nose up, but with 8 mm pads the tail
 touches at 3° (doc 41). The aircraft therefore lands on its tail and drops flat:
@@ -91,10 +91,24 @@ This treats the aircraft as a uniform rod with no bounce or damping. A gentle
 sink rate barely helps, because the drop from 10° supplies most of the speed.
 
 Holding the front pad to the 3 g landing limit needs roughly 55–95 mm of travel.
-Fixed 8 mm pads cannot give that. Proposed answer: **a front skid that extends for
-landing, with about 100 mm of damped travel**, plus the sacrificial tail shoe.
-Its mass, space and the tail-shoe load on the nozzle area are not worked out.
-Until they are, option B is not a proven landing method.
+Fixed 8 mm pads cannot give that, so the candidate adds **a front skid that
+swings down for landing, with 100 mm of damped travel**. Doc 41 reserves a bay at
+892–1146 mm, 254 × 44 × 40 mm, for a 230 mm arm swinging 26°. Its shoe doubles as
+the front belly pad, so it adds no drag when closed.
+
+| Front pad speed | Peak at shoe | Bending in arm | Damper force, 40 mm lever |
+|---|---|---|---|
+| 1.8 m/s | 0.7 kN | 147 N·m | 3.7 kN |
+| 2.4 m/s | 1.1 kN | 221 N·m | 5.5 kN |
+
+These assume a damper whose mean force is 60% of its peak. A 36 × 24 mm tube with
+2 mm walls carries 221 N·m at about 130 MPa, which common aluminium alloys can take
+with margin, and weighs about 0.14 kg. The 0.45 kg allowance is therefore plausible.
+
+Still open: the damper, whose high force in a 40 mm deep bay is the hardest part;
+the lock, door and side loads; and the tail-shoe load on the nozzle area. The skid
+must fail safe: if it does not lock down, the pilot needs a clear warning before
+landing. **Option B stays unproven until a drop test.**
 
 The cradle must hold the aircraft at about **10° nose up**, since it cannot
 rotate on its pads. It then lifts out without rotating.
@@ -102,7 +116,7 @@ rotate on its pads. It then lifts out without rotating.
 The wing tips allow only about 5° of bank on the pads, so crosswind limits and
 wing-tip skids also need work.
 
-Option C risks. An 80 mm wheel turns at about 11,700–13,000 rpm at lift-off at 13.6 kg, up to 16,400 at 21.5 kg. No
+Option C risks. An 80 mm wheel turns at about 11,700–13,000 rpm at lift-off at 13.6 kg, up to 16,500 at 21.7 kg. No
 source gives a speed rating for these wheels, so spin-test them first. The main
 legs must sit behind the CG, where the present layout has no free volume.
 
@@ -116,7 +130,7 @@ legs must sit behind the CG, where the present layout has no free volume.
   ([Knacke values](https://nakka-rocketry.net/Appendix-K.htm)). The 1 kN limit is
   reached at 72 m/s at the field and 67 m/s at sea level.
 - A cross canopy (1.2) cuts the peak load about 30%. Test both.
-- At 19 kg touchdown may exceed 60 m/s, so the pilot waits for the speed to drop.
+- At 19.2 kg touchdown may exceed 60 m/s, so the pilot waits for the speed to drop.
 - Add a mechanical door lock the servo must withdraw, because an in-flight
   opening at high speed would destroy the tail. A weak link may stay as damage
   protection, but if it parts in flight the attempt is void.

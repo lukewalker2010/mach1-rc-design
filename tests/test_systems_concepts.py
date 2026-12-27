@@ -49,6 +49,12 @@ class LandingTests(unittest.TestCase):
         self.assertGreater(ll.tail_first_slap(1.0, 10, 0)["nose_m_s"], flat["nose_m_s"])
 
 
+    def test_front_skid_energy_balance(self):
+        still = ll.front_skid_loads(19, 0, efficiency=1)["shoe_n"]
+        self.assertAlmostEqual(still, 19 * ll.G * (2.53 - 1.276) / (2.53 - 0.975))
+        self.assertGreater(ll.front_skid_loads(19, 2)["shoe_n"], still)
+
+
 class MachBudgetTests(unittest.TestCase):
     ERR = dict(static_err=259.0, impact_err=862.0, position_frac=0.01)
 
