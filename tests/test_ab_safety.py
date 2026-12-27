@@ -12,12 +12,12 @@ SRC = Path(__file__).resolve().parents[1] / "firmware" / "ab_safety"
 CC = shutil.which("cc") or shutil.which("gcc")
 OFF, ARMED, OPENING, LIGHTING, BURN, PURGE = range(6)
 (OK, PILOT, RC_LOST, BAD_SENSOR, LOW_RPM, LOW_THROTTLE, OVERTEMP, NO_LIGHT, FLAMEOUT,
- PRESSURE, PUMP, LOW_V, NOZZLE, TIMING, NOT_READY) = range(15)
+ PRESSURE, PUMP, LOW_V, NOZZLE, TIMING, NOT_READY, ENGINE_EGT) = range(16)
 F, U, B = C.c_float, C.c_uint32, C.c_bool
 
 
 class Limits(C.Structure):
-    _fields_ = [(n, F) for n in ("min_rpm_pct", "min_throttle_pct", "min_mach", "max_wall_k",
+    _fields_ = [(n, F) for n in ("min_rpm_pct", "min_throttle_pct", "min_mach", "max_egt_k", "max_wall_k",
                                  "min_fuel_pa", "max_fuel_pa", "max_pump_a", "min_bus_v",
                                  "nozzle_open_min")] + \
                [(n, U) for n in ("max_rc_age_ms", "max_sensor_age_ms", "max_tick_ms",
@@ -28,7 +28,7 @@ class Limits(C.Structure):
 class Inputs(C.Structure):
     _fields_ = [(n, B) for n in ("abort_cmd", "arm_cmd", "fire_cmd", "flame")] + \
                [(n, U) for n in ("rc_age_ms", "sensor_age_ms")] + \
-               [(n, F) for n in ("rpm_pct", "throttle_pct", "mach", "wall_k", "fuel_pa",
+               [(n, F) for n in ("rpm_pct", "throttle_pct", "mach", "egt_k", "wall_k", "fuel_pa",
                                  "pump_a", "bus_v", "nozzle_pos")]
 
 
@@ -43,12 +43,12 @@ class Ctx(C.Structure):
 
 
 # Test values only; not approved operating limits.
-LIMITS = dict(min_rpm_pct=80, min_throttle_pct=80, min_mach=0.5, max_wall_k=1100,
+LIMITS = dict(min_rpm_pct=80, min_throttle_pct=80, min_mach=0.5, max_egt_k=1000, max_wall_k=1100,
               min_fuel_pa=1e5, max_fuel_pa=1e6, max_pump_a=4, min_bus_v=18, nozzle_open_min=0.9,
               max_rc_age_ms=100, max_sensor_age_ms=50, max_tick_ms=30, nozzle_timeout_ms=1000,
               light_timeout_ms=1000, pressure_grace_ms=300, flameout_ms=100, max_burn_ms=20000,
               purge_ms=2000, rest_ms=300000)
-GOOD = dict(rpm_pct=100, throttle_pct=100, mach=0.95, wall_k=700, fuel_pa=4e5, pump_a=2,
+GOOD = dict(rpm_pct=100, throttle_pct=100, mach=0.95, egt_k=950, wall_k=700, fuel_pa=4e5, pump_a=2,
             bus_v=22, nozzle_pos=1.0)
 
 
@@ -98,6 +98,7 @@ class AbSafetyTests(unittest.TestCase):
         faults = [({"abort_cmd": True}, PILOT), ({"rc_age_ms": 101}, RC_LOST),
                   ({"sensor_age_ms": 51}, BAD_SENSOR), ({"wall_k": math.nan}, BAD_SENSOR),
                   ({"fuel_pa": math.inf}, BAD_SENSOR), ({"wall_k": 1101}, OVERTEMP),
+                  ({"egt_k": 1001}, ENGINE_EGT), ({"egt_k": math.nan}, BAD_SENSOR),
                   ({"rpm_pct": 79}, LOW_RPM), ({"throttle_pct": 79}, LOW_THROTTLE),
                   ({"pump_a": 4.1}, PUMP), ({"fuel_pa": 1.1e6}, PRESSURE),
                   ({"fuel_pa": 1e4}, PRESSURE), ({"bus_v": 17}, LOW_V),

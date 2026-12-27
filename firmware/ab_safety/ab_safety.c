@@ -11,7 +11,7 @@ static bool positive(float v) { return isfinite(v) && v > 0.0f; }
 
 bool ab_limits_valid(const ab_limits *l) {
     return positive(l->min_rpm_pct) && positive(l->min_throttle_pct) && positive(l->min_mach)
-        && positive(l->max_wall_k) && positive(l->min_fuel_pa) && positive(l->max_pump_a)
+        && positive(l->max_egt_k) && positive(l->max_wall_k) && positive(l->min_fuel_pa) && positive(l->max_pump_a)
         && isfinite(l->max_fuel_pa) && l->max_fuel_pa > l->min_fuel_pa
         && positive(l->min_bus_v) && positive(l->nozzle_open_min) && l->nozzle_open_min <= 1.0f
         && l->max_rc_age_ms && l->max_sensor_age_ms && l->max_tick_ms && l->nozzle_timeout_ms
@@ -21,7 +21,7 @@ bool ab_limits_valid(const ab_limits *l) {
 
 static bool finite_inputs(const ab_inputs *in) {
     return isfinite(in->rpm_pct) && isfinite(in->throttle_pct) && isfinite(in->mach)
-        && isfinite(in->wall_k) && isfinite(in->fuel_pa) && isfinite(in->pump_a)
+        && isfinite(in->egt_k) && isfinite(in->wall_k) && isfinite(in->fuel_pa) && isfinite(in->pump_a)
         && isfinite(in->bus_v) && isfinite(in->nozzle_pos);
 }
 
@@ -30,6 +30,7 @@ static ab_reason common_fault(const ab_limits *l, const ab_inputs *in) {
     if (in->abort_cmd) return AB_PILOT_ABORT;
     if (in->rc_age_ms > l->max_rc_age_ms) return AB_RC_LOST;
     if (in->sensor_age_ms > l->max_sensor_age_ms || !finite_inputs(in)) return AB_BAD_SENSOR;
+    if (in->egt_k > l->max_egt_k) return AB_ENGINE_EGT;
     if (in->wall_k > l->max_wall_k) return AB_OVERTEMP;
     if (in->rpm_pct < l->min_rpm_pct) return AB_LOW_RPM;
     if (in->throttle_pct < l->min_throttle_pct) return AB_LOW_THROTTLE;

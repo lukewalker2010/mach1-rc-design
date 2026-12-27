@@ -33,17 +33,21 @@ needs CL 1.77 at 12 kg and 1500 m field elevation. That is not credible for a
 S = 0.14 m², 1500 m elevation, density 1.058 kg/m³. Touchdown and lift-off at
 1.15 × stall. Friction 0.30, from steel skids on hard dry lakebed
 ([NASA TN D-3331](https://ntrs.nasa.gov/api/citations/19660008883/downloads/19660008883.pdf)).
-CLmax is an assumption until a polar is measured.
+CLmax is an assumption until a polar is measured. Take-off uses 300 N, the
+propulsion work's estimate of unlit static thrust with a fixed 88 mm throat.
 
 | Mass | CLmax | Touchdown | Energy | Stop, skid only | Stop, with drogue | Accelerate then stop |
 |---|---|---|---|---|---|---|
-| 12.0 kg | 0.8 | 51 m/s | 15.8 kJ | 498 m | 171 m | 538 m |
-| 13.6 kg | 0.8 | 55 m/s | 20.2 kJ | 560 m | 190 m | 612 m |
-| 13.6 kg | 1.0 | 49 m/s | 16.2 kJ | 454 m | 172 m | 495 m |
-| 17.0 kg | 1.0 | 55 m/s | 25.3 kJ | 560 m | 209 m | 625 m |
+| 12.0 kg | 0.8 | 51 m/s | 15.8 kJ | 498 m | 171 m | 551 m |
+| 13.6 kg | 0.8 | 55 m/s | 20.2 kJ | 560 m | 190 m | 630 m |
+| 13.6 kg | 1.0 | 49 m/s | 16.2 kJ | 454 m | 172 m | 509 m |
+| 17.0 kg | 1.0 | 55 m/s | 25.3 kJ | 560 m | 209 m | 647 m |
+| 20.0 kg | 0.8 | 66 m/s | 43.8 kJ | 810 m | 265 m | 961 m |
+| 20.0 kg | 1.0 | 59 m/s | 35.0 kJ | 654 m | 241 m | 775 m |
 
-A site with at least 1000 m of usable straight surface covers every row, even
-with the drogue failed. That makes a fast landing workable, and no larger wing
+A site with 1000 m of usable straight surface covers every row up to 17 kg, even
+with the drogue failed. At 20 kg plan on 1500 m, because 961 m leaves no margin.
+The take-off run itself stays under about 155 m. That makes a fast landing workable, and no larger wing
 is needed. It replaces the 60 m stop and "roll + 150 m" abort limits in 18.
 
 ## Options
@@ -52,7 +56,7 @@ is needed. It replaces the 60 m stop and "roll + 150 m" abort limits in 18.
 |---|---|---|
 | A. Dolly released in flight | Conflicts with 3.1 | Reject |
 | B. Ground cradle plus two belly skids | Unclear until Boom answers | **Preferred if Boom agrees.** Lightest, least drag |
-| C. Retractable wheels with brakes | Clearly allowed | **Fallback, reserve space now.** About 1.1 kg and $860 for the [Electron ER-40 set](https://www.turbines-rc.com/en/struts-sets-and-full-sets/2731-electron-er-40evo-tricycle-full-set-with-brakes-cc-viper-jet-225m-controller.html), rated to 17 kg |
+| C. Retractable wheels with brakes | Clearly allowed | **Fallback, reserve space now.** About 1.1 kg and $860 for the [Electron ER-40 set](https://www.turbines-rc.com/en/struts-sets-and-full-sets/2731-electron-er-40evo-tricycle-full-set-with-brakes-cc-viper-jet-225m-controller.html), rated to 17 kg, so **not enough for a 20 kg aircraft** |
 | D. Fixed exposed wheels | Allowed | Reject: about 320 N extra drag at Mach 1.05 |
 | E. Catapult or bungee | Not "own power" | Reject |
 
@@ -61,7 +65,7 @@ on a rear stop, and lift raises it straight out. The cradle brakes itself when
 empty. Supports go ahead of and behind every CG state. Steering at low speed must
 come from the aircraft's own controls to respect "under its own control".
 
-Option C risks. An 80 mm wheel turns at about 11,700–13,000 rpm at lift-off. No
+Option C risks. An 80 mm wheel turns at about 11,700–13,000 rpm at lift-off at 13.6 kg, up to 15,800 at 20 kg. No
 source gives a speed rating for these wheels, so spin-test them first. The main
 legs must sit behind the CG, where the present layout has no free volume.
 
@@ -86,7 +90,7 @@ legs must sit behind the CG, where the present layout has no free volume.
 - **I-11:** gate becomes weight on ground and under 60 m/s; door moves off the
   hot tail section.
 - **18 §5.4:** replace 30 m/s and 60 m with the measured stall speed and a
-  1000 m site.
+  1000 m site (1500 m at 20 kg).
 
 ## Tests needed to close
 

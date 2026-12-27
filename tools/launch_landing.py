@@ -83,16 +83,16 @@ def exposed_wheel_drag(q_pa, dia_m=0.08, width_m=0.025, count=3, cd=1.0):
 def main():
     rho = isa_density(FIELD_ALT_M)
     print(f"Field density {rho:.3f} kg/m3 at {FIELD_ALT_M:.0f} m; S=0.14 m2")
-    for mass in (12.0, 13.6, 15.0, 17.0):
+    for mass in (12.0, 13.6, 17.0, 20.0):
         for clmax in (0.8, 1.0, 1.2):
             s = speeds(mass, clmax)
             v = s["touchdown"]
             print(f"m={mass:4.1f} CLmax={clmax:.1f} Vs={s['stall']:.1f} LOF={s['liftoff']:.1f} "
                   f"app={s['approach']:.1f} TD={v:.1f} m/s KE={kinetic_energy(mass, v)/1e3:.1f} kJ "
-                  f"roll@400N={takeoff_roll(mass, s['liftoff'], 400):.0f} m "
+                  f"roll@300N={takeoff_roll(mass, s['liftoff'], 300):.0f} m "
                   f"stop mu.3={stop_distance(mass, v, .3, rho):.0f} "
                   f"+chute={stop_distance(mass, v, .3, rho, CHUTE_CDS_M2):.0f} m "
-                  f"accel-stop mu.3={accelerate_stop(mass, s['liftoff'], 400, .3, rho):.0f} m "
+                  f"accel-stop mu.3={accelerate_stop(mass, s['liftoff'], 300, .3, rho):.0f} m "
                   f"80mm wheel={60*wheel_rev_per_s(s['liftoff'], .08):.0f} rpm")
     print(f"CL needed at 30 m/s, 12 kg: {required_cl(12, 30, rho):.2f}")
     for name, cx in (("flat circular", CX_FLAT_CIRCULAR), ("cross", CX_CROSS)):

@@ -43,7 +43,8 @@ Both regulators below are true step-down parts, and the maker marks both
 The propulsion work asks for about 10 A at 12 V until a pump is qualified, so
 the larger part is the candidate. It is still 1 A short of that reservation,
 and its limit at 6S voltage must be read from the maker's graph and tested hot.
-If the pump needs more, choose one that runs directly from 6S.
+If the pump needs more, choose one that runs directly from 6S. The propulsion
+work now expects a pump other than the ZY-4S; none is selected.
 
 ## Constraints from the JetCat PRO manual
 

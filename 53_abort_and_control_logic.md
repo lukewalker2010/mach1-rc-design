@@ -11,7 +11,7 @@ Rule 3.3 requires a human with continuous command and immediate abort.
 |---|---|---|
 | On radio loss, hold state about 1.5 s | Fuel keeps burning with no pilot; 18 §5.3 allows 0.5 s | Cut fuel once the last good frame is older than the limit (100 ms in tests) |
 | Over-temperature abort at 1050 °C using a MAX6675 | That converter's range ends at about 1024 °C, so **the abort can never fire** | Use MAX31856 (doc 33). Limit applies to a wall probe |
-| Block ignition above 650 °C engine exhaust | Datasheet range is 480–750 °C, so it can block normal full power | Removed. The engine's own controller guards this |
+| Block ignition above 650 °C engine exhaust | Datasheet range is 480–750 °C, so it can block normal full power | Replaced by an upper limit to set from the engine maker, which also ends a burn |
 | Fuel opens while the nozzle takes 1 s to open | Lighting against a small nozzle can surge the engine | No fuel until the measured nozzle position is open |
 | Nozzle closes on a timer after abort | Can close on a live flame | Stays open until 2 s after the last flame |
 | Control to 900 °C exhaust | Contradicts the 1800 K (1527 °C) design point, beyond type K range | Fuel must be metered from a bench-measured schedule |
@@ -29,6 +29,18 @@ normally closed, and pull-downs hold both switches off during reset.
 
 Both cuts still depend on one receiver. That is acceptable only because its
 failure cuts fuel. Prove it by removing receiver power on the bench.
+
+## Overfuelling trip
+
+The propulsion work (doc 46) proposes a fixed 88 mm throat. Too much burner fuel
+then chokes it and drives engine exhaust temperature up. So:
+
+- `ab_step()` ends the burn above `max_egt_k`, or if that reading is lost.
+- A second exhaust thermocouple with its own hardware comparator opens abort
+  switch 2, without the controller. Its trip point and speed are set on the rig.
+- For a fixed nozzle, feed `nozzle_pos = 1`. The moving-nozzle logic stays.
+- Burn time is a caller-set limit. Lit time is about 25 s per dash, so the 20 s
+  value in the tests must not be carried into flight.
 
 ## Tested properties
 

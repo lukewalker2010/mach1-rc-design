@@ -16,14 +16,16 @@ typedef enum { AB_OFF, AB_ARMED, AB_OPENING, AB_LIGHTING, AB_BURN, AB_PURGE } ab
 typedef enum {
     AB_OK, AB_PILOT_ABORT, AB_RC_LOST, AB_BAD_SENSOR, AB_LOW_RPM, AB_LOW_THROTTLE,
     AB_OVERTEMP, AB_NO_LIGHT, AB_FLAMEOUT, AB_PRESSURE, AB_PUMP_CURRENT,
-    AB_LOW_VOLTAGE, AB_NOZZLE, AB_TIMING, AB_NOT_READY
+    AB_LOW_VOLTAGE, AB_NOZZLE, AB_TIMING, AB_NOT_READY, AB_ENGINE_EGT
 } ab_reason;
 
 /* All limits come from the caller so each has one reviewed source. */
 typedef struct {
     float min_rpm_pct, min_throttle_pct, min_mach;
+    float max_egt_k;                /* engine exhaust: rises if the throat chokes */
     float max_wall_k, min_fuel_pa, max_fuel_pa, max_pump_a, min_bus_v;
-    float nozzle_open_min;          /* measured position, 0 closed .. 1 open */
+    float nozzle_open_min;          /* measured position, 0 closed .. 1 open.
+                                       Fixed nozzle: feed nozzle_pos = 1 */
     uint32_t max_rc_age_ms, max_sensor_age_ms, max_tick_ms;
     uint32_t nozzle_timeout_ms, light_timeout_ms, pressure_grace_ms, flameout_ms;
     uint32_t max_burn_ms, purge_ms, rest_ms;
@@ -32,7 +34,7 @@ typedef struct {
 typedef struct {
     bool abort_cmd, arm_cmd, fire_cmd, flame;
     uint32_t rc_age_ms, sensor_age_ms;
-    float rpm_pct, throttle_pct, mach, wall_k, fuel_pa, pump_a, bus_v, nozzle_pos;
+    float rpm_pct, throttle_pct, mach, egt_k, wall_k, fuel_pa, pump_a, bus_v, nozzle_pos;
 } ab_inputs;
 
 typedef struct { bool valve_open, pump_on, igniter_on, nozzle_open; } ab_outputs;
