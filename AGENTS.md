@@ -35,25 +35,24 @@ This file is the **single source of truth for how AI tools work on this reposito
 
 | Item | Value |
 |---|---|
-| Origin | fuselage nose tip = (0,0,0); +X aft, +Z up |
-| Fuselage | 185 mm max OD, 2.60 m long (baseline per 18 §3.1) |
+| Origin | fuselage nose tip, the intake lip plane = (0,0,0); +X aft, +Z up |
+| Fuselage | 193 mm max OD, 2.60 m long (18 §3.1, body table in `proposals/geometry/integrated_layout/`) |
 | Wing | b 0.95 m, S 0.14 m², λ 0.4, Λ_LE 30°, t/c 4% (18 §3.2) |
-| Wing carry-through | stations 0.95–1.15 m |
-| Engine mount ring | station 1.20 m (18 §3.1) |
-| Afterburner | stations 1.39–1.80 m (z-stack in `ab_assembly_step.py`) |
-| Stabilator | station 2.30–2.45 m |
-| Target CG | 0.975 m ±20 mm (all fuel loads) |
+| Wing spar | stations 1.105–1.185 m, one piece, under the duct |
+| Engine | stations 1.196–1.615 m, 419 mm long (18 §3.1) |
+| Afterburner | stations 1.625–2.600 m (`tools/ab_candidate.py`; the root `ab_*` CAD is the old 80 mm unit) |
+| Tail | stabilators mid-chord 2.430 m, dorsal fin 2.150 m |
+| Target CG | 1.215 m ±20 mm (all fuel loads) |
+| Start mass | 23.07 kg, limit 25 kg |
 | Static margin | ≥ 12% MAC |
 
 ## 3. Propulsion facts (do not re-derive differently)
 
-- Engine: JetCat P550-PRO. ṁ at M1/10 kft = **1.10 kg/s** (corrected-flow model, 13 Method B). **NOT 0.69** (see 18 §2.1 — that value breaks the program).
-- Net dry thrust @ M1/10 kft ≈ **257 N**; wet (AB, 1800 K) ≈ **465 N** (450–475 N band).
-  **Disputed 2026-12-27:** both omit nozzle pressure thrust. Independent screen: about
-  440 N dry; present AB bores cannot pass the engine flow. M1.05 drag is also about
-  480–530 N, not 338 N, so dry flight does not close with the current shape. See 39 F1/F3 before using these.
-- Design contracts: wet ≥ 450 N, hump drag ≤ 430 N, dash at 10–12 kft.
-- AB fuel: dedicated Speck ZY-4S-12V pump (tapping the engine pump is impossible).
+- Engine: JetCat P550-PRO. Air flow at M1.05/10 kft, installed = **1.05 kg/s** (47, 49). **NOT 0.69.**
+- Net thrust at M1.05/10 kft = **650 N estimated**, burner at 1700 K, fixed 88 mm throat (46, 47). Unlit it is weak: 175 N at M0.60.
+- Drag at M1.05 = **510 N by simulation** (455–589), 585 N by area rule (47, 49). Nothing is measured.
+- Design contracts (18 §2.3): thrust ≥ 650 N, drag ≤ 590 N, both at M1.05; dash at 10–12 kft; hold M1.05 for 7 s.
+- Burner fuel up to 34 g/s. No pump is selected: the Speck ZY-4S is too weak, and tapping the engine pump is impossible.
 
 ## 4. Quality gates (every AI contribution must pass)
 
@@ -87,7 +86,7 @@ clevis/laminate/flutter evidence.
 
 | Subsystem | Owner | Status | Next action |
 |---|---|---|---|
-| A. Airframe | E1 | 🟡 candidate geometry/load/CG tools reviewed | resolve coupled packaging/mass decision in 29–31; material/trim/flutter evidence open |
+| A. Airframe | E1 | 🟡 candidate geometry/load/CG tools reviewed | design frames, joints and mould data for the 41 layout; get JetCat mount drawing; material/flutter evidence open |
 | B. Propulsion/AB | E2 | 🟡 matching/thermal/rig models reviewed | obtain nozzle/engine pressure map and qualified pump/rig; 32/35 |
 | C. Systems/M&V | E3 | 🟡 offline bench/calibration/pair tools reviewed | bench-test 6S supply and abort chain, calibrate nose boom; 33/34, 50/52/53 |
 | D. Launch/Recovery | E4 | 🟡 lift/braking/chute loads quantified | get Boom's ruling on a ground cradle; measure stall speed, skid and drogue loads; 51 |
@@ -95,6 +94,6 @@ clevis/laminate/flutter evidence.
 
 Legend: 🔴 needs work · 🟡 in progress · 🟢 complete/verified
 
-2026-12-27: integrated layout proposed (41) and wing stiffness screened (40).
-The engine envelope in §2 (190 mm) is wrong: JetCat lists 419 mm. Controlled
-values above are unchanged until Luke approves the interface list in 41.
+2026-12-27: Luke approved the integrated layout (41) as the baseline. 18 and
+INTERFACES now carry it. Docs 19–23, 29–31, 37 and 38 analyse the earlier 13.6 kg
+aircraft. No finding is closed and nothing is released for manufacture.

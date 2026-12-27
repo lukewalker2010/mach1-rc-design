@@ -1,6 +1,8 @@
 # R01–R03 geometry resolution study
 
-> **2026-12-27:** [41](41_integrated_layout.md) proposes one layout that fits the
+> **2026-12-27:** this analyses the earlier 13.6 kg aircraft. The baseline is now [41](41_integrated_layout.md), in [18](18_program_requirements.md).
+
+> **2026-12-27:** [41](41_integrated_layout.md) is the baseline layout. It fits the
 > 419 mm engine and replaces the body law studied here.
 
 **2026-09-16 · input baseline `9db2fd0` · PROPOSED / findings OPEN.**

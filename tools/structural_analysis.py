@@ -4,9 +4,9 @@
 Run: python3 tools/structural_analysis.py. No strength or flight-release claim.
 """
 if __package__:
-    from .design_checks import mass_rows, mass_state, semispan_load
+    from .design_checks import CG_MAX_M, CG_MIN_M, mass_rows, mass_state, semispan_load
 else:
-    from design_checks import mass_rows, mass_state, semispan_load
+    from design_checks import CG_MAX_M, CG_MIN_M, mass_rows, mass_state, semispan_load
 
 
 def main():
@@ -16,8 +16,8 @@ def main():
         state = mass_state(rows, fraction)
         cg = state["cg_m"]
         print(f"  fuel {fraction:.0%}: mass {state['mass_kg']:.2f} kg, moment {state['moment_kg_m']:.4f} kg.m, "
-              f"CG {cg:.4f} m; band {'PASS' if 0.955 <= cg <= 0.995 else 'FAIL'}")
-    print("  Static margin UNVERIFIED: no validated full-aircraft neutral point.")
+              f"CG {cg:.4f} m; band {'PASS' if CG_MIN_M <= cg <= CG_MAX_M else 'FAIL'}")
+    print("  Static margin is estimated and simulated in 41 and 49, not measured.")
     mass = mass_state(rows)["mass_kg"]
     print("HALF-WING CENTRELINE LOADS (chord-proportional lift, no tail trim/inertial relief)")
     for n in (4, 6, 9):

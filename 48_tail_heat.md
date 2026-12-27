@@ -1,6 +1,6 @@
 # 48. Tail heat shielding and heat-growth joints (R08 / R05)
 
-**2026-12-27 · ESTIMATE, not test data. PROPOSED; no controlled value is changed. R05 and R08 stay open.**
+**2026-12-27 · ESTIMATE, not test data. The baseline layout uses it (I-03). R05 and R08 stay open.**
 Tool: `tools/tail_heat.py`. CAD: `proposals/propulsion/ab_candidate/`. Burner: 46 (PR 5). Airframe: 41 (PR 4).
 
 ![Section with insulation and sliding joint](proposals/propulsion/ab_candidate/abc_section.png)

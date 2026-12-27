@@ -1,6 +1,6 @@
 # 49. Transonic flow simulation of the integrated layout (R07)
 
-**2026-12-27 · SIMULATION and ESTIMATE, not test data. No controlled value is changed. R07 stays open.**
+**2026-12-27 · SIMULATION and ESTIMATE, not test data. 18 §2.2 quotes it. R07 stays open.**
 Stabiliser 5% and fin 4% thick, as in the layout tool.
 Scripts, solver patch and all run results: [`proposals/cfd`](proposals/cfd/README.md). The shape is the layout of
 doc 41 at commit 47a41a1 (PR 4). Thrust and the friction terms are doc 47's (PR 6, commit 2d0b36c).

@@ -8,8 +8,9 @@ in [25](25_readiness_review.md).
 ## 2026-12-27 progress (airframe)
 
 - **R01–R05 need one layout change, not separate fixes.** The engine is 419 mm
-  long, not 190 mm, and overlaps the wing box by 179 mm. Doc 41 proposes a
-  layout whose 38 envelopes clear each other. It needs interface approval.
+  long, not 190 mm, and overlaps the wing box by 179 mm. Doc 41 has a
+  layout whose 38 envelopes clear each other. **Luke approved it as the baseline on 2026-12-27**;
+  18, INTERFACES and AGENTS carry it.
 - **Start mass is about 23.1 kg, not 13.6 kg**, with the current engine, reworked
   afterburner, 3.0 kg of fuel, tail drive and belly pads.
 - **New finding: the documented aircraft is unstable in yaw.** A 0.029 m²
@@ -19,8 +20,8 @@ in [25](25_readiness_review.md).
 - **New finding: a belly landing puts the tail down first.** Lift needs about 10°
   nose up and the tail touches at 1.8°. A swing-down front skid is proposed.
 - **The 12 kg·cm tail servo is too weak**; hinge load is about 3.1 N·m per side.
-- Still failing: drag against the 430 N contract, worst-case static margin and CG
-  tolerance, landing attitude. No finding is closed.
+- Still failing: worst-case static margin and CG tolerance, tail-first landing. The drag
+  contract is now 590 N at Mach 1.05; simulation gives 510 N (455–589). No finding is closed.
 
 ## 2026-11-08 progress (CAD and closure inputs)
 
@@ -162,6 +163,8 @@ software/analysis deliverables, not physical qualification or automatic approval
   **10–35 V**, so the former direct-2S engine supply is invalid (33 §2).
 
 ### Decisions to resolve before baseline redesign
+
+**2026-12-27:** items 1 and 2 are decided by the layout in 41. Item 3 stays open. The list is kept as history.
 
 1. **Coupled tank/mass/layout:** at 13.60 kg the fixed I-06 centroid range cannot
    meet both CG endpoints merely by redistributing dry masses (31 proof).

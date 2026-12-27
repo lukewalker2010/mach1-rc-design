@@ -1,5 +1,7 @@
 # Launch Dolly and Landing Skid Design
 
+> **2026-12-27:** superseded by the ground cradle, front skid and attached drogue in [51](51_launch_landing.md) and [55](55_front_landing_skid.md).
+
 > **2026-12-27: this concept breaks the prize rules as written.** The terms (3.1)
 > forbid any component being jettisoned, dropped or separated, and only fuel may be
 > shed in flight. That rules out releasing the dolly after climb-out (§1.5–1.7) and

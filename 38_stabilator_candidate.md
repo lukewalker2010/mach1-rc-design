@@ -1,5 +1,7 @@
 # Feasible Stabilator Section Candidate (R02 / I-05)
 
+> **2026-12-27:** this analyses the earlier 13.6 kg aircraft. The baseline is now [41](41_integrated_layout.md), in [18](18_program_requirements.md). The stabilator is now 0.038 m² and 5% thick, so these sections need redrawing.
+
 **Date:** 2026-11-10 · **Status:** PROPOSED for E1/E5 review; not released.
 **Tool:** `tools/stabilator_candidate.py` · **Tests:** `tests/test_stabilator_candidate.py`
 **Artifacts:** `proposals/structure/stabilator_candidate/`

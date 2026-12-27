@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from tools.design_checks import mass_rows, mass_state
+from tools.design_checks import legacy_mass_rows, mass_state
 from tools.loads_recovery import (
     analytic_semispan, beam_loads, bending_ei_for_freq, cap_centroid_separation_mm,
     cantilever_bending_freq, chute_gate_speed, chute_steady_drag, isa_density,
@@ -40,7 +40,7 @@ class LoadsTests(unittest.TestCase):
     def setUp(self):
         self.pf = wing_planform()                     # b 0.95, S 0.14, lambda 0.4
         self.pf0 = wing_planform(root_cut_m=0.0)
-        self.full = mass_state(mass_rows())
+        self.full = mass_state(legacy_mass_rows())
 
     def test_planform_derived_from_contract(self):
         # c_r = 2S/(b(1+lambda)); c_t = lambda c_r; MAC = (2/3)c_r (1+l+l^2)/(1+l)

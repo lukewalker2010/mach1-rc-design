@@ -1,6 +1,6 @@
 # 47. Performance of the integrated layout (R07)
 
-**2026-12-27 · ESTIMATE, not test data. No controlled value is changed. R07 stays open.**
+**2026-12-27 · ESTIMATE, not test data. The contracts in 18 §2.3 now follow it. R07 stays open.**
 Tool: `tools/integrated_performance.py`. It flies the airframe layout of doc 41 (PR 4, commit
 b530fde, 23.07 kg start mass, 80 mm lip) with the 110 mm fixed-throat afterburner (46).
 
@@ -166,8 +166,8 @@ lip suction. A smaller lip is not worth it: 78 mm gains 3 N more and runs at up 
 inlet throat must be no more than about 2 mm smaller than the lip, and static running needs a bellmouth
 or a check for separation.
 
-**Do not change the 430 N drag contract in 18 on this evidence alone.** Use 510 N as the working drag, with 455–590 N
-as the range, and check that a design still copes with 585 N.
+**The drag contract in 18 is now 590 N**, the top of this range, not the 510 N estimate itself. The former 430 N was not
+reachable. Use 510 N as the working drag, with 455–590 N as the range, and check that a design still copes with 585 N.
 
 ## 5. Sortie
 

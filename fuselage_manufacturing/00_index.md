@@ -1,5 +1,8 @@
 # Fuselage Manufacturing Package — Index
 
+> **2026-12-27:** this fuselage package predates the baseline layout in [41](../41_integrated_layout.md) and must be
+> redrawn from [18](../18_program_requirements.md) §3 before any tooling or cutting.
+
 > **2026-09-16: NOT RELEASED FOR TOOLING.** The revised mould table closes to
 > zero radius at station 850 mm. This index's older 200 mm bulkheads/stations
 > are also inconsistent with the 185 mm re-baseline. Required matched-geometry

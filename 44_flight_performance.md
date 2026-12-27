@@ -154,6 +154,9 @@ inside the site, radio range and any flight authorisation.
 
 ## 7. Proposed changes to the contracts (18 §2.3, INTERFACES §2)
 
+**Applied on 2026-12-27** as the last column shows, with one difference: the drag contract is set at 590 N,
+the top of the simulated range, which leaves 10% in reserve against 650 N.
+
 The last column replaces the third wherever they differ.
 
 | Contract | Now | First proposal, generic body | **Current proposal (46, 47)** |

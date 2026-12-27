@@ -10,7 +10,7 @@ import os
 import tempfile
 import unittest
 
-from tools.design_checks import mass_rows, mass_state
+from tools.design_checks import legacy_mass_rows, mass_state
 from tools.mass_mission import (
     FUEL_MASS_KG,
     CG_MAX_M,
@@ -34,7 +34,7 @@ from tools.mass_mission import (
 
 class TestFuelStateSweep(unittest.TestCase):
     def test_full_and_empty_match_design_checks(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         sweep = fuel_state_sweep(rows, n_points=50)
         self.assertEqual(len(sweep), 51)
         full = sweep[0]
@@ -49,20 +49,20 @@ class TestFuelStateSweep(unittest.TestCase):
         self.assertAlmostEqual(empty["mass_kg"], dc_empty["mass_kg"], places=6)
 
     def test_cg_monotonically_increases_with_burn(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         sweep = fuel_state_sweep(rows)
         cgs = [s["cg_m"] for s in sweep]
         for i in range(len(cgs) - 1):
             self.assertGreaterEqual(cgs[i + 1], cgs[i] - 1e-12)
 
     def test_full_in_band_empty_out_of_band(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         sweep = fuel_state_sweep(rows)
         self.assertTrue(sweep[0]["in_band"])
         self.assertFalse(sweep[-1]["in_band"])
 
     def test_mass_conservation_across_sweep(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         sweep = fuel_state_sweep(rows)
         for s in sweep:
             fuel_kg = s["fuel_fraction"] * FUEL_MASS_KG
@@ -70,7 +70,7 @@ class TestFuelStateSweep(unittest.TestCase):
             self.assertAlmostEqual(s["mass_kg"], expected_mass, places=6)
 
     def test_cg_exits_band_below_fuel_fraction(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         sweep = fuel_state_sweep(rows)
         in_band_count = sum(1 for s in sweep if s["in_band"])
         out_band_count = sum(1 for s in sweep if not s["in_band"])
@@ -92,14 +92,14 @@ class TestToleranceSweep(unittest.TestCase):
             self.assertAlmostEqual(bound["aft_cg_m"], max(corners), places=12)
 
     def test_bounds_envelope_nominal(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         tol = tolerance_sweep(rows)
         self.assertEqual(len(tol), 51)
         for t in tol:
             self.assertLessEqual(t["fwd_cg_m"], t["aft_cg_m"])
 
     def test_tolerance_widens_cg_range(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         sweep = fuel_state_sweep(rows)
         tol = tolerance_sweep(rows)
         nominal_range = sweep[-1]["cg_m"] - sweep[0]["cg_m"]
@@ -109,14 +109,14 @@ class TestToleranceSweep(unittest.TestCase):
 
 class TestAdmissibleDryMoment(unittest.TestCase):
     def test_current_exceeds_band(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         result = admissible_dry_moment(rows)
         self.assertFalse(result["in_band"])
         self.assertGreater(result["margin_to_min_kg_m"], 0)
         self.assertLess(result["margin_to_max_kg_m"], 0)
 
     def test_admissible_range_consistent(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         result = admissible_dry_moment(rows)
         self.assertLess(result["admissible_moment_min_kg_m"],
                         result["admissible_moment_max_kg_m"])
@@ -128,12 +128,12 @@ class TestAdmissibleDryMoment(unittest.TestCase):
 
 class TestAdmissibleFuelStation(unittest.TestCase):
     def test_baseline_feasible(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         result = admissible_fuel_station(rows)
         self.assertTrue(result["i06_feasible"])
 
     def test_overrides_dry_moment(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         # A moderate reduction in dry moment shifts the required fuel station range forward
         empty = mass_state(rows, 0)
         reduced_dm = empty["moment_kg_m"] - 0.3  # reduce by 0.3 kg.m
@@ -149,20 +149,20 @@ class TestAdmissibleFuelStation(unittest.TestCase):
 
 class TestABSensitivity(unittest.TestCase):
     def test_0p97_worse_than_0p83(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         result = ab_sensitivity(rows)
         self.assertGreater(result["alternate_0.97"]["empty_cg_m"],
                            result["baseline_0.83"]["empty_cg_m"])
         self.assertGreater(result["sensitivity"]["delta_empty_cg_mm"], 0)
 
     def test_both_empty_out_of_band(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         result = ab_sensitivity(rows)
         self.assertFalse(result["baseline_0.83"]["empty_in_band"])
         self.assertFalse(result["alternate_0.97"]["empty_in_band"])
 
     def test_both_full_in_band(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         result = ab_sensitivity(rows)
         self.assertTrue(result["baseline_0.83"]["full_in_band"])
         self.assertTrue(result["alternate_0.97"]["full_in_band"])
@@ -170,20 +170,20 @@ class TestABSensitivity(unittest.TestCase):
 
 class TestTankRelocationSweep(unittest.TestCase):
     def test_empty_cg_invariant(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         sweep = tank_relocation_sweep(rows)
         empty_cgs = [s["empty_cg_m"] for s in sweep]
         for cg in empty_cgs:
             self.assertAlmostEqual(cg, empty_cgs[0], places=6)
 
     def test_full_cg_varies_with_station(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         sweep = tank_relocation_sweep(rows)
         full_cgs = [s["full_cg_m"] for s in sweep]
         self.assertNotAlmostEqual(full_cgs[0], full_cgs[-1], places=4)
 
     def test_full_cg_increases_aft_tank(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         sweep = tank_relocation_sweep(rows)
         for i in range(len(sweep) - 1):
             self.assertLessEqual(sweep[i]["full_cg_m"],
@@ -192,7 +192,7 @@ class TestTankRelocationSweep(unittest.TestCase):
 
 class TestJointBallastAnalysis(unittest.TestCase):
     def test_mtow_constructive_counterexample_and_bounds(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         proof = ballast_mtow_proof(rows)
         self.assertAlmostEqual(proof["minimum_full_mass_kg"],22.0725)
         lo, hi = proof["station_interval_at_mtow_m"]
@@ -206,18 +206,18 @@ class TestJointBallastAnalysis(unittest.TestCase):
         self.assertFalse(joint_ballast_analysis(rows+[("Extra",15.,1.)],.92)["feasible"])
 
     def test_nose_ballast_infeasible(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         result = joint_ballast_analysis(rows, ballast_station_m=0.10)
         self.assertFalse(result["feasible"])
 
     def test_min_exceeds_max(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         result = joint_ballast_analysis(rows, ballast_station_m=0.10)
         self.assertGreater(result["b_min_for_empty_cg_max_kg"],
                            result["b_max_for_full_cg_min_kg"])
 
     def test_gap_increases_with_aft_ballast(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         fwd = joint_ballast_analysis(rows, ballast_station_m=0.10)
         mid = joint_ballast_analysis(rows, ballast_station_m=0.50)
         # Aft ballast is less effective at moving CG forward, so gap grows
@@ -232,17 +232,17 @@ class TestMissionCSVParser(unittest.TestCase):
             path = self._write_csv([dict(phase="test",duration_s=1,engine_flow_g_s=0,
                 ab_flow_g_s=0,initial_fuel_kg=1.62,initial_cg_m=.98)],td)
             with self.assertRaisesRegex(ValueError,"initial CG"):
-                parse_mission_csv(path,mass_rows())
+                parse_mission_csv(path,legacy_mass_rows())
 
     def test_rejects_empty_and_truncated_records(self):
         with tempfile.TemporaryDirectory() as td:
             path = self._write_csv([],td)
             with self.assertRaisesRegex(ValueError,"no phases"):
-                parse_mission_csv(path,mass_rows())
+                parse_mission_csv(path,legacy_mass_rows())
             with open(path,"a") as f:
                 f.write("test,1,0\n")
             with self.assertRaises(ValueError):
-                parse_mission_csv(path,mass_rows())
+                parse_mission_csv(path,legacy_mass_rows())
 
     def test_uses_supplied_fuel_capacity(self):
         rows = [("Dry",1.,1.),("Fuel (test)",.5,.5)]
@@ -265,7 +265,7 @@ class TestMissionCSVParser(unittest.TestCase):
         return path
 
     def test_valid_mission(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         with tempfile.TemporaryDirectory() as td:
             # Climb: 30s dry (engine_only 25 g/s) -> burn 0.750 kg, remaining 0.870
             # Dash: 5s AB (25+27=52 g/s) -> burn 0.260 kg, remaining 0.610
@@ -291,7 +291,7 @@ class TestMissionCSVParser(unittest.TestCase):
             self.assertAlmostEqual(phases[2]["fuel_remaining_kg"], 0.110, places=4)
 
     def test_rejects_negative_duration(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         with tempfile.TemporaryDirectory() as td:
             csv_path = self._write_csv([
                 {"phase": "bad", "duration_s": "-5", "engine_flow_g_s": "25",
@@ -302,7 +302,7 @@ class TestMissionCSVParser(unittest.TestCase):
                 parse_mission_csv(csv_path, rows)
 
     def test_rejects_overdraw(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         with tempfile.TemporaryDirectory() as td:
             csv_path = self._write_csv([
                 {"phase": "bad", "duration_s": "9999", "engine_flow_g_s": "25",
@@ -313,7 +313,7 @@ class TestMissionCSVParser(unittest.TestCase):
                 parse_mission_csv(csv_path, rows)
 
     def test_rejects_fuel_continuity_break(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         with tempfile.TemporaryDirectory() as td:
             csv_path = self._write_csv([
                 {"phase": "a", "duration_s": "10", "engine_flow_g_s": "25",
@@ -327,7 +327,7 @@ class TestMissionCSVParser(unittest.TestCase):
                 parse_mission_csv(csv_path, rows)
 
     def test_rejects_exceeds_tank_capacity(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         with tempfile.TemporaryDirectory() as td:
             csv_path = self._write_csv([
                 {"phase": "bad", "duration_s": "1", "engine_flow_g_s": "0",
@@ -338,7 +338,7 @@ class TestMissionCSVParser(unittest.TestCase):
                 parse_mission_csv(csv_path, rows)
 
     def test_rejects_nan_value(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         with tempfile.TemporaryDirectory() as td:
             csv_path = self._write_csv([
                 {"phase": "bad", "duration_s": "abc", "engine_flow_g_s": "25",
@@ -349,7 +349,7 @@ class TestMissionCSVParser(unittest.TestCase):
                 parse_mission_csv(csv_path, rows)
 
     def test_rejects_missing_columns(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         with tempfile.TemporaryDirectory() as td:
             path = os.path.join(td, "bad.csv")
             with open(path, "w") as f:
@@ -360,21 +360,21 @@ class TestMissionCSVParser(unittest.TestCase):
 
 class TestSubsetRows(unittest.TestCase):
     def test_ab_override(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         modified = _subset_rows(rows, ab_mass_kg=1.5)
         for name, mass, station in modified:
             if name.startswith("Afterburner"):
                 self.assertAlmostEqual(mass, 1.5)
 
     def test_fuel_station_override(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         modified = _subset_rows(rows, fuel_station_m=0.55)
         for name, mass, station in modified:
             if name.startswith("Fuel ("):
                 self.assertAlmostEqual(station, 0.55)
 
     def test_no_mutation(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         original = [(n, m, s) for n, m, s in rows]
         _subset_rows(rows, ab_mass_kg=1.0, fuel_station_m=0.3)
         self.assertEqual([(n, m, s) for n, m, s in rows], original)
@@ -382,14 +382,14 @@ class TestSubsetRows(unittest.TestCase):
 
 class TestCombinedAnalysis(unittest.TestCase):
     def test_returns_all_keys(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         report = combined_analysis(rows)
         expected_keys = {"sweep", "tolerance", "dry_moment", "fuel_station",
                          "ab_sensitivity", "tank_sweep", "ballast_analysis", "ballast_mtow_proof"}
         self.assertEqual(set(report.keys()), expected_keys)
 
     def test_dry_moment_consistency(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         report = combined_analysis(rows)
         dm = report["dry_moment"]
         empty = mass_state(rows, 0)
@@ -401,15 +401,15 @@ class TestDeterministic(unittest.TestCase):
     def test_invalid_inputs(self):
         for n in (0,-1,1.5,True):
             with self.assertRaises(ValueError):
-                fuel_state_sweep(mass_rows(),n)
+                fuel_state_sweep(legacy_mass_rows(),n)
         for v in (-.1,float("nan"),float("inf"),.1):
             with self.assertRaises(ValueError):
-                tolerance_sweep(mass_rows(),mass_tol=v)
+                tolerance_sweep(legacy_mass_rows(),mass_tol=v)
         with self.assertRaises(ValueError):
             fuel_state_sweep([])
 
     def test_sweep_reproducible(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         s1 = fuel_state_sweep(rows)
         s2 = fuel_state_sweep(rows)
         self.assertEqual(s1, s2)

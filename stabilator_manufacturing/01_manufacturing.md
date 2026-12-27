@@ -1,5 +1,8 @@
 # Stabilator Manufacturing Package
 
+> **2026-12-27:** this stabilator package predates the baseline layout in [41](../41_integrated_layout.md) and must be
+> redrawn from [18](../18_program_requirements.md) §3 before any tooling or cutting.
+
 > **2026-09-16: NOT RELEASED FOR CUTTING.** `STA_TIP.dxf`'s 2.5 mm spar hole
 > breaks out of the outer airfoil. Bearing pockets, laminate fill, hinge/servo
 > placement and mass claims below are not a closed assembly. See

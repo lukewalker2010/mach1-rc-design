@@ -8,7 +8,8 @@ met across all fuel states given the 18 S3.4 mass table, I-06 tank station range
 Also provides a mission budget CSV parser for fuel-mass-conserving phase analysis.
 
 Run: python3 tools/mass_mission.py [--mission FILE.csv] [--json]
-CLI reads the authoritative 18 S3.4 rows via design_checks.mass_rows.
+Analyses the superseded 13.6 kg aircraft (doc 31), not the current baseline (18 S3.4, doc 41).
+CLI reads its rows via design_checks.legacy_mass_rows.
 """
 import argparse
 import csv
@@ -17,9 +18,9 @@ import math
 from pathlib import Path
 
 if __package__:
-    from .design_checks import mass_rows, mass_state
+    from .design_checks import legacy_mass_rows, mass_state
 else:
-    from design_checks import mass_rows, mass_state
+    from design_checks import legacy_mass_rows, mass_state
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -389,7 +390,7 @@ def main():
     args = parser.parse_args()
 
     try:
-        rows = mass_rows()
+        rows = legacy_mass_rows()
     except (OSError, ValueError) as exc:
         parser.exit(2, f"Input error: {exc}\n")
 

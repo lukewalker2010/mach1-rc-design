@@ -3,7 +3,7 @@ import unittest
 
 from tools import geometry_candidates as geometry
 from tools import loads_recovery as loads
-from tools.design_checks import mass_rows, mass_state, semispan_load
+from tools.design_checks import legacy_mass_rows, mass_state, semispan_load
 from tools.hardware_budget import engine_supply_window
 from tools.mass_mission import fuel_state_sweep
 
@@ -18,7 +18,7 @@ class WorkstreamConsistencyTests(unittest.TestCase):
             self.assertAlmostEqual(loads.chord_at(y, plan), geometry.wing_chord_at_y(y))
 
     def test_integrated_loads_match_original_equilibrium(self):
-        mass = mass_state(mass_rows())["mass_kg"]
+        mass = mass_state(legacy_mass_rows())["mass_kg"]
         for n in (4, 6, 9):
             expected = semispan_load(mass, n)
             actual = loads.analytic_semispan(mass, n, loads.wing_planform(), "chord")
@@ -26,7 +26,7 @@ class WorkstreamConsistencyTests(unittest.TestCase):
             self.assertAlmostEqual(actual["moment_nm"], expected["moment_nm"])
 
     def test_mission_and_screening_share_actual_mass_table(self):
-        rows = mass_rows()
+        rows = legacy_mass_rows()
         for actual in fuel_state_sweep(rows, n_points=10):
             expected = mass_state(rows, actual["fuel_fraction"])
             for field in ("mass_kg", "moment_kg_m", "cg_m"):

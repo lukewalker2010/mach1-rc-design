@@ -12,9 +12,9 @@ python3 tools/structural_analysis.py
 python3 tools/design_checks.py
 ```
 
-Mass is read directly from 18 §3.4: 13.60 kg, moment 13.2574 kg·m. Full/half/empty
-fuel CGs are 0.9748 / 1.0080 / 1.0458 m. Only the full-fuel point meets the
-0.955–0.995 m band. A neutral-point assumption cannot override that requirement.
+Mass is read directly from 18 §3.4: 23.07 kg, moment 27.612 kg·m (updated 2026-12-27 from
+13.60 kg). Full/half/empty fuel CGs are 1.1969 / 1.2134 / 1.2324 m. All meet the
+1.195–1.235 m band on paper; nothing has been weighed.
 
 ## 2. Half-wing loads
 
@@ -31,9 +31,9 @@ Inputs b=0.95 m, λ=0.4 (18 §3.2), g=9.81 m/s². The result is **per half-wing*
 
 | Case | Root shear N | Root moment N·m |
 |---|---:|---:|
-| 4g limit | 266.83 | 54.32 |
-| 6g ultimate | 400.25 | 81.48 |
-| 9g comparison with INTERFACES §3 | 600.37 | 122.22 |
+| 4g limit | 452.6 | 92.14 |
+| 6g ultimate | 679.0 | 138.21 |
+| 9g, comparison only | 1018.4 | 207.32 |
 
 The former `n W y_centroid` doubled the bending load. The former shear expression
 `n W (b/2−y_centroid)/(b/2)` was not half-wing equilibrium. These corrections do
@@ -41,8 +41,8 @@ not establish a complete load envelope or authorise reduced structure.
 
 Define the actual fuselage-side joint separately and integrate the exposed lift
 distribution about it. Add tail download, inertial relief, gusts, roll/asymmetric
-loads, torsion, launch/recovery loads and local joint/fastener effects. Resolve
-the 4g/6g versus 9g/~100 N·m contracts with the interface owners.
+loads, torsion, launch/recovery loads and local joint/fastener effects. INTERFACES §3
+now uses the 4g/6g cases and a 150 N·m ultimate size; the 9g case is withdrawn.
 
 ## 3. The proposed spar does not fit
 

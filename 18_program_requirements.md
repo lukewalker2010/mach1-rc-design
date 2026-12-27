@@ -1,14 +1,20 @@
-# Mach 1 RC — Program Requirements & Engineering Re-Baseline (v2.0)
+# Mach 1 RC — Program Requirements & Engineering Re-Baseline (v3.0)
 
 **Author:** Program engineering (AI-driven design verification, 2026-08-06)
 **Supersedes:** Contradictory values in 01 / 04 / 05 / 06 / 07 / 10 / 11 / 12 / 13 / 14 / 15 / 17 where noted.
 **Status:** ⚠️ DESIGN NOT YET MANUFACTURABLE AS DOCUMENTED — this document is the disposition.
 
+> **2026-12-27, v3.0:** Luke approved the integrated layout of [41](41_integrated_layout.md) as the
+> baseline. §2 to §6 now describe that aircraft: 23.07 kg at the start, a 110 mm afterburner
+> and a ground cradle. Values are estimates and simulation. Nothing has been built, weighed or
+> run, and no R01–R16 finding is closed. The v2.0 text is in git at `c7c8612`; its mass table is
+> kept in `proposals/mass/baseline_v2_mass_rows.csv`.
+
 > **2026-09-16 review:** requirements and mating dimensions remain the coordination
 > contract; calculated feasibility claims below are preliminary, not release
 > evidence. See `25_readiness_review.md` (R01–R16), corrected structure in 20,
 > measurement corrections in 26, and release records in 27. The mould's zero-radius
-> station, rib/spar interference and out-of-band empty CG are unresolved P0 items.
+> station and rib/spar interference are unresolved P0 items.
 > Static bench thrust alone does not verify flight thrust. Low-speed approach/
 > landing numbers below are requirements to close, not a demonstrated envelope.
 
@@ -27,12 +33,12 @@ are those of the prize terms.
 | # | Rule | Engineering translation | Where verified |
 |---|------|--------------------------|----------------|
 | 01 | **Break the barrier, level (3.4).** True Mach ≥ 1.0 held continuously for ≥ 5 s. From first exceeding M0.8 to the end of the supersonic segment: never more than 10 m below the highest altitude reached, no net altitude loss, no descent used to gain or hold speed. Climbing is allowed. | Net thrust > drag at M ≥ 1.05 for ≥ 5 s, level or climbing. Fly a slight climb so that altitude error cannot break the rule. | §2, §6, 39 |
-| 02 | **Air-breathing power (3.2).** No rocket, onboard oxidizer, stored high-pressure gas thrust or steam injection. Liquid fuel (gaseous hydrogen also allowed). | JetCat P550-PRO on Jet A1. Afterburning is not mentioned in the terms; ask Boom to confirm if it is kept. | §2, docs 13–17 |
+| 02 | **Air-breathing power (3.2).** No rocket, onboard oxidizer, stored high-pressure gas thrust or steam injection. Liquid fuel (gaseous hydrogen also allowed). | JetCat P550-PRO on Jet A1. Afterburning is not mentioned in the terms; ask Boom to confirm it. | §2, docs 13–17 |
 | 03 | **Land intact (3.6).** Controlled landing, then fly again without replacing major components: primary wing, fuselage or empennage structure, engine, flight-control computer. | Landing loads within structure and skid capability; no flight-computer swap between flights. | §5.4 |
 | 04 | **Do it again (3.5, 3.6).** Same airframe, same day between sunrise and sunset, supersonic segments on reciprocal headings (180° ± 10°). Refuelling and minor repairs allowed. The panel inspects between flights. | Fuel for **one** sortie plus reserve is enough. Turnaround must allow for inspection. | §5.5, §6 |
 | 05 | **Nothing separates (3.1).** No component may be "jettisoned, dropped, or separated at any point"; only fuel may be shed in flight. | No in-flight dolly release and no drogue jettison or weak link. | 08, 39 F2 |
 | 06 | **Own control and power (3.1).** The aircraft takes off, flies and comes to a stop under its own control and power. | Launch aids are not addressed in the terms. Get a written ruling before relying on a ground dolly. | 08, 39 F2 |
-| C1 | **MTOW ≤ 25 kg**, including fuel **and landing gear**. | Re-baselined MTOW 13.6 kg. | §3 |
+| C1 | **MTOW ≤ 25 kg**, including fuel **and landing gear**. | Baseline start mass 23.07 kg, so 1.9 kg is spare. Nothing has been weighed. | §3 |
 | C2 | **Fixed-wing airplane** (aerodynamic lift). | Wing planform per §3.2. | §3 |
 | C3 | **Human operator with continuous command and immediate abort (3.3).** Stability augmentation, autopilot and pre-programmed profiles are allowed. | Explicit abort chain; an automatic level or climbing dash profile is permitted. | §5.3 |
 | C4 | **Verification (3.7).** Calibrated air data, or GNSS with atmospheric data; sealed loggers. The FAQ expects indicated Mach ≥ 1.02 nominally. Raw data goes to the panel after each attempt. | Plan the dash at M ≥ 1.05 so the 1.02 margin survives measurement error. | §5.1, 26 |
@@ -43,79 +49,43 @@ are those of the prize terms.
 
 ## 2. Propulsion / Drag Closure (the make-or-break)
 
-### 2.1 The single showstopper, resolved
+Conditions: 3048 m (10,000 ft), standard day, static pressure 69.7 kPa, speed of sound 328 m/s.
 
-Every prior analysis in the repo agrees on one fact: **dry single-engine thrust cannot break Mach 1 level.** The original +7.8 N margin (01:63) is an artifact of a sub-Mach drag model. The afterburner is the swing factor. Full closure calculation:
+### 2.1 Thrust
 
-**Engine at Mach 1.0, 10,000 ft** (from 13 Method B, corrected-flow — the physically correct model):
+| Quantity | Value | Source |
+|---|---|---|
+| Installed air flow at M1.05 | **1.05 kg/s** | 47, 49 |
+| Net thrust at M1.05, burner at 1700 K, 88 mm throat | **650 N** (estimate) | 47 |
+| Same at 1800 K, 90 mm throat, stand-test target only | about 30 N more | 46 §8 |
+| Net thrust unlit at M0.60, fixed 88 mm throat | 175 N | 46 §2 |
+| Burner fuel at 1700 K | 25 g/s at 80% efficiency, 34 g/s at 60% | 46 §4 |
 
-| Quantity | Symbol | Value | Source |
+The throat is fixed, so the aircraft is weak unlit and must light at about M0.5–0.6.
+The v2.0 figures (257 N dry, 465 N wet) left out nozzle pressure thrust, and the 80 mm
+burner they assumed cannot pass the engine flow (39 F1/F3, 44, 45). An air flow of
+0.69 kg/s, used in 14 and 17, is also wrong.
+
+### 2.2 Drag
+
+| At M1.05 | Drag | Thrust | Spare |
 |---|---|---|---|
-| Altitude density | ρ | 0.905 kg/m³ | ISA |
-| Speed of sound | a | 328 m/s | 13:65 |
-| Ram total pressure | Pt | 131.9 kPa (1.893 × 69.7) | 13:84 |
-| Ram total temp | Tt | 322 K (1.2 × 268.3) | 13:85 |
-| Corrected mass flow (94.6% N_corr) | ṁ_corr | ~0.88 kg/s | 13:94 |
-| **Physical mass flow** | **ṁ** | **1.08–1.15 kg/s** | 13:96 |
-| Turbine-exit temp, dry, TIT-limited | T5, dry | ~1000 K | 13:120 |
-| Dry jet velocity (TIT-limited) | Vj,dry | ~566 m/s | 13:123 |
-| **Net thrust, dry** | Fn,dry | **~257 N** | 13:126 |
+| **Flow simulation (49), working figure** | **510 N** (455–589) | 650 N | **+140 N** |
+| Area rule (47), older method | 585 N (533–664) | 650 N | +64 N |
 
-**Afterburner (wet):** T5 raised to 1800 K by reheat → Vj scales as √T:
-
-```
-Vj,wet  = 566 × √(1800/1000)          = 759 m/s
-ṁ_wet   = 1.10 kg/s (core + AB fuel 27 g/s)
-Gross   = ṁ × Vj + (Pe−Pa)Ae         ≈ 835 N
-Ram     = ṁ × V∞ = 1.10 × 328        ≈ 361 N
-Net     = Gross − Ram                 ≈ 450–475 N   (design point 465 N)
-```
-
-> **⚠️ Critical internal inconsistency fixed here:** docs 14 and 17 use ṁ = 0.69 kg/s at Mach 1 (simple ρ-scaling, 14:15, 17:22). Doc 13 Method B correctly computes 1.08–1.15 kg/s via corrected flow. **The 0.69 value is wrong** — it ignores ram total-pressure recovery (the whole point of the supersonic intake). With ṁ = 0.69 the afterburner yields only ~300 N and the program fails. **All AB thrust/thermal calcs must be re-run at ṁ = 1.10 kg/s.** AB fuel for 1800 K then becomes ~27 g/s (not 17.7 g/s).
-
-> **2026-12-27 review (39 F1, F3):** the dry figure above holds the static jet
-> velocity at 566 m/s and drops the nozzle pressure term. Ram compression raises
-> the nozzle pressure ratio to about 3.1, and a matched first-order cycle gives
-> about **440 N net dry** (369–459 N over the input sweep, uninstalled), not 257 N.
-> The wet figure inherits the same error, and the present afterburner bores cannot
-> pass the engine flow. The §2.3 contracts are unchanged pending owner review.
-> Source: `tools/review_screen.py`.
-
-### 2.2 Drag budget (the design contract the airframe must meet)
-
-Re-baselined airframe: **185 mm max OD, 2.60 m long, fineness 14:1** (longer & slimmer than the 200 mm × 2.2 m baseline — cuts body wave drag ~25%).
-
-```
-q @ M1.1, 10 kft  = 0.5 × 0.905 × (1.1×328)² = 58,900 Pa
-S_front           = π × 0.0925²               = 0.0269 m²
-
-Body wave (Sears-Haack):  C_Dw = (9π²/2)(R/L)² = 44.4×(0.0925/2.6)² = 0.056  →  89 N
-Body friction (Cf 0.0024, Swet 0.85 m²):                           → 120 N
-Wing (S=0.14 m², Cf 0.003, both sides):                            →  49 N
-Tail (25% wing)                                                     →  12 N
-Intake                                                             →  15 N
-Base                                                               →   8 N
-Excrescences/seams/gaps                                            →  10 N
-────────────────────────────────────────────────────────────────────────────
-Subsonic total @ M1.1                                              → 303 N
-× Transonic factor (≈1.35 past hump)                               → ≈410 N  (M1.1)
-Hump estimate @ M1.03–1.05                                          → ≈420 N
-```
-
-**Closure:**
-
-| Condition | Drag | Wet thrust | Margin |
-|---|---|---|---|
-| M1.05 (hump) | ~420 N | 465 N | **+45 N (+11%)** |
-| M1.10 (sustain) | ~410 N | 465 N | **+55 N (+13%)** |
-| M1.20 (dive headroom) | ~455 N | 465 N | +10 N (limit) |
+With losses varied, 94% of cases reach M1.05 using the simulated drag and 37% using the area rule.
+In air 15 K warmer those fall to 52% and 4%. The shares assume the burner works (47).
 
 ### 2.3 Hard contracts (non-negotiable)
 
-1. **Net wet thrust ≥ 450 N** at M1.0/10 kft — MUST be bench-verified (doc 17 §3a, Phase 4). If the AB delivers only 400 N, the program cannot sustain M1.05 and must stop.
-2. **Drag budget: hump drag ≤ 430 N** ⇒ requires (a) 185 mm body, (b) 2.6 m length, (c) CNC seamless skins, (d) gap-free LE/TE. A 200 mm × 2.2 m airframe (as documented) raises hump drag to ~480 N and **does not close**.
-3. **Dash window: 10,000–12,000 ft.** T–D margin is altitude-invariant to first order (thrust ∝ ρ, drag ∝ ρ), but colder air at altitude preserves turbine-inlet-temperature margin. AB O₂ support is adequate to 15 kft (17:566).
-4. **Sustain at M ≈ 1.10**, not "touch M1.0." The rule requires ≥5 s *above* Mach 1; 01:105's 9.3 s was computed on the bogus +7.8 N model.
+1. **Net thrust ≥ 650 N at M1.05, 3048 m.** Verify on the stand, then convert to flight with a
+   cycle fitted to the stand data (44). Static thrust alone does not show it.
+2. **Drag ≤ 590 N at M1.05, 3048 m.** This is the top of the simulated range and leaves 10% of
+   drag in reserve against 650 N. It replaces 430 N, which no configuration studied here meets (44).
+3. **Go or no-go:** no Mach 1 attempt unless measured thrust, converted to M1.05, exceeds the best
+   drag estimate by at least 10%. If the burner cannot hold 1500 K, stop and use the fallbacks in 45 §5.
+4. **Dash:** 10,000–12,000 ft, on a standard or colder day.
+5. **Hold a corrected Mach of 1.05 for 7 s**, never below 1.02, in a slight climb (52).
 
 ---
 
@@ -123,18 +93,39 @@ Hump estimate @ M1.03–1.05                                          → ≈420
 
 ### 3.1 Fuselage
 
-| Parameter | Baseline (01/05) | **Re-baseline** | Reason |
-|---|---|---|---|
-| Length | 2.20 m | **2.60 m** | fineness 14:1 cuts wave drag ~25% (Sears-Haack) |
-| Max OD | 200 mm | **185 mm** | S_front 0.0314→0.0269 m² (−14% drag); engine 175 mm + mount fits |
-| Engine mount station | 1.40–1.60 m | **1.20 m** | CG closure (§4), shorter intake duct |
-| Tailcone | 35 mm OD @ 2.20 | opens into AB + C-D nozzle | the 49 mm nozzle cannot be inside a 35 mm neck (05:120 vs 02:48) — tailcone is replaced by the AB duct + nozzle fairing |
-| Nose | ogive per 05:25 | **R(x)=0.0925·sin(πx/0.85)** | re-derive mould table from this equation (05 vs fuselage_manufacturing/01 mismatch, see §7) |
-| Area-ruled waist | 178 mm @ x=1.00 | **~172 mm @ x=1.05** | re-pinch at wing/engine junction |
+Station 0 is the intake lip. **Controlled body table:** `proposals/geometry/integrated_layout/body_stations.csv`,
+generated by `tools/integrated_layout.py`. Reference CAD is in the same folder.
+
+| Station mm | Outside diameter mm |
+|---|---|
+| 0 | 81.6 |
+| 300 | 132.7 |
+| 700 | 177.3 |
+| 1100 | 191.6 |
+| 1200 | 189.2 |
+| 1400 | 192.5 |
+| 1600 | 189.6 |
+| 1800 | 183.9 |
+| 2000 | 175.3 |
+| 2200 | 159.8 |
+| 2400 | 126.2 |
+| 2600 | 104.4 |
+
+| Parameter | Baseline |
+|---|---|
+| Length | **2600 mm** |
+| Maximum outside diameter | **193 mm**, near station 1440 |
+| Intake | 80 mm lip at station 0, 88 mm straight duct on the axis |
+| Engine | 1196–1615 mm. JetCat lists 419 mm length and 175 mm diameter |
+| Afterburner | 1625–2600 mm, 133 mm clear, ending at the tail |
+| Skin | 0.7 mm carbon to station 1400, 0.4 mm titanium aft |
+| Shape | The shallow dip near station 1200 saves about 17 N and stays (49) |
+
+The old mould data does not match this body. It must be regenerated before tooling (§7 D3).
 
 ### 3.2 Wing (F-104-style thin, internally consistent planform)
 
-The documented planform (S=0.095, b=0.9, Λ=14.6°, c_r=0.211) is **numerically impossible** (geometry gives c_r = 1.73 m). Re-baseline:
+The documented planform (S=0.095, b=0.9, Λ=14.6°, c_r=0.211) is **numerically impossible** (geometry gives c_r = 1.73 m). Baseline planform, unchanged in v3.0:
 
 | Parameter | Value | 
 |---|---|
@@ -146,50 +137,77 @@ The documented planform (S=0.095, b=0.9, Λ=14.6°, c_r=0.211) is **numerically 
 | LE sweep Λ | 30° (subsonic LE to M 1.15; F-104-proven thin-wing approach) |
 | Airfoil | biconvex 4% t/c (root thickness 8.4 mm — fits a box spar) |
 | MAC | 0.156 m |
-| Wing loading @ 13.6 kg | 97 kg/m² |
+| Root leading edge, at the centreline | station 1040 mm |
+| Wing loading @ 23.07 kg | 165 kg/m² |
 | Re @ M1/10 kft | ~3×10⁶ |
 
-**Structure (replaces the unbuildable 04 spar):** a single rod on the airfoil midplane is on the bending neutral axis and carries no load (04's own math: 862→8150→2208 MPa contradiction). Use a **box spar**:
-- Upper/lower caps: 2 plies × 0.2 mm T300 UD at 6 mm separation near 30% chord
-- Shear web: ±45° 0.5 mm + 3 mm Rohacell
-- Root bending moment at 9g: ~100 N·m (recomputed at 13.6 kg) → cap stress ~700 MPa, ~2× margin vs T300
-- Ribs: real core-offset DXFs (see §7) — every `wing_rib_R*.dxf` currently carries only the outer contour, no web/flange.
+**Structure (40, 41):**
+- One-piece spar, 80 mm wide at stations 1105–1185 mm, straight through 51 mm below the axis, under the duct.
+- Box spar with a bonded stiff core of about 110 kg/m³. The hollow box of 37 buckles at about 14 MPa.
+- Skins at least 0.8 mm at ±45°, set by flutter.
+- Caps: 65 mm wide at 500 MPa design stress, or 51 mm at 600 MPa. The laminate needs its own tests.
+- Centreline bending at 23.07 kg: 92 N·m at 4g limit, 138 N·m at 6g ultimate. Size for 150 N·m ultimate.
+- The committed rib drawings (`wing_rib_R*.dxf`) predate this and are not usable.
 
-### 3.3 Stabilator (currently geometrically impossible)
+### 3.3 Tail
 
-The documented 2 mm spar + 8 mm hinge bearings inside a 1.225 mm-thick airfoil cannot exist (06:19-20, 204, 310, 347-375). Fix:
-- Increase section to **6% t/c** (root chord 90 mm → 5.4 mm thick), OR
-- Move the hinge to an **external clevis** and make the stabilator a full-depth titanium-alloy laminated control surface with a 2.5 mm Ti spar at max thickness.
-- Regenerate STA_MID (currently 5% too thick; `STA_MID.dxf` is root scaled inconsistently in x/y).
-- Reconcile the airfoil table vs DXF (06:146-160 vs STA_ROOT disagree 2.5×).
+| | Stabilators (pair) | Dorsal fin |
+|---|---|---|
+| Exposed area | 0.038 m² | 0.029 m², rudder 20% chord |
+| Mid-chord station | 2430 mm | 2150 mm |
+| Height or half-span, exposed | 188 mm each | 173 mm |
+| Sweep, taper | 45°, 0.43 | 45°, 0.43 |
+| Thickness | 5% | 4% |
 
-### 3.4 Mass budget (MTOW 13.6 kg, closes CG)
+- There is no ventral fin. The v2.0 fin left the aircraft unstable in yaw.
+- Each stabilator turns on a 10 mm hardened steel spindle at 35% chord. Root ribs are titanium.
+- Three servos of at least 7 N·m stall torque (KST X20-7512 is the candidate) sit above the spar at
+  1105–1185 mm. Titanium rods run aft in the ring of free space round the afterburner.
+- Hinge load is about 3.1 N·m a side at M1.1. Limit rudder travel to 5° above M0.9.
+- The committed `STA_*` drawings are for a smaller tail and are not usable.
+
+### 3.4 Mass budget (start mass 23.07 kg)
 
 | Component | Mass (kg) | Station (m) | Moment (kg·m) |
 |---|---|---|---|
-| P550-PRO engine | 4.90 | 1.20 | 5.880 |
-| Afterburner (17 revised) | 0.83 | 1.48 | 1.228 |
-| Wing + carry-through | 0.50 | 1.00 | 0.500 |
-| Stabilator + hardware | 0.10 | 2.35 | 0.235 |
-| Ventral fin | 0.10 | 2.30 | 0.230 |
-| Fuselage structure | 2.50 | 1.30 | 3.250 |
-| Fuel (2.0 L Jet A1) | 1.62 | 0.45 | 0.729 |
-| Fuel system | 0.50 | 0.60 | 0.300 |
-| Avionics + battery + FPV + M&V | 0.90 | 0.25 | 0.225 |
-| Landing/dolly hardpoints | 0.35 | 0.80 | 0.280 |
-| Nose ballast (tungsten) | 1.00 | 0.10 | 0.100 |
-| Miscellaneous | 0.30 | 1.00 | 0.300 |
-| **Total** | **13.60** | | **13.257** |
+| P550-PRO engine | 5.400 | 1.4055 | 7.590 |
+| Afterburner hot section, with heat wrap | 2.600 | 2.0881 | 5.429 |
+| Afterburner pump, valves and igniter | 0.600 | 0.5800 | 0.348 |
+| Wing and spar | 0.600 | 1.2164 | 0.730 |
+| Stabilator panels | 0.246 | 2.4300 | 0.598 |
+| Fin and rudder | 0.146 | 2.1500 | 0.314 |
+| Stabilator hubs and frames | 0.240 | 2.4140 | 0.579 |
+| Rods, guides and blisters | 0.220 | 1.8700 | 0.411 |
+| Tail servos and links | 0.260 | 1.1450 | 0.298 |
+| Forward fuselage skin | 0.931 | 0.7738 | 0.720 |
+| Aft metal skin | 1.313 | 1.9435 | 2.552 |
+| Frames and hatches | 0.550 | 1.4500 | 0.797 |
+| Burner link frame and engine-bay foil | 0.200 | 1.9500 | 0.390 |
+| Intake duct | 0.354 | 0.5980 | 0.212 |
+| Fuel (3.0 kg Jet A1) | 3.000 | 0.9595 | 2.878 |
+| Fuel system | 0.500 | 0.5800 | 0.290 |
+| Avionics and batteries | 1.100 | 0.7450 | 0.820 |
+| Static boom | 0.060 | -0.1650 | -0.010 |
+| Front landing skid | 0.810 | 0.9300 | 0.753 |
+| Belly pads and tail shoe | 0.450 | 1.7067 | 0.768 |
+| Drogue, riser and door lock | 0.170 | 2.4730 | 0.420 |
+| Nose ballast (tungsten) | 3.020 | 0.1300 | 0.393 |
+| Miscellaneous | 0.300 | 1.1050 | 0.331 |
+| **Total** | **23.07** | | **27.612** |
 
-**Arithmetic correction (2026-09-16):** component rows sum to 13.60 kg and
-13.2574 kg·m. Full CG = **0.974809 m**; empty mass = **11.98 kg**, moment =
-**12.5284 kg·m**, CG = **1.045776 m**. Excursion is **+0.070967 m aft**, not
-+0.03 m. Source: `tools/design_checks.py` / `tools/structural_analysis.py`.
-The full-fuel point meets the 0.975 ±0.020 m contract; empty does **not**.
-The earlier “empty ≥12% MAC” stability claim is withdrawn pending a validated
-full-aircraft neutral point and trim analysis. Neither the wing-only estimate
-nor 19's assumed tail contribution demonstrates compliance. Resolve layout
-through the existing owner review before G1; no component station is changed here.
+| State | Mass | CG |
+|---|---|---|
+| Full fuel | 23.07 kg | 1197 mm |
+| No fuel | 20.07 kg | 1232 mm |
+
+- **CG contract: 1215 ± 20 mm at every fuel load.** Both ends pass, with about 2 mm to spare.
+- **Static margin ≥ 12% MAC** from M0.15 to M1.1. Nominal: 41% at low speed, 17% at M0.9, 47% at M1.1.
+- **Weigh the finished aircraft and set ballast before flight.** With every tolerance stacked the wrong
+  way the CG would span 1137–1298 mm and the aircraft would be unstable at M0.9.
+- The burner is now estimated at about 0.1 kg more than listed (46). Expect about 0.2 kg more at the start.
+- Only the engine mass is a supplier figure. Replace each row with a weighed part as it is made.
+
+Source: `tools/integrated_layout.py`; a test keeps this table and that model equal.
 
 ---
 
@@ -199,20 +217,21 @@ See `INTERFACES.md`. The five subsystem ownership boundaries:
 
 | Subsystem | Engineer owner | Interfaces owned | Key mating dimensions |
 |---|---|---|---|
-| **A. Airframe** (wing/fuse/stab) | E1 | fuselage stations 0–2.60 m; wing carry-through 0.95–1.15 m; stabilator 2.30–2.45 m | Engine mount ring @ 1.20 m; AB duct fairing 1.39–1.80 m |
-| **B. Propulsion + afterburner** | E2 | P550 mount @ 1.20 m; intake duct 0.30–1.20 m; AB 1.39–1.80 m | ṁ model (1.10 kg/s); wet thrust ≥ 450 N |
-| **C. Systems** (fuel/avionics/M&V) | E3 | fuel tank 0.35–0.60 m; avionics bay 0.10–0.30 m | fuel flow ≥ 40 g/s AB; TAT + sealed loggers |
-| **D. Launch & recovery** | E4 | dolly, skid, drogue | landing ≤ 30 m/s; dolly abort braking |
-| **E. Manufacturing & QC** | E5 | all STEP/DXF/mould data; tooling; tolerances | CNC mould surfaces; DMLS Inconel prints |
+| **A. Airframe** (wing/fuse/tail) | E1 | fuselage stations 0–2600 mm; intake and duct; spar 1105–1185 mm; stabilator 2430 mm; fin 2150 mm | body table §3.1; burner link frame at 2280 mm |
+| **B. Propulsion + afterburner** | E2 | engine 1196–1615 mm; afterburner 1625–2600 mm; pump bay 520–640 mm | thrust ≥ 650 N at M1.05; 133 mm clear bore |
+| **C. Systems** (fuel/avionics/M&V) | E3 | tank 819–1100 mm; avionics 685–810 mm; boom 330 mm ahead of the lip | burner fuel up to 35 g/s; two Mach methods, sealed loggers |
+| **D. Launch & recovery** | E4 | ground cradle, front skid, pads, tail shoe, drogue | touchdown about 60–67 m/s; 1500 m surface |
+| **E. Manufacturing & QC** | E5 | all STEP/DXF/mould data; tooling; tolerances | CNC mould surfaces; hot-section fabrication |
 
 ---
 
 ## 5. Verification & Instrumentation (M&V protocol compliance)
 
 ### 5.1 Measurement chain (required by protocol)
-- **Airspeed/Mach:** calibrated pitot-static (Eagle Tree + MS4525DO) **plus total air temperature (TAT) probe** — Mach from `M = √(5·((Pt/P)²/⁷ − 1))` with total-temp cross-check. **TAT is currently missing from the design** → add Rosenount-style TAT probe (Aspen/OpenCanopy or equivalent), calibrated on a bench vs known TAS.
+- **Airspeed/Mach:** calibrated pitot-static (Eagle Tree + MS4525DO) on a **boom reaching 330 mm ahead of the lip, with static ports (52)**, **plus total air temperature (TAT) probe** — Mach from `M = √(5·((Pt/P)²/⁷ − 1))` with total-temp cross-check. **TAT is currently missing from the design** → add Rosenount-style TAT probe (Aspen/OpenCanopy or equivalent), calibrated on a bench vs known TAS.
 - **Speed certification:** GPS at ≥10 Hz with Doppler-velocity logging (u-blox M8P `NAV-PVT`), dual-redundant loggers: Cube blackbox SD + independent sealed logger (e.g., two independent OpenLog/byteflight devices with write-once SD, sealed after each flight). Barometric + GPS cross-check; log at ≥50 Hz during the dash window.
 - **Altitude-loss check (rule 01):** barometric altitude from the sealed logger at 50 Hz — from first exceeding M0.8 to the end of the supersonic segment it must never be more than 10 m below the highest altitude reached, with no net loss (rule 01). *Corrected 2026-12-27; the earlier "monotonic non-decreasing" test was stricter than the rule and unmeasurable.*
+- **Second method:** GNSS speed with measured wind and temperature, independent of the pitot system (52).
 - **Reciprocal runs:** two sorties, opposite headings (≤60 min apart), same day. Report both; the protocol uses the reciprocal pair.
 
 ### 5.2 Instruments to add to BOM (not in 09)
@@ -221,24 +240,31 @@ See `INTERFACES.md`. The five subsystem ownership boundaries:
 | TAT probe + interface | $40 |
 | 2× sealed SD data loggers | $60 |
 | FPV VTX + camera + ground goggles | $150 |
-| 1.0 kg tungsten nose ballast | $300 |
-| Dedicated AB fuel pump (Speck ZY-4S — see §7) | $80 |
-| Iris servo + drogue door servo + CDI pack + 10 A BEC/12 V boost | $120 |
+| 3.0 kg tungsten nose ballast | requote; was $300 for 1.0 kg |
+| Afterburner pump, at least 35 g/s at 10 bar | none selected; the ZY-4S is too weak (46 §4) |
+| Drogue door servo, ignition pack, 6S pack and 12 V step-down supply | see 50, 54; no nozzle servo |
 
 ### 5.3 Pilot & control
 - **FPV mandatory** (13:191 — visual control impossible at Mach 1). Add FPV VTX 5.8 GHz.
-- RC: 2.4 GHz FASSTest for command; 900 MHz RFD900x for telemetry/abort relay; **range verification >4 km** (too short: the dash alone covers about 6–13 km, 39 F8) (not the current 100 m walk, 09:178).
-- **Abort authority:** pilot command closes AB fuel valve + opens iris to dry + throttle to idle in <0.5 s (17:616); independent of the AB state machine.
+- RC: 2.4 GHz FASSTest for command; 900 MHz RFD900x for telemetry/abort relay; **range verified to 1.5 times the longest distance in the flight plan** (53). The dash alone covers about 6–13 km (39 F8).
+- **Abort authority:** pilot command closes the afterburner fuel valve and brings the throttle to idle in <0.5 s, through a series switch independent of the controller (53). Loss of radio does the same.
 
-### 5.4 Landing & recovery (rule 03)
-- **Correct the landing-speed contradiction** (01:16 75 m/s vs 08:180 15 m/s vs 08:155 30 m/s). Design case: **approach 38 m/s, flare to ≤ 30 m/s**, drogue 0.6 m ribbon deploys subsonic ≤ M0.6 (gated on TAS, not just throttle+alt — fix 08:368), skid stop ≤ 60 m. Structure sized to 3g vertical at 30 m/s.
-- Drogue hardpoint: add doubler/insert at BH8 (1 mm carbon cannot take the 1 kN opening load).
+### 5.4 Take-off, landing & recovery (rules 03, 05, 06)
+- **Take-off:** from a ground cradle that holds the aircraft about 10° nose up and never leaves the ground.
+  Boom has not ruled on it. Get a written answer first. Wheels (51 option C) are the fallback.
+- **Touchdown:** 1.15 × the measured stall speed. Prediction is 60–67 m/s at 20.37 kg and 1500 m elevation,
+  for a maximum lift coefficient of 1.0 to 0.8. The former 30 m/s limit cannot be met with this wing.
+- **Surface:** 1500 m, straight, hard and dry. This replaces the 60 m stop.
+- **Attitude:** the tail touches first, then the swing-down front skid (55). Design sink speed is 1.0 m/s.
+- **Drogue:** 0.6 m canopy, opened after touchdown only, below 60 m/s, with a mechanical door lock. It stays
+  attached. 1 kN hardpoint. Fly every test with it (51).
 
 ### 5.5 Same-day reuse (rule 04)
-- Fuel: 2.0 L (1.62 kg) — two × 5 s AB dashes + climb/accel for both sorties ≈ 1.55 kg (17:643 corrected to ṁ 1.10 → ~370 ml per 5 s AB burst). Margin ~1 L after two sorties.
-- Engine-bay thermal: add firewall + ceramic blanket per 10:159-174 (currently absent in 05 — see §7).
-- AB liner: consumable per 17:237, inspect via boroscope between sorties; 5 min cooldown between AB runs (17:568).
-- Turnaround checklist (build from 09:273 + AB post-flight inspection 17:645).
+- Fuel: 3.0 kg for **one** sortie with one go-around; 2.86 kg is needed at 1700 K (47). Refuel between flights.
+- Afterburner: about 20 s lit per dash, cut-off limit 25 s (53). Liner and shell are short-life parts, inspected before every burn.
+- Tail heat: limits, wrap and ventilation per 48. **No ground burn without a 33 g/s blower.** After landing take
+  out the drogue canopy or start the blower within one minute.
+- Turnaround checklist: 53, 55 and the panel's inspection.
 
 ---
 
@@ -246,11 +272,11 @@ See `INTERFACES.md`. The five subsystem ownership boundaries:
 
 | Phase | What | Gate to pass before next |
 |---|---|---|
-| G0 | Bench: AB cold-flow, fuel spray, ignition, 20 s wet runs ×3 (17 §3a) | wet thrust ≥ 450 N; shell < 200 °C |
-| G1 | Ground: full-power runs, AB cycling on test stand, CG/weigh-off at both fuel loads | CG 0.975 m ±20 mm both fuel loads |
-| G2 | Dolly launch aborts: 30→50 m/s, braking + aborts verified | no excursion, all aborts stop < roll+150 m |
+| G0 | Bench: AB cold-flow, fuel spray, ignition, 20 s wet runs ×3 (17 §3a) | converted thrust ≥ 650 N at M1.05 (§2.3); tail temperatures inside 48 limits; flame held at air-start pressure (46 §8) |
+| G1 | Ground: full-power runs, AB cycling on test stand, CG/weigh-off at both fuel loads | CG 1215 ±20 mm at both fuel loads, on scales |
+| G2 | Skid drop tests (55), then cradle runs and aborts, 30→50 m/s | drop-test limits met; every abort stops inside 1500 m |
 | G3 | Envelope: M0.5→0.8 dives/level at 8 kft; flutter checkpoints | stable, no oscillation |
-| G4 | Transonic probes: M0.85, 0.92, 0.97 level at 10–12 kft (dry) | M0.97 level sustained ≥ 3 s |
+| G4 | Transonic probes: M0.85, 0.92, 0.97 level at 10–12 kft, burner lit (unlit thrust is too low) | stable at M0.9, where the static margin is smallest; drag from flight inside §2.3 |
 | G5 | **First M1.0+ dash (wet), 5 s sustain** | TAT/Mach log confirms M > 1.0 for 5 s, no altitude loss |
 | G6 | **Reciprocal second sortie, same day** | full protocol pass, only minor repairs |
 | G7 | Sustained M1.05–1.10 × 2 sorties | record verified |
@@ -258,6 +284,9 @@ See `INTERFACES.md`. The five subsystem ownership boundaries:
 ---
 
 ## 7. Audit Dispositions (every material finding from the 2026-08-06 audit)
+
+This table is history. Where a fix below differs from §2 to §6, the sections above win. In particular D7, D8,
+D9, D11, D12 and D20 are replaced by the v3.0 layout, afterburner and cradle.
 
 Priority P0 = must fix before build, P1 = fix before flight, P2 = correct in docs.
 
@@ -294,8 +323,8 @@ Priority P0 = must fix before build, P1 = fix before flight, P2 = correct in doc
 
 | Action | Owner | Deliverable |
 |---|---|---|
-| Re-run aero/structural (10, 12) on §3 geometry | E1 + AI | updated 10/12 |
-| AB bench build + wet-thrust validation ≥450 N | E2 | test report |
+| Design frames, hatches and joints for the §3 layout | E1 + AI | assembly CAD |
+| Afterburner stand build and thrust validation (§2.3) | E2 | test report |
 | Re-generate mould/rib/DXF data from corrected equations | E5 | net-part DXF + mould STEP |
 | Update BOM + add §5.2/§7 items | E3 | BOM v2 |
 | Build & integrate per G0–G7 test plan | all | flight test log |

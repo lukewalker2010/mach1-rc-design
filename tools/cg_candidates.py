@@ -1,6 +1,7 @@
 """Constructive mass/CG closure candidates for R05.
 
-Baseline rows are 18 §3.4. The empty-CG violation (1.0458 m vs 0.995 m)
+Rows are the superseded 13.6 kg table 18 §3.4 held until 2026-12-27; the current
+layout is in 41. The empty-CG violation (1.0458 m vs 0.995 m)
 requires a dry-moment reduction of 0.6083 kg*m. Doc 31 shows nose ballast
 alone cannot fix both fuel states at the controlled tank station 0.45 m.
 Moving the fuel centroid aft relaxes the full-fuel constraint; these
@@ -17,7 +18,7 @@ CG_MIN = 0.955
 CG_MAX = 0.995
 FUEL_KG = 1.62
 
-# name: (mass kg, station m) — 18 §3.4
+# name: (mass kg, station m) — superseded table
 BASE = {
     "engine": (4.90, 1.20),
     "afterburner": (0.83, 1.48),
