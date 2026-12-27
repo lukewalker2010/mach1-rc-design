@@ -12,7 +12,7 @@ CAD and drawing: `proposals/geometry/integrated_layout/`. Wing stiffness: [40](4
 The layout in 18 and INTERFACES cannot be assembled around the real engine. One
 layout that does fit was found. It keeps the 2.60 m length, the wing planform and
 the engine. It changes the body shape, intake, tank, tail and most stations, moves the
-CG target from 975 mm to 1215 mm, and starts at about **22.4 kg, not 13.6 kg**.
+CG target from 975 mm to 1215 mm, and starts at about **23.1 kg, not 13.6 kg**.
 
 Drag at Mach 1.05 is about **524 N**, or 500 to 560 N depending on how well wing and body
 waves cancel. The method itself adds more uncertainty than that (see Drag). That is above the 430 N contract. **The margin over thrust is thin and
@@ -54,7 +54,7 @@ Stations in mm from the intake lip.
 | Drogue | tailcone, 2300–2600 | 2350–2596, in a housing behind the fin |
 | Landing | wheeled dolly | Swing-down front skid, shoe at about 1065; inset pads at 775 and 1750, tail shoe at 2530; ground cradle for take-off |
 | Static ports | none | Boom 330 mm ahead of the lip, 8 mm tube |
-| Nose ballast | 1.00 kg | 2.77 kg at 130 |
+| Nose ballast | 1.00 kg | 3.02 kg at 130 |
 
 The spar is the piece that unlocks the rest. The duct is slim enough for a one-piece
 spar to pass beneath it, so no ring frame has to carry wing bending around an engine.
@@ -76,7 +76,7 @@ sunk 6 mm into the space the nozzle closure leaves.
 | 10 mm steel spindle | 421 MPa ultimate. Needs a hardened steel |
 | Rod buckling, guides 200 mm apart | 4.0 times margin |
 | Rod and tail torsion mode | About 290 Hz, without free play |
-| Trim shift when the rods warm 150 K beside the burner | 1.8°, equal on both sides, so trim must absorb it |
+| Trim shift when the rods warm | 0.8° here, 1.0° in doc 48, equal on both sides, so trim must absorb it |
 
 Loads assume a tail normal-force coefficient of 0.26. The spindle sits at 35% chord, so
 the tail is slightly over-balanced below Mach 1 and must not lose its servo. Mass
@@ -86,15 +86,15 @@ balance, free play and flutter with real servos are not checked.
 
 | Check | Result |
 |---|---|
-| Fit: 35 CAD envelopes, every pair intersected | Pass. Tightest gaps beyond the allowances are 0.2 mm at the control rods and 0.5 mm at the engine, autopilot and skid bay |
+| Fit: 38 CAD envelopes, every pair intersected | Pass. Tightest gaps beyond the allowances are 0.2 mm at the control rods and 0.5 mm at the engine, autopilot and skid bay |
 | Tank holds 3.0 kg plus 8% | Pass, 4.07 L |
-| CG, full to empty | 1197 to 1233 mm. 37 mm of travel fits the 40 mm band, barely |
-| Static margin ≥ 12% MAC, nominal | Pass: 41% at low speed, **16% at Mach 0.9**, 47% at Mach 1.1 |
+| CG, full to empty | 1197 to 1232 mm. 36 mm of travel fits the 40 mm band, barely |
+| Static margin ≥ 12% MAC, nominal | Pass: 41% at low speed, **17% at Mach 0.9**, 47% at Mach 1.1 |
 | Static margin, worst build tolerance and worst aft-body lift together | **Fail, −16%** |
-| CG with every tolerance stacked the wrong way | **Fail**, 1138–1298 mm |
+| CG with every tolerance stacked the wrong way | **Fail**, 1137–1298 mm |
 | Yaw stiffness | Pass, +0.13 per rad against an assumed 0.10 target |
 | Aft body slope | Pass, 6.0° |
-| Fuselage bending, 4g with full tail load | Pass: 947 N·m behind the wing box, 72 MPa ultimate against 107 MPa shell buckling, before hatches and joints |
+| Fuselage bending, 4g with full tail load | Pass: 960 N·m behind the wing box, 73 MPa ultimate against 107 MPa shell buckling; 95 against 121 MPa where carbon meets titanium, before hatches and joints |
 | Trim at landing | Tail lift coefficient 0.21 for wing 1.0 |
 | Avionics heights | Autopilot fits only on the [mini carrier](https://www.getfpv.com/new-arrivals-1/cubepilot-cube-mini-carrier-board.html) with the [Cube](https://docs.px4.io/v1.13/en/flight_controller/cubepilot_cube_orange), stacked height 40.1 mm. 6S pack has about 4 mm to spare |
 | Landing attitude | **Tail first.** 10° nose up needed, tail touches at 1.8° (below) |
@@ -149,16 +149,16 @@ under 5 N each. Further slimming gains little.
 | | 18 §3.4 | Now | Reason |
 |---|---|---|---|
 | Engine | 4.90 | 5.40 | Current version sold |
-| Afterburner with pump | 0.83 | 3.10 | Propulsion CAD gives 2.1 kg of metal; the rest is allowance |
+| Afterburner with pump | 0.83 | 3.20 | Propulsion CAD gives 2.2 kg of metal; 0.33 kg of heat wrap (doc 48); the rest is allowance |
 | Fuel | 1.62 | 3.00 | Sortie with one go-around needs 2.82 kg at 1700 K, 2.95 kg at 1800 K (doc 47) |
-| Fuselage | 2.50 | 2.69 | 0.7 mm carbon forward, 0.4 mm titanium aft, 0.55 kg frames |
-| Nose ballast | 1.00 | 2.77 | Offsets the tail |
+| Fuselage | 2.50 | 2.99 | 0.7 mm carbon to station 1400, 0.4 mm titanium aft, 0.55 kg frames, 0.20 kg burner frame and foil |
+| Nose ballast | 1.00 | 3.02 | Offsets the tail |
 | Tail surfaces, hubs, rods, servos | 0.20 | 1.12 | Bigger tail, and the drive was missing |
 | Front skid, pads and tail shoe | 0.35 | 1.26 | Front skid 0.81 with its frame (doc 55); the cradle stays on the ground |
 | Drogue | none | 0.17 | Was missing |
 | Intake duct | none | 0.35 | Was missing |
 | Everything else | 2.20 | 2.56 | 6S battery, static boom, thicker wing skin |
-| **Start mass** | **13.60** | **22.41** | Limit is 25 kg |
+| **Start mass** | **13.60** | **23.07** | Limit is 25 kg |
 
 Only the engine and afterburner figures trace to a supplier or a component
 estimate. The rest are allowances to be replaced by weighed parts.
@@ -181,36 +181,36 @@ The tail shoe takes the first hit, about 0.8 kN at 1 m/s and up to 3.1 kN on a m
 mount. It sits under the nozzle, so it needs a soft mount that survives the heat.
 
 The cradle must hold the aircraft at about 10° for take-off, which doc 51 adopts. Landing
-flat instead would raise touchdown far above 59 m/s. Wing tips allow only 5° of bank
+flat instead would raise touchdown far above 60 m/s. Wing tips allow only 5° of bank
 on the fixed pads.
 
 ## Alternatives tried
 
 | Change from the proposed layout | Drag N | Start kg | Ballast kg | Aft CG mm | Touchdown m/s |
 |---|---|---|---|---|---|
-| Proposed | 522 | 22.4 | 2.73 | 1236 | 59 |
-| Wing 0.18 m² | 546 | 22.7 | 2.90 | 1226 | 52 |
-| Wing 0.20 m² | 558 | 22.9 | 2.97 | 1223 | 50 |
-| Fallback with wheels | 530 | 22.7 | 2.75 | 1233 | 59 |
-| Nozzle closure 250 mm instead of 300 | 563 | 22.0 | 2.32 | 1282 | 58 |
-| Nozzle closure 350 mm | 520 | 22.8 | 3.14 | 1193 | 59 |
-| Body 2.30 m | 548 | 24.8 | 5.40 | 946 | 62 |
-| Body 2.80 m | 527 | 21.5 | 1.61 | 1425 | 58 |
-| Stabilator 0.025 m² | 513 | 22.9 | 3.31 | 1198 | 60 |
-| Afterburner hot section 1.5 kg, not 2.5 | 522 | 20.6 | 1.96 | 1236 | 56 |
-| Lighter P550-PRO-GH engine, 4.90 kg | 522 | 21.8 | 2.65 | 1236 | 58 |
+| Proposed | 522 | 23.0 | 2.96 | 1236 | 60 |
+| Wing 0.18 m² | 546 | 23.4 | 3.14 | 1226 | 53 |
+| Wing 0.20 m² | 558 | 23.5 | 3.21 | 1223 | 51 |
+| Fallback with wheels | 530 | 23.3 | 2.99 | 1234 | 60 |
+| Nozzle closure 250 mm instead of 300 | 563 | 22.6 | 2.54 | 1282 | 59 |
+| Nozzle closure 350 mm | 520 | 23.4 | 3.39 | 1193 | 60 |
+| Body 2.30 m | 548 | 25.4 | 5.74 | 946 | 63 |
+| Body 2.80 m | 527 | 22.2 | 1.79 | 1425 | 59 |
+| Stabilator 0.025 m² | 513 | 23.5 | 3.57 | 1198 | 61 |
+| Afterburner hot section 1.5 kg, not 2.6 | 522 | 21.1 | 2.11 | 1236 | 57 |
+| Lighter P550-PRO-GH engine, 4.90 kg | 522 | 22.4 | 2.88 | 1236 | 59 |
 
 Differences under about 15 N are within the scatter of the search. Touchdown assumes a lift
 coefficient of 1.0 at 1500 m elevation. The wing stays at 0.14 m²: 0.18 m² would lower
 touchdown by 7 m/s but there is no thrust margin to pay for it.
 
 The best ways to save mass are a lighter hot section, 1.8 kg overall per kilogram, and
-the GH engine, 0.6 kg. JetCat must say how that version differs. A 2.80 m body saves 0.9 kg for
+the GH engine, 0.6 kg. JetCat must say how that version differs. A 2.80 m body saves 0.8 kg for
 about the same drag and is worth another look once drag is measured. A 2.30 m body would
-hold the old CG station but costs 2.4 kg and 26 N, so moving the CG target is the better trade.
+hold the old CG station but costs 2.3 kg and 26 N, so moving the CG target is the better trade.
 
 The wheeled fallback needs the space under the duct, so its tank covers only 55% of the ring
-and is longer. Fuel burn then moves the CG 46 mm, outside the 40 mm band. Its legs, doors
+and is longer. Fuel burn then moves the CG 45 mm, outside the 40 mm band. Its legs, doors
 and nose gear are not modelled, and the set in doc 51 is rated to 17 kg.
 
 ## What still does not work
@@ -227,11 +227,17 @@ and nose gear are not modelled, and the set in doc 51 is rated to 17 kg.
 5. **Thrust margin is thin** (doc 47). The drogue housing costs 9 N. It stays: doc 51
    accepts a record flight without it only after skid friction of 0.25 or more and the stall
    speed are measured, and removal is Luke's decision.
-6. **Heat at the tail drive.** Behind 2430 mm there is no room for a blanket, so bare shell near
-   1200 K sits beside the hubs, spindle bearings and drogue bay. They need a radiation shield
-   and moving air, which have no design. The rods need a shield too. They block about
-   1% of the cooling ring, and their growth could be cancelled in the linkage or measured
-   at the tail.
+6. **Heat at the tail** is worked out in doc 48 (PR 7), by estimate and not by test. A 3 mm wrap now
+   covers the burner to the throat ring. The airframe must provide:
+   - a frame at station 2280 with three recessed lugs, now in the CAD, for the burner links;
+   - the sunk hub boss held to 0.5 mm, because only 1.5 mm is left when hot;
+   - titanium stabilator root ribs, with no epoxy within 30 mm of the hub (pivots reach
+     433 K after shutdown, 466 K with poor insulation);
+   - titanium skin aft of station 1400 and a bright foil in the engine gap, both in the mass table;
+   - the tail shoe on stand-offs, and an open exit round the nozzle for 33 g/s of air.
+
+   After each run the drogue canopy must come out within a minute, or a blower must run.
+   Ground burns always need the blower. JetCat's engine case temperature is unknown.
 7. **Fuel lines pass the avionics bay.** They need a continuous sleeve with an outside drain.
 8. **Control authority in roll, and flutter with free play**, are not checked.
 

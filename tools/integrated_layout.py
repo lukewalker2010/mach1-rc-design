@@ -42,9 +42,10 @@ ENGINE = dict(length=0.419, od=0.175, od_gl_gh=0.1786, mass=5.40, w_static=0.93)
 # diffuser + 550 mm burner + 300 mm nozzle and closure; 127 mm over the blanket plus 3 mm
 # of ventilated space each side; 94 mm outside at the nozzle; fixed 88 mm throat
 # (90 mm ring as the stand-test alternative, doc 47);
-# hot section 2.5 kg from its CAD, pump and valves 0.6 kg placed forward.
+# hot section 2.6 kg from its CAD and tail wrap (doc 48), pump and valves 0.6 kg placed forward.
 AB = dict(length=0.975, cone=0.300, clear_od=0.133, exit_od=0.094, throat=0.088,
-          hot_kg=2.50, cold_kg=0.60)
+          hot_kg=2.60, cold_kg=0.60)
+TI_FROM = 1.400  # titanium skin aft of here, for the engine case and burner heat (doc 48)
 PIPE_KG_M = 1.55  # 100 mm x 0.5 mm stainless pipe plus blanket, ASSUMED
 
 # --- Controlled planform, 18 s3.2 ---------------------------------------------
@@ -92,7 +93,7 @@ def candidate():
         lip_d=0.080, duct_d=0.088, face_d=0.115, duct_wall=0.0006,
         skin=0.0010, engine_gap=0.0055, joint_gap=0.010,
         box_x=1.145, box_w=0.080, tank_len=0.281, tank_sector=0.85, fuel_kg=3.00,
-        pump_x=0.58, avionics_x=0.745, autopilot_x=0.785, ballast_x=0.13, ballast_kg=2.77, gear_kg=0.0,
+        pump_x=0.58, avionics_x=0.745, autopilot_x=0.785, ballast_x=0.13, ballast_kg=3.02, gear_kg=0.0,
         stab_x=2.43, stab=dict(area=0.038, semi=0.188),
         fin_x=2.15, fin=dict(area=0.029, height=0.173), rudder_frac=0.20)
 
@@ -428,7 +429,7 @@ def mass_rows(c):
     """name: (kg, x, +/-kg, +/-m). Baseline rows from 18 s3.4 unless noted."""
     body, s = Body(c["knots"]), stations(c)
     centroid = lambda a, b: _integrate(lambda x: 2 * math.pi * x * body.radius(x), a, b) / _wetted(body, a, b)
-    fwd_x, aft_x = centroid(0, s["ab_front"]), centroid(s["ab_front"], c["length"])
+    fwd_x, aft_x = centroid(0, TI_FROM), centroid(TI_FROM, c["length"])
     duct_len = s["engine_front"]
     duct = math.pi * c["duct_d"] * c["duct_wall"] * duct_len * RHO_CFRP * 1.15  # joints
     rows = {
@@ -436,15 +437,16 @@ def mass_rows(c):
         "wing": (0.60 * S_W / 0.14, s["mac_c4"] + 0.02, 0.06, 0.005),  # 0.50 + thicker skin, doc 40
         "stabilator": (0.10 * c["stab"]["area"] / 0.01543, c["stab_x"], 0.02, 0.005),
         "fin and rudder": (4.0 * c["fin"]["area"] + 0.03, c["fin_x"], 0.03, 0.005),  # 4 kg/m2 ASSUMED
-        # doc 41 estimate: 0.7 mm CFRP ahead of the afterburner, 0.4 mm Ti behind it,
+        # doc 41 estimate: 0.7 mm CFRP to TI_FROM, 0.4 mm Ti behind it,
         # 20% for joints and fasteners, frames and hatches 0.55 kg ASSUMED
-        "forward fuselage skin": (1.2 * 0.0007 * RHO_CFRP * _wetted(body, 0, s["ab_front"]), fwd_x, 0.12, 0.020),
-        "aft metal skin": (1.2 * 0.0004 * 4430 * _wetted(body, s["ab_front"], c["length"]), aft_x, 0.12, 0.010),
+        "forward fuselage skin": (1.2 * 0.0007 * RHO_CFRP * _wetted(body, 0, TI_FROM), fwd_x, 0.12, 0.020),
+        "aft metal skin": (1.2 * 0.0004 * 4430 * _wetted(body, TI_FROM, c["length"]), aft_x, 0.12, 0.010),
         "frames and hatches": (0.55, 1.45, 0.15, 0.050),
         # ASSUMED allowances: spindles, bearings, ring; three 5 mm Ti tubes, guides, blisters;
         # canopy, riser and mechanical lock
         "stabilator hubs and frames": (0.24, hinge_x(c), 0.05, 0.010),
         "rods, guides and blisters": (0.22, (SPINE["x0"] + c["length"]) / 2, 0.10, 0.050),
+        "burner link frame and engine-bay foil": (0.20, 1.95, 0.06, 0.050),  # doc 48, ASSUMED split
         "tail servos and links": (3 * SERVO["kg"] + 0.05, c["box_x"], 0.02, 0.010),
         "drogue, riser and door lock": (0.17, sum(DROGUE["bay"]) / 2, 0.04, 0.010),
         "static boom": (BOOM["kg"], -BOOM["ahead"] / 2, 0.01, 0.010),

@@ -183,7 +183,7 @@ def main():
         show(f"length {v:.2f} m", length=v)
     for v in (.025, .038, .045, .055):
         show(f"stabilator {v:.4f} m2", stab=v)
-    for v in (1.5, 2.0, 2.5):
+    for v in (1.5, 2.0, 2.6):
         show(f"afterburner hot section {v:.1f} kg", hot_kg=v)
     for v in (.14, .16, .18, .20):
         show(f"wing area {v:.2f} m2", wing=v)

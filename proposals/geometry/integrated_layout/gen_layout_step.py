@@ -135,7 +135,7 @@ def build():
         (0, 0, 0), (1, 0, 0), -110)
     p["afterburner pump and fuel system bay"] = sector(C["pump_x"] - 0.06, C["pump_x"] + 0.06, ro + 0.002,
                                                        lambda x: ro + 0.028, 120)
-    p["nose ballast"] = tube(105, 176, (il.duct_ro(C, 0.176) + 0.0003) * MM, 51.2)  # 2.9 kg at 17.6 g/cc
+    p["nose ballast"] = tube(105, 180, (il.duct_ro(C, 0.180) + 0.0003) * MM, 51.2)  # 3.0 kg at 17.6 g/cc
     servo = dict(length=il.SERVO["length"], width=il.SERVO["thick"], height=il.SERVO["height"])
     for name, ang in (("rudder servo", 0), ("stabilator servo left", 90), ("stabilator servo right", -90)):
         p[name] = box_on_duct(C["box_x"], servo, ang)
@@ -180,6 +180,9 @@ def build():
     k = il.SKID_BAY
     p["landing skid bay"] = (cq.Workplane("XY").box((k["x1"] - k["x0"]) * MM, k["width"] * MM, k["depth"] * MM, centered=(False, True, False))
                              .translate((k["x0"] * MM, 0, -(ro + 0.002 + k["depth"]) * MM)))
+    # three recessed lugs that carry the rear of the burner on links (doc 48)
+    for ang in (35, 125, 205):
+        p[f"burner link lug {ang}"] = inside(2.270, 2.290, 0.0005, 0.004, 0.014, ang)
     b = il.BOOM
     zb = (BODY.radius(0.0) + b["od"] / 2 + 0.0135) * MM  # clears the swelling nose skin
     p["static boom"] = (cq.Workplane("YZ").workplane(offset=-b["ahead"] * MM).center(0, zb)

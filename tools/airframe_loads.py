@@ -40,10 +40,10 @@ def tail_drive(c):
     twist = E_TI * area / length * ROD["horn"] ** 2           # N m/rad at the tail
     kg = 0.10 * st["area"] / 0.01543 / 2
     polar = kg * (0.29 * mac) ** 2                            # near-uniform plate plus offset, ASSUMED
-    # titanium rod 150 K warmer beside the burner (doc 46 blanket near 535 K), 50 K warmer
+    # titanium rod 80 K warmer beside the burner (doc 48: about 360 K in flight), 50 K warmer
     # beside the engine; carbon skin forward, titanium skin 50 K warmer aft. ASSUMED
-    split = il.stations(c)["ab_front"] - c["box_x"]
-    growth = A_TI * (50 * split + 150 * (length - split)) - 50 * (A_CFRP * split + A_TI * (length - split))
+    split = il.TI_FROM - c["box_x"]
+    growth = A_TI * (50 * split + 80 * (length - split)) - 50 * (A_CFRP * split + A_TI * (length - split))
     return dict(side_load_n=load, hinge_nm=hinge, servo_stall_ratio=il.SERVO["stall_nm"] / hinge,
                 root_moment_nm=root, spindle_ult_mpa=ULT * root * 32 / (math.pi * d ** 3) / 1e6,
                 bearing_n=root / il.HUB["bearing_span"], rod_force_n=force,
@@ -73,7 +73,7 @@ def fuselage_bending(c):
     out = {}
     for name, x, t, e, aft in (("ahead of box", s["box_front"], T_FWD, E_CFRP, False),
                                ("behind box", s["box_aft"], T_FWD, E_CFRP, True),
-                               ("engine to afterburner joint", s["ab_front"], T_AFT, E_TI, True)):
+                               ("carbon to titanium skin joint", il.TI_FROM, T_AFT, E_TI, True)):
         m = N_LIMIT * G * sum(k * abs(xi - x) for k, xi in items if (xi > x) == aft)
         if aft:
             m += tail * (il.hinge_x(c) - x)

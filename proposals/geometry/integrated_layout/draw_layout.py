@@ -54,7 +54,7 @@ a.add_patch(Polygon([(1000 * S["tank_front"], ro + 5), (1000 * S["tank_aft"], ro
 box(a, 1000 * C["avionics_x"] - 60, 1000 * C["avionics_x"] + 65, ro + 1, ro + 41, FILL["avionics"])
 box(a, 1000 * C["pump_x"] - 60, 1000 * C["pump_x"] + 60, ro + 2, ro + 28, "#7fb0e6")
 for s in (1, -1):
-    box(a, 105, 176, s * 43, s * 51, FILL["ballast"])
+    box(a, 105, 180, s * 43, s * 51, FILL["ballast"])
     a.add_patch(Polygon([(1000 * S["tank_front"], -ro - 5), (1000 * S["tank_aft"], -ro - 5), (1000 * S["tank_aft"], -top[1] * .9), (1000 * S["tank_front"], -top[0] * .9)], fc=FILL["tank"], ec=INK, lw=.8, alpha=.6)) if s > 0 else None
 box(a, 1000 * S["box_front"], 1000 * S["box_aft"], 1000 * il.box_z(C) - 3, 1000 * il.box_z(C) + 3, "#17457f")
 skin = lambda x: 1000 * BODY.radius(x / 1000)
