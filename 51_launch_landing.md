@@ -113,7 +113,8 @@ legs must sit behind the CG, where the present layout has no free volume.
 
 ## Drogue
 
-- **Never jettisoned.** It stays attached to the ground.
+- **Never jettisoned.** It stays attached to the ground. After landing, take out an unused
+  canopy or start the blower within a minute (doc 53).
 - **Opens after touchdown only**, on the pilot's command. The controller also
   requires ground contact and airspeed below 60 m/s.
 - The existing 0.6 m canopy at 60 m/s gives about 690 N at the field, using an

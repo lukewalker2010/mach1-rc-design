@@ -47,9 +47,29 @@ then chokes it and drives engine exhaust temperature up. So:
   25 s as the limit, which leaves margin. The 20 s
   value in the tests must not be carried into flight.
 
+## Burn-through loop
+
+A hole in the burner can leave the flame lit, so the flame-loss trip cannot see it.
+Doc 48 (pull request 7) suggests a thin wire loop along the burner wrap. `ab_step()`
+now ends the burn, and refuses to arm, unless it reads that loop as unbroken.
+Wire it so that a broken wire or loose plug reads as broken, and run the same loop
+through abort switch 2. The wire, its melting point and its routing are not chosen.
+
+## Heat after shutdown
+
+These figures are calculated in doc 48, not measured. The tail skin is hottest one
+to four minutes after shutdown, so the aircraft is not safe to touch when it stops.
+
+- **After every landing:** within one minute, take out a packed canopy or put a
+  blower on the ventilation inlet. The skin at the drogue housing reaches about
+  450 K, or 474 K with poor insulation.
+- **Every ground burn:** run a 33 g/s blower on that inlet during the burn and for six
+  minutes after. Without it the skin reaches about 570 K. No blower, no burn.
+- Handle the tail with heat-proof gloves and a contact thermometer.
+
 ## Tested properties
 
-- Every listed fault stops valve, pump and igniter in the same control step.
+- Every listed fault, including a broken burn-through loop, stops valve, pump and igniter in the same control step.
 - Fuel never flows with stale radio, bad temperature data or a closed nozzle,
   across 80,000 random steps.
 - After any stop, relighting needs live switches seen off and a rest period.

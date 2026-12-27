@@ -30,6 +30,7 @@ static ab_reason common_fault(const ab_limits *l, const ab_inputs *in) {
     if (in->abort_cmd) return AB_PILOT_ABORT;
     if (in->rc_age_ms > l->max_rc_age_ms) return AB_RC_LOST;
     if (in->sensor_age_ms > l->max_sensor_age_ms || !finite_inputs(in)) return AB_BAD_SENSOR;
+    if (!in->burn_loop_ok) return AB_BURN_THROUGH;
     if (in->egt_k > l->max_egt_k) return AB_ENGINE_EGT;
     if (in->wall_k > l->max_wall_k) return AB_OVERTEMP;
     if (in->rpm_pct < l->min_rpm_pct) return AB_LOW_RPM;

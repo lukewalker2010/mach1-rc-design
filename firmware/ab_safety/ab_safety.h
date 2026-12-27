@@ -16,7 +16,8 @@ typedef enum { AB_OFF, AB_ARMED, AB_OPENING, AB_LIGHTING, AB_BURN, AB_PURGE } ab
 typedef enum {
     AB_OK, AB_PILOT_ABORT, AB_RC_LOST, AB_BAD_SENSOR, AB_LOW_RPM, AB_LOW_THROTTLE,
     AB_OVERTEMP, AB_NO_LIGHT, AB_FLAMEOUT, AB_PRESSURE, AB_PUMP_CURRENT,
-    AB_LOW_VOLTAGE, AB_NOZZLE, AB_TIMING, AB_NOT_READY, AB_ENGINE_EGT
+    AB_LOW_VOLTAGE, AB_NOZZLE, AB_TIMING, AB_NOT_READY, AB_ENGINE_EGT,
+    AB_BURN_THROUGH
 } ab_reason;
 
 /* All limits come from the caller so each has one reviewed source. */
@@ -33,6 +34,7 @@ typedef struct {
 
 typedef struct {
     bool abort_cmd, arm_cmd, fire_cmd, flame;
+    bool burn_loop_ok;              /* wire loop round the burner wrap: true only while unbroken */
     uint32_t rc_age_ms, sensor_age_ms;
     float rpm_pct, throttle_pct, mach, egt_k, wall_k, fuel_pa, pump_a, bus_v, nozzle_pos;
 } ab_inputs;
