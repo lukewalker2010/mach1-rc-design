@@ -15,14 +15,14 @@ python3 -m unittest tests.test_ab_candidate -v
 
 | Item | Value | Basis |
 |---|---|---|
-| Length, stations | 925 mm, 1675–2600 mm | Envelope frozen with the airframe layout |
-| Outside diameter | 119 mm shell, 127 mm over blanket, 92 mm at exit | Fits the agreed 130 mm clear bore |
+| Length, stations | 975 mm, 1625–2600 mm | Envelope of the airframe layout (41, PR 4 commit 47a41a1) |
+| Outside diameter | 119 mm shell, 127 mm over blanket to station 2300, then a 130 mm cone to 94 mm | Fits the 133 mm clear bore and passes between the tail hubs |
 | Liner bore | 110 mm | 80 mm thermally chokes (45) |
 | Throat | **88 mm, fixed**, exchangeable ring | §2 |
 | Flameholder | One V ring, 15 mm wide, 30° included, mean radius 31 mm, 4 arms, 31% blockage | §3 |
 | Fuel | 6 bars, 18 orifices of 0.33 mm, 104 mm ahead of the flameholder | §4 |
-| Cooling | Turbine gas in a 4 mm gap, 576 holes of 2 mm, 8% of flow | §5 |
-| Metal mass | 2.14 kg from CAD, Inconel 625 throughout | §6 |
+| Cooling | Turbine gas in a 4 mm gap, 576 holes of 2 mm, 8% of flow; tailpipe about 5% more | §5 |
+| Metal mass | 2.16 kg from CAD, Inconel 625 throughout | §6 |
 | Net thrust, M1.05, 3048 m | 658 N at 1700 K, 590 N at 1500 K | `match()` |
 
 **Interface to confirm with JetCat:** the duct bolts to the turbine-exit flange with
@@ -49,12 +49,12 @@ rise by 34–43 N. That limit is unpublished.
 - **Light at M0.5–0.6, not M0.88.** At 20 kg the run from M0.5 to M1.05 takes 14–18 s
   when lit at M0.60. Lit at M0.75 it may never get there.
 - Flame-out takes load off the engine, so it moves away from surge. No actuator can jam.
-- **Overfuelling is the danger.** At 1800 K the 88 mm throat is too small and
+- **Overfuelling is the danger.** Above about 1715 K the 88 mm throat is too small and
   turbine temperature rises above its normal maximum. Limit burner fuel on engine
   EGT, with an independent trip. The interlock in 53 can treat nozzle position as always open.
-- Allow about 0.15–0.2 kg more fuel than 44, for the longer lit run: **about 2.8 kg**.
-  That fills a 3.5 L tank with the go-around reserve included, so there is no spare volume.
-- Throat rings of 80, 84, 88 and 92 mm let the stand find the right size cheaply.
+- Allow about 0.15–0.2 kg more fuel than 44, for the longer lit run: **about 2.8–3.0 kg**
+  including one go-around. 47 has the sortie on the current airframe.
+- Throat rings of 80, 84, 88 and 90 mm let the stand find the right size cheaply.
 
 ## 3. Will it hold a flame?
 
@@ -116,6 +116,12 @@ gas, and this does the same: the front edge of the liner takes the outer 4 mm of
 
 - That is beyond stainless steel, so the shell is Inconel 625 too. At these temperatures the
   liner and shell have a **short, consumable life**. Creep and oxidation life need material data and inspection.
+- **Tailpipe:** the last 145 mm before the ring is a straight 90 mm pipe. It needs its own cooling: four film
+  rows of 1.5 mm holes and 24 slots at the ring, about 25 g/s each. The wall is then
+  about 1320 K (1290–1380 K). Without the film it is about 1430 K, close to where Inconel 625
+  stops being usable (it starts to melt near 1560 K). The pipe costs about 1% of total pressure.
+- **There is no blanket behind station 2430.** Bare shell near 1200 K sits beside the tail hubs, bearings,
+  drogue bay and skin. A radiation shield and ventilation there are not designed.
 - Annulus pressure pushes the liner inwards. A 0.3 mm liner has about 2.6 times
   the assumed buckling pressure. Test this in cold flow.
 - **Tail skin:** with a 4 mm blanket and 33 g/s of ram air in a 3 mm gap the skin
@@ -134,21 +140,23 @@ assembly keeps parts separate, and **all 15 pairs show no interference** when co
 | Diffuser | 0.24 |
 | Fuel ring and bars | 0.04 |
 | Flameholder | 0.12 |
-| Liner, 0.3 mm | 0.67 |
-| Shell, 0.4 mm | 1.00 |
-| Throat ring | 0.07 |
-| **Metal** | **2.14** |
+| Liner, 0.3 mm | 0.70 |
+| Shell, 0.4 mm | 1.01 |
+| Throat ring | 0.06 |
+| **Metal** | **2.16** |
 | Blanket, fasteners, igniter (allowance) | 0.36 |
 | Pump, valves, lines, forward in the body (allowance) | 0.60 |
 | **Installed** | **about 3.1** |
 
 CAD limits:
 
-- Only 2 of the 24 cooling rows are modelled, to keep files small. The full schedule is in `abc_cooling_holes.csv`.
+- Only 2 of the 28 cooling rows are modelled, to keep files small. The full schedule is in `abc_cooling_holes.csv`.
 - The fuel bars and flameholder pins pass through the wall, so they must be fitted from outside or
   inside first and then brazed or welded. They are drawn already joined.
-- Hot, the liner grows about 12 mm in length and the shell about 10 mm. The drawn 1 mm aft gap
-  **does not allow** for the difference, and the exit moves about 10 mm aft. The slip joint is not designed.
+- Hot, the liner grows about 13 mm in length and the shell about 11 mm. The drawn 1 mm aft gap
+  **does not allow** for the difference, and the exit moves about 11 mm aft. The slip joint is not designed.
+- The throat ring slides over the shell end, 95 mm outside, and is held by six radial screws. The largest
+  throat that fits this shell is 90 mm.
 - No tolerances, weld details, blanket, igniter, mounts or ventilation are drawn.
 
 ## 7. What only a stand test can settle
@@ -170,10 +178,11 @@ stand, guarding and independent fuel cut-off are proven.**
 | 0 | JetCat answers on the flange, cone removal and allowable back-pressure | In writing |
 | 1 | Water spray of the fuel ring at 1.7–7 bar | Bars match within 5%, no dribble |
 | 2 | Cold air through the full unit | Loss ≤ 5%; liner does not move |
-| 3 | Engine with the 92 mm then 88 mm ring, **no burner fuel**, idle to full rpm | EGT, rpm and airflow inside JetCat limits; no surge |
+| 3 | Engine with the 90 mm then 88 mm ring, **no burner fuel**, idle to full rpm | EGT, rpm and airflow inside JetCat limits; no surge |
 | 4 | Light-up at full rpm, minimum fuel, 3 s bursts | Lights in < 1 s on 10 of 10 tries |
 | 5 | Lean blow-out: step fuel down at full rpm and at reduced rpm giving 1.0–1.1 bar in the duct | Stays lit to half design fuel |
 | 6 | Step fuel up to 1500, 1600, then 1700 K, 5 s each | EGT below its unlit matched limit |
+| 6b | Only after step 6 passes: 90 mm ring, up to 1800 K, 5 s | As step 6; tailpipe wall below 1400 K. Worth about 30 N (47) |
 | 7 | Endurance 20 s, three times, inspecting the liner between | No cracks, burn-through or screech |
 
 **Measure:** thrust, airflow (calibrated bellmouth), both fuel flows, duct total and static pressure
