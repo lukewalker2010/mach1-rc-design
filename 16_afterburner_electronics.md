@@ -1,5 +1,11 @@
 # P550-PRO Afterburner Control Electronics Design
 
+> **2026-12-27: interlocks contradict the design point.** Arming is blocked at engine EGT
+> ≥ 650 °C, but the design assumes about 727 °C (1000 K) at full dry thrust. Sustain aborts
+> above 1050 °C, but the target exhaust is 1800 K (1527 °C). As written, the afterburner
+> could neither arm nor stay lit at the design point. Do not raise the limits to suit;
+> re-derive them with the hot section. See [39](39_prize_design_review.md) F3.
+
 ## Overview
 
 This document specifies the complete control electronics system for a P550-PRO turbojet afterburner on a Mach 1 RC aircraft. The afterburner adds secondary fuel injection, a variable iris nozzle, and an ignition system, all controlled by a dedicated microcontroller that interfaces with the existing engine ECU and flight controller.

@@ -18,7 +18,7 @@ This file is the **single source of truth for how AI tools work on this reposito
 ## 1. Repository layout & naming
 
 ```
-*.md                 design & analysis docs, numbered 00-18
+*.md                 design & analysis docs, numbered sequentially from 00
 *_step.py            CadQuery STEP generators (authoritative CAD)
 *.step               generated solids (regenerate via *_step.py, don't hand-edit)
 *.scad               OpenSCAD reference models (secondary to STEP)
@@ -49,6 +49,8 @@ This file is the **single source of truth for how AI tools work on this reposito
 
 - Engine: JetCat P550-PRO. ṁ at M1/10 kft = **1.10 kg/s** (corrected-flow model, 13 Method B). **NOT 0.69** (see 18 §2.1 — that value breaks the program).
 - Net dry thrust @ M1/10 kft ≈ **257 N**; wet (AB, 1800 K) ≈ **465 N** (450–475 N band).
+  **Disputed 2026-12-27:** both omit nozzle pressure thrust. Independent screen: about
+  440 N dry; present AB bores cannot pass the engine flow. See 39 F1/F3 before using these.
 - Design contracts: wet ≥ 450 N, hump drag ≤ 430 N, dash at 10–12 kft.
 - AB fuel: dedicated Speck ZY-4S-12V pump (tapping the engine pump is impossible).
 
@@ -79,6 +81,8 @@ from physical qualification. Requirements and controlled mating dimensions
 above are unchanged; no release is implied.
 2026-11-17: stabilator net-section candidate added (38); fit only, pending
 clevis/laminate/flutter evidence.
+2026-12-27: design reviewed against the published prize terms (39). Rules table in
+18 §1 corrected; findings F1–F12 opened. No finding closed, no interface changed.
 
 | Subsystem | Owner | Status | Next action |
 |---|---|---|---|

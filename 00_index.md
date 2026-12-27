@@ -19,6 +19,7 @@ Passing software checks do not constitute aircraft qualification.
 | [26 — Measurement validation](26_measurement_validation.md) | Implemented Mach/TAS and log screening, calibration and DAQ corrections |
 | [27 — Manufacturing release](27_manufacturing_release.md) | Part release, traveller, inspection and test evidence process |
 | [28 — Closure tracker](28_closure_tracker.md) | All R01–R16 workstreams, reviewed results, model provenance and remaining decisions |
+| [39 — Prize and design review](39_prize_design_review.md) | Rule-by-rule compliance, ranked findings F1–F12 and what to do first |
 | [INTERFACES](INTERFACES.md) | Controlled mating dimensions and cross-team change procedure |
 | [AGENTS](AGENTS.md) | Repository instructions and subsystem status |
 
@@ -78,6 +79,7 @@ python3 tools/fuselage_profile.py
 python3 tools/wing_box_spar.py
 python3 proposals/structure/wing_box_spar/gen_spar_step.py
 python3 tools/stabilator_candidate.py
+python3 tools/review_screen.py
 ```
 
 `python3 tools/design_checks.py --strict` currently exits **1** because design

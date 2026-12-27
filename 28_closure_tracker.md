@@ -29,6 +29,12 @@ in [25](25_readiness_review.md).
   geometry/packaging, structure, installed thrust, measurement hardware,
   recovery loads and manufacturing evidence.
 
+## 2026-12-27 prize-terms review
+
+[39](39_prize_design_review.md) adds findings F1–F12, ranked by threat to a qualifying
+flight. F2 (in-flight separation), F3 (exhaust flow capacity) and F6 (yaw stability) had
+no R-number. F1 changes the input to R07. No R01–R16 finding is closed by it.
+
 ## Status semantics
 - **ASSIGNED:** a worker owns implementation; no result accepted yet.
 - **IMPLEMENTED / REVIEWED:** a specific calculation, software or document gap

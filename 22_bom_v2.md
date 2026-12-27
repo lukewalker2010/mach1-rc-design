@@ -155,16 +155,16 @@ Structural hot-section parts are **[FAB]** Inconel 625 / Ti-6Al-4V / 304 SS per 
 | L3 | Dolly wheels | 50 mm PU × 20 mm | 2 | $12 | $24 | Amazon | | | |
 | L4 | Dolly frame | 2024-T6 T-slot 20×20 mm | 2 m | $12/m | $24 | McMaster-Carr | | | |
 | L5 | Dolly hardware | axles, bearings, E-clips | 1 lot | $15 | $15 | Amazon | | | |
-| L6 | Dolly release servo | 5 g metal gear | 1 | $12 | $12 | Amazon | | | |
-| L7 | Separation spring | 50 N, 30 mm stroke | 1 | $5 | $5 | McMaster-Carr | | | |
-| L8 | Dolly parachute | 0.3 m ripstop | 1 | $10 | $10 | Amazon | | | |
+| L6 | Dolly release servo | 5 g metal gear | 1 | $12 | $12 | Amazon | | |**HOLD:** in-flight separation breaks rule 3.1 (39 F2) |
+| L7 | Separation spring | 50 N, 30 mm stroke | 1 | $5 | $5 | McMaster-Carr | | |**HOLD:** in-flight separation breaks rule 3.1 (39 F2) |
+| L8 | Dolly parachute | 0.3 m ripstop | 1 | $10 | $10 | Amazon | | |**HOLD:** in-flight separation breaks rule 3.1 (39 F2) |
 | L9 | **Dolly abort brakes + pull-pin cable** | 18 D12 (no braking during roll today) | 1 set | $40 | $40 | Amazon / shop | | [FAB] | |
 | L10 | **Drogue main chute** | 0.6 m hemispherical ribbon, net-part spec (I-11) | 1 | $30 | $30 | Custom fabrication | ★ | [FAB] | TAS-gated deploy ≤ M0.6 (18 §5.4); ChutingStar link blocked |
 | L11 | Pilot chute | 0.1 m spring-loaded | 1 | $15 | $15 | Amazon | | | |
 | L12 | Bridle line | 500 kg Kevlar, 3 m | 1 | $10 | $10 | Amazon | | | |
 | L13 | Swivel | ball-bearing | 1 | $8 | $8 | Amazon | | | |
 | L14 | Drogue container | G10 box, custom | 1 | $20 | $20 | Fabricate | | [FAB] | BH8 doubler/insert for 1 kN opening load (18 §5.4) |
-| L15 | Weak link / jettison | 100 kg Kevlar + hook | 1 | $12 | $12 | Amazon | | | |
+| L15 | Weak link / jettison | 100 kg Kevlar + hook | 1 | $12 | $12 | Amazon | | |**HOLD:** in-flight separation breaks rule 3.1 (39 F2) |
 | L16 | Drogue door servo | micro metal gear | 1 | $15 | $15 | Amazon | | | 18 §5.2 group |
 
 ## 7. Consumables — $502

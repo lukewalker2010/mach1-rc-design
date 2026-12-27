@@ -24,6 +24,11 @@ shock/boundary-layer interaction, trim drag and the actual manufactured geometry
 need explicit treatment. The rib generator also uses a different root/area
 convention (25 R03).
 
+> **2026-12-27:** 0.78 m² understates the body. Integrating the candidate body
+> (`fuselage_stations_v3.csv`) gives **1.16 m²**, which adds about 44 N at M1.05
+> (338 → 382 N). Intake pre-entry drag is also missing: up to about 240 N before
+> lip suction for the 105 mm lip. See [39](39_prize_design_review.md) F4.
+
 ## 2. Model outputs (rounded, reproduced by the script)
 
 | Mach | Drag at 3048 m, N | Drag at 3658 m, N |
