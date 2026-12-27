@@ -49,6 +49,8 @@ Passing software checks do not constitute aircraft qualification.
 | [36 — AB CAD repair](36_afterburner_cad_repair.md) | STEP import defects repaired; all parts and assembly now single solids, z = 0–385 mm |
 | [37 — Wing box-spar candidate](37_box_spar_candidate.md) | Fit-first 50%-chord closed box, sized caps and contained front/rear rib DXFs; laminate and joint qualification open |
 | [38 — Stabilator candidate](38_stabilator_candidate.md) | Tapered 2.5→1.4 mm spar plus external clevis removes tip breakout and bearing pockets; strength/flutter open |
+| [40 — Wing stiffness](40_wing_stiffness.md) | Hollow spar caps buckle; flutter screen needs about 0.8 mm ±45° wing skins |
+| [41 — Integrated airframe layout](41_integrated_layout.md) | Proposed layout that fits the real 419 mm engine; mass, CG, stability, drag, tail drive and CAD from one model; interface approval needed |
 
 ## Geometry and manufacture
 
@@ -73,6 +75,9 @@ python3 tools/structural_analysis.py
 python3 tools/aero_evaluation.py
 python3 tools/bom_v2_check.py
 python3 tools/geometry_candidates.py
+python3 tools/integrated_layout.py
+python3 tools/integrated_layout_search.py   # needs numpy and scipy
+python3 tools/wing_stiffness.py
 python3 tools/loads_recovery.py
 python3 tools/mass_mission.py
 python3 tools/propulsion_matching.py

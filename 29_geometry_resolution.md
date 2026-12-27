@@ -1,5 +1,8 @@
 # R01–R03 geometry resolution study
 
+> **2026-12-27:** [41](41_integrated_layout.md) proposes one layout that fits the
+> 419 mm engine and replaces the body law studied here.
+
 **2026-09-16 · input baseline `9db2fd0` · PROPOSED / findings OPEN.**
 Source: `tools/geometry_candidates.py`; tests: `tests/test_geometry_candidates.py`.
 This is an analytic candidate study. No STEP regeneration, pinned CadQuery

@@ -1,5 +1,8 @@
 # Fit-First Wing Box-Spar and Net-Rib Candidate
 
+> **2026-12-27:** [40](40_wing_stiffness.md) shows the hollow box buckles at about 14 MPa.
+> It needs a stiff core and thicker wing skins.
+
 **Date:** 2026-11-10 · **Status:** PROPOSED for E1/E5 review; not released.
 **Tool:** `tools/wing_box_spar.py` · **Tests:** `tests/test_wing_box_spar.py`
 **Artifacts:** `proposals/structure/wing_box_spar/`
