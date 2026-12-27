@@ -1,0 +1,73 @@
+# 50. Power architecture (R10 candidate)
+
+**2026-12-27 · Candidate, not qualified. R10 stays open.**
+Reproduce: `python3 tools/power_architecture.py`
+
+## Decision
+
+Replace the single 2S pack and 12 V boost converter with two separate domains.
+
+```text
+Propulsion pack, 6S LiPo
+  ├── engine power lead (direct, through the arming plug)
+  └── fuse ── 12 V step-down regulator ── abort switch 1 ── abort switch 2 ── AB fuel valve
+                                      └── same two switches ── AB pump driver
+Flight pack A, 2S ──┐
+                    ├── reviewed redundant feed ── receiver, servos, autopilot, telemetry
+Flight pack B, 2S ──┘
+Ignition pack, 2S ── ignition unit (unchanged)
+```
+
+A flat or shorted propulsion pack then cannot take down flight control.
+
+## Why 6S
+
+The [P550-PRO datasheet](https://www.jetcat.de/jetcat/anleitungen/P550-PRO-Datasheet.pdf)
+gives 10–35 V. Cell range used: 3.3–4.2 V.
+
+| Pack | Voltage | Engine 10–35 V | [Pololu D36V50F12](https://www.pololu.com/product/4095), 13.3–50 V in |
+|---|---|---|---|
+| 2S | 6.6–8.4 | no | no |
+| 3S | 9.9–12.6 | marginal, below 10 V at cutoff | no |
+| 4S | 13.2–16.8 | yes | marginal at cutoff |
+| **6S** | **19.8–25.2** | **yes** | **yes** |
+
+The regulator is a true step-down part, rated about 4.5 A typical at 36 V input,
+against a declared 2.3 A load. The maker marks it "rationed", so check stock.
+The 2.3 A uses the unverified pump figure in 23 §5. If the propulsion work picks
+another pump, rerun the tool; the 9 A
+[D42V110F12](https://www.pololu.com/product/5677/specs) is the larger option.
+
+## Constraints from the JetCat PRO manual
+
+[Manual, dealer copy](https://chiefaircraft.com/pub/media/descriptions/pdf/JCPRO-Manual.pdf):
+
+- Peak start-up power is 300 W: 15.2 A at 19.8 V.
+- No switch may sit between battery and engine, and there is no reverse-polarity
+  protection. Use a keyed connector as the arming plug. Ask JetCat whether a
+  fuse in this lead is allowed.
+- 10–35 V applies to newer PRO engines. Older GL/GH versions need 3S, so confirm
+  the exact variant before buying a pack.
+
+## Capacity
+
+| Item | Value | Basis |
+|---|---|---|
+| Propulsion energy per flight | 27.8 Wh | 2 starts, 7 min running at an **assumed** 150 W, 40 s of afterburner |
+| Minimum 6S capacity | 1.57 Ah | 80% usable |
+| Candidate | 1.8 Ah | [Gens Ace 6S 1800](https://www.gensace.de/gens-ace-1800mah-22-2v-45c-6s1p-lipo-battery-pack-2444.html), 108×34×42 mm; page gives both 270 g and 321 g |
+| Each 2S flight pack | 0.74 Ah minimum | 20 min alone on the 23 §5 average load |
+
+Rule 3.6 allows recharging between flights. Swapping packs is not explicitly
+mentioned, so ask Boom or carry two charged packs only as a backup.
+
+No published P550 running power was found. Measure it on the bench; the 1.8 Ah
+size depends on it. Margin over the calculated minimum is only 15%.
+
+## Tests needed to close
+
+1. Engine start and full run on 6S, logging voltage and current.
+2. 12 V rail under pump start, stall and valve switching, at 19.8 V and hot.
+3. Disconnect each flight pack in turn, with servos loaded: no receiver reset.
+4. Short the propulsion side: flight control unaffected.
+5. Ignition running beside the receiver and pressure sensors.

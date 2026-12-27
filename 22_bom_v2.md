@@ -1,5 +1,7 @@
 # Mach 1 RC — Bill of Materials v2 (Development Allowance)
 
+> **2026-12-27:** proposed part changes, and a warning on the engine price, are in [54](54_systems_bom_and_actions.md).
+
 **Author:** E3 (Systems/M&V), 2026-08-06
 **Supersedes:** `09_bom.md` and `09_bom_with_links.md` as a planning estimate, not a purchase release.
 **Review:** 2026-09-16 — arithmetic reproduced; procurement, vent and instrumentation closure remains open (25 R09–R11/R16).

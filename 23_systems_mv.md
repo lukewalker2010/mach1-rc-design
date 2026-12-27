@@ -1,5 +1,7 @@
 # Systems & Measurement/Verification Design v2
 
+> **2026-12-27:** candidate answers to the open power and Mach items are in [50](50_power_architecture.md) and [52](52_mach_measurement.md).
+
 **Revised:** 2026-09-16 · **Owner:** E3 · **Status:** development layout, NOT RELEASED.
 I-06/I-07/I-08/I-12 stations and mating dimensions remain unchanged. This revision
 corrects the earlier Mach processing, logger integrity, converter and power-budget

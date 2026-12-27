@@ -1,0 +1,80 @@
+# 53. Abort chain and afterburner control logic (R12 candidate)
+
+**2026-12-27 · Logic tested on a PC only. R12 stays open.**
+Code: `firmware/ab_safety/`. Tests: `python3 -m unittest tests.test_ab_safety -v`
+
+Rule 3.3 requires a human with continuous command and immediate abort.
+
+## Faults found in doc 16
+
+| Doc 16 behaviour | Problem | Now |
+|---|---|---|
+| On radio loss, hold state about 1.5 s | Fuel keeps burning with no pilot; 18 §5.3 allows 0.5 s | Cut fuel once the last good frame is older than the limit (100 ms in tests) |
+| Over-temperature abort at 1050 °C using a MAX6675 | That converter's range ends at about 1024 °C, so **the abort can never fire** | Use MAX31856 (doc 33). Limit applies to a wall probe |
+| Block ignition above 650 °C engine exhaust | Datasheet range is 480–750 °C, so it can block normal full power | Removed. The engine's own controller guards this |
+| Fuel opens while the nozzle takes 1 s to open | Lighting against a small nozzle can surge the engine | No fuel until the measured nozzle position is open |
+| Nozzle closes on a timer after abort | Can close on a live flame | Stays open until 2 s after the last flame |
+| Control to 900 °C exhaust | Contradicts the 1800 K (1527 °C) design point, beyond type K range | Fuel must be metered from a bench-measured schedule |
+| 2 s watchdog | Four times the whole abort allowance | Target 100 ms, plus the separate cut below |
+
+## Two series fuel cuts
+
+1. **Controller:** runs `ab_step()` and drives switch 1.
+2. **Abort switch:** a separate receiver channel drives switch 2 through its own
+   hardware. It opens on the pilot's command, on receiver failsafe and on loss of
+   its signal. It shares no processor or software with the controller.
+
+Both switches must be on for the valve or pump to have power. The valve is
+normally closed, and pull-downs hold both switches off during reset.
+
+Both cuts still depend on one receiver. That is acceptable only because its
+failure cuts fuel. Prove it by removing receiver power on the bench.
+
+## Tested properties
+
+- Every listed fault stops valve, pump and igniter in the same control step.
+- Fuel never flows with stale radio, bad temperature data or a closed nozzle,
+  across 80,000 random steps.
+- After any stop, relighting needs live switches seen off and a rest period.
+- A reset with switches already on does not arm.
+- Missing or zero limits refuse to arm.
+
+Limits in the tests are placeholders. Real ones come from the rig.
+
+## Time allowance (500 ms, 18 §5.3)
+
+| Step | Allowance | Status |
+|---|---|---|
+| Detect radio loss | 100 ms | Set in software; measure receiver output |
+| Control step | 10 ms, 30 ms worst | Set in software |
+| Valve closes | 100 ms | **Unknown**, no valve selected |
+| Trapped fuel burns off | 270 ms | **Unknown**, measure on the rig |
+
+## Whole-aircraft abort
+
+| Phase | Pilot abort | Radio loss |
+|---|---|---|
+| Ground roll | Engine off, brakes, drogue under 60 m/s | Same, automatically |
+| Climb and approach | Afterburner off, idle, glide or return | Afterburner off, wings level |
+| Dash | Afterburner off, idle, slow while level | Same |
+| Landing | Go around only before touchdown | Continue wings level |
+
+The JetCat controller goes to idle after 0.1 s without signal and shuts down
+after a further timer, 2 s by default. An in-flight dropout longer than that
+means a landing without power, so the test area must allow one from any point.
+The autopilot's level-hold behaviour is not designed yet.
+
+## Links and channels
+
+- 18 §5.3 asks for 4 km of verified range. The review work (doc 39) estimates
+  the level run alone at 6–13 km. Replace it with: control, abort and video links
+  shown to work at **1.5 times the longest distance in the flight plan**, with
+  the airframe at its worst antenna angle. The 1.5 factor is our choice.
+- Keep the dash centred on the pilot, which halves the longest distance.
+- Reserve a servo and channel for a rudder. None is specified today.
+
+## Tests needed to close
+
+Port to the board; stop the processor, cut its clock and drop its supply while
+measuring valve current; remove the receiver and each pack; time the full chain
+with fuel flowing cold, then hot. No fuel test until the cold tests pass.

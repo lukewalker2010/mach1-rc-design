@@ -1,5 +1,7 @@
 # Systems Layout: Engine Mount, Fuel, Avionics, CG Management
 
+> **2026-12-27:** power (§3.4, §5) is superseded by [50](50_power_architecture.md); pitot and static placement (§3.1) by [52](52_mach_measurement.md).
+
 ## 1. Engine Installation
 
 ### 1.1 Engine Selection

@@ -1,5 +1,7 @@
 # Launch Dolly and Landing Skid Design
 
+> **2026-12-27:** do not build. Releasing the dolly in flight and jettisoning the drogue conflict with prize rule 3.1. See [51](51_launch_landing.md).
+
 ## 1. Launch Dolly
 
 ### 1.1 Requirements
