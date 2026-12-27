@@ -106,7 +106,7 @@ def gutter():
 
 def liner():
     z0 = g.diffuser_len + 1.0
-    zt = ZR - 1.0
+    zt = ZR + g.engage          # slides inside the socket of the throat ring
     t = g.liner_t
     body = rev([(LI, z0), (LI, ZB), (RP, ZN), (RP, zt), (RP + t, zt), (RP + t, ZN), (LO, ZB), (LO, z0)])
     # three rows of stand-off pads; they do not touch the shell when cold
@@ -141,27 +141,62 @@ def shell():
     # six radial screws hold the throat ring; no room for a flange inside the tail
     for i in range(6):
         body = body.cut(radial(2.1, RS - 2, RS + 2, ZR - 4, 60 * i))
+    for ang in LINK_ANG:         # pin lugs for the rear support links
+        lug = cq.Workplane("XY").box(2.1, 6, 6, centered=(False, True, True)).translate((RO - .2, 0, LINK_Z))
+        pin = cq.Workplane("YZ").workplane(offset=RO + 1.5).center(0, LINK_Z).circle(.95).extrude(4.0)
+        body = body.union(lug.union(pin).rotate((0, 0, 0), (0, 0, 1), ang))
     boss = radial(16, RI - .2, RI + 5, g.gutter_z + 22, 0)
     body = body.union(boss.cut(cq.Workplane("XY").circle(RI).extrude(ZL)))
     return body.cut(radial(10, 40, 80, g.gutter_z + 22, 0))
 
 
 def throat_ring(d=None):
+    """One piece: sleeve over the shell end, parallel socket for the sliding
+    liner, then the convergent throat. Annulus gas leaves through the slip gap."""
     d = d or g.throat_d
-    t = .8
-    ring = rev([(RP, ZR), (d / 2, ZL - 4), (d / 2, ZL), (d / 2 + t, ZL), (d / 2 + t, ZL - 4), (RP + t, ZR)])
-    # sleeve over the shell end (95 mm outside) on a disc; the notches in the
-    # disc let annulus gas out along the outside of the ring
+    t = .6
+    ri = RP + g.liner_t + g.slip_gap
+    zs = ZR + g.socket_len
+    ring = rev([(ri, ZR), (ri, zs), (d / 2, ZL - 4), (d / 2, ZL), (d / 2 + t, ZL), (d / 2 + t, ZL - 4), (ri + t, zs), (ri + t, ZR)])
     so = RS + .5
-    ring = ring.union(rev([(RP + .3, ZR), (so, ZR), (so, ZR + 1.5), (RP + .3, ZR + 1.5)]))
-    ring = ring.union(rev([(RS + .05, ZR - 8), (so, ZR - 8), (so, ZR + 1.5), (RS + .05, ZR + 1.5)]))
-    for i in range(24):        # g.vent_area: this gas is what cools the tailpipe
-        slot = (cq.Workplane("XY").box(1.0, g.vent_w, 4, centered=(False, True, True))
-                .translate((RP + .8, 0, ZR)).rotate((0, 0, 0), (0, 0, 1), 15 * i + 7.5))
-        ring = ring.cut(slot)
+    ring = ring.union(rev([(ri, ZR), (so, ZR), (so, ZR + 1.0), (ri, ZR + 1.0)]))
+    ring = ring.union(rev([(RS + .05, ZR - 8), (so, ZR - 8), (so, ZR + 1.0), (RS + .05, ZR + 1.0)]))
     for i in range(6):
         ring = ring.cut(radial(2.1, RS - 2, RS + 2, ZR - 4, 60 * i))
     return ring
+
+
+INS_T = 3.0                    # microporous insulation, 48
+LINK_Z, LINK_L, LINK_D = 655.0, 36.0, 2.2
+LINK_R = RO + 3.6              # pin radius on the shell lugs
+LINK_ANG = (35, 125, 205)      # clear of the control rods at 0, 90 and 270 deg
+
+
+def insulation():
+    """Slatted microporous wrap with its outer foil, drawn as one solid."""
+    z0, z1, t = g.diffuser_len + 3.0, ZR - 10.0, INS_T
+    a = rev([(RO + .1, z0), (RO + .1, ZB), (RS + .1, ZN), (RS + .1, z1), (RS + .1 + t, z1), (RS + .1 + t, ZN), (RO + .1 + t, ZB), (RO + .1 + t, z0)])
+    a = a.cut(radial(18, 40, 80, g.gutter_z + 22, 0))
+    for ang in LINK_ANG:         # clearance windows for the lugs
+        a = a.cut(cq.Workplane("XY").box(20, 24, 13, centered=(False, False, True)).translate((RO - 4, -4.5, LINK_Z + 1)).rotate((0, 0, 0), (0, 0, 1), ang))
+    return a
+
+
+def links():
+    """Three tangential rods from shell lugs to lugs on the frame at station
+    2280. Drawn cold, leaning aft by half of the axial growth there."""
+    out = None
+    half = 5.0
+    for ang in LINK_ANG:
+        v = cq.Vector(0, LINK_L, half)
+        rod = cq.Workplane(obj=cq.Solid.makeCylinder(LINK_D / 2, v.Length, cq.Vector(LINK_R, 0, LINK_Z), v))
+        eye = lambda y, z: cq.Workplane("YZ").workplane(offset=LINK_R - 1.25).center(y, z).circle(3).extrude(2.5)          # 2.5 mm flat eye, drilled for a 1.9 mm pin
+        one = rod.union(eye(0, LINK_Z)).union(eye(LINK_L, LINK_Z + half)).cut(
+            cq.Workplane("YZ").workplane(offset=LINK_R - 3).center(0, LINK_Z).circle(1).extrude(6)).cut(
+            cq.Workplane("YZ").workplane(offset=LINK_R - 3).center(LINK_L, LINK_Z + half).circle(1).extrude(6))
+        one = one.rotate((0, 0, 0), (0, 0, 1), ang)
+        out = one if out is None else out.add(one)
+    return out
 
 
 def write_hole_table():
@@ -172,13 +207,15 @@ def write_hole_table():
         p = 360 / g.cool_per_row
         rows.append(f"{k+1},{z0+12+k*step:.2f},{g.cool_per_row},{g.cool_d},{90+p*.5*(k%2):.2f},{p:.2f}")
     for k in range(g.pipe_rows):      # film rows along the straight tailpipe
-        z = g.neck_z + 5 + k * (ZR - 45 - g.neck_z) / (g.pipe_rows - 1)
+        z = g.neck_z + 5 + k * (ZR - 25 - g.neck_z) / (g.pipe_rows - 1)
         rows.append(f"{g.cool_rows+k+1},{z:.2f},{g.cool_per_row},{g.pipe_hole_d},{90+p*.5*(k%2):.2f},{p:.2f}")
     (HERE / "abc_cooling_holes.csv").write_text("\n".join(rows) + "\n")
 
 
 PARTS = {"diffuser": diffuser, "spray_ring": spray, "gutter": gutter,
-         "liner": liner, "shell": shell, "throat_ring_88": throat_ring}
+         "liner": liner, "shell": shell, "throat_ring_88": throat_ring, "insulation": insulation, "links": links}
+COUNT = {"links": 3}
+RHO_OF = {"insulation": 240e-9 + 8440e-9 * .05 / INS_T}   # slatted panel plus 0.05 mm foil
 
 
 def main():
@@ -186,12 +223,12 @@ def main():
     write_hole_table()
     for name, fn in PARTS.items():
         w = fn()
-        shape = w.combine().val() if len(w.vals()) > 1 else w.val()
+        shape = cq.Compound.makeCompound(w.vals()) if name in COUNT else w.combine().val() if len(w.vals()) > 1 else w.val()
         solids = shape.Solids()
         bb = shape.BoundingBox()
-        m = shape.Volume() * RHO
+        m = shape.Volume() * RHO_OF.get(name, RHO)
         total += m
-        good = len(solids) == 1 and shape.isValid() and shape.Volume() > 1
+        good = len(solids) == COUNT.get(name, 1) and shape.isValid() and shape.Volume() > 1
         ok &= good
         cq.exporters.export(cq.Workplane(obj=shape), str(HERE / f"abc_{name}.step"))
         built[name] = shape
@@ -203,8 +240,9 @@ def main():
             ok = False
             print(f"FAIL interference {a} / {b}: {v:.1f} mm3")
     cq.exporters.export(cq.Workplane(obj=cq.Compound.makeCompound(list(built.values()))), str(HERE / "abc_assembly.step"))
-    zc = sum(s.Volume() * s.Center().z for s in built.values()) / sum(s.Volume() for s in built.values())
-    print(f"metal total {total:.3f} kg (no blanket, fasteners, igniter, lines), centroid z {zc:.0f} mm")
+    w = {k: s.Volume() * RHO_OF.get(k, RHO) for k, s in built.items()}
+    zc = sum(w[k] * s.Center().z for k, s in built.items()) / sum(w.values())
+    print(f"total {total:.3f} kg (no fasteners, igniter, lines), centroid z {zc:.0f} mm")
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 
