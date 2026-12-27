@@ -13,7 +13,7 @@ Prices are list prices seen on the linked pages, before tax and shipping.
 | S5 pitot probe | Boom at least 1.7 body diameters long (330 mm on the 193 mm body of doc 41) with static ports, plus calibration | Quote | Doc 52; the $25 probe cannot do this |
 | S6 pressure sensors | TE 50 psi differential plus an absolute sensor such as [Honeywell HSCDAND015PASA3](https://www.digikey.com/en/products/detail/honeywell-sensing-and-productivity-solutions/HSCDAND015PASA3/3934658) | HSC $47.09 each at 100 off | Not stocked, 12-week lead time |
 | AB29 thermocouple amps | MAX31856, not MAX6675 | Quote | Doc 53 |
-| New: burn-through loop | Fine wire loop along the burner wrap, wired to open on a break | Quote | Doc 53 |
+| New: burn-through loop | 0.5 mm bare 1350 aluminium wire, about 7.8 m, on silica tape | Quote | Docs 48, 53; torch test first |
 | New: ground blower | At least 33 g/s into the ventilation inlet | Quote | Docs 48, 53; needed for every ground burn |
 | L3–L9 dolly parts | Hold | — | Conflicts with rule 3.1 |
 | L15 weak link and jettison | Remove jettison | — | Conflicts with rule 3.1 |

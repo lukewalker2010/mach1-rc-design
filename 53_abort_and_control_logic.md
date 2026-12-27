@@ -53,7 +53,17 @@ A hole in the burner can leave the flame lit, so the flame-loss trip cannot see 
 Doc 48 (pull request 7) suggests a thin wire loop along the burner wrap. `ab_step()`
 now ends the burn, and refuses to arm, unless it reads that loop as unbroken.
 Wire it so that a broken wire or loose plug reads as broken, and run the same loop
-through abort switch 2. The wire, its melting point and its routing are not chosen.
+through abort switch 2. Doc 48 section 4 specifies the candidate: 0.5 mm bare 1350
+aluminium, about 7.8 m and 1.1 Ω cold, with both ends near station 1750. Untested.
+
+- **It limits damage but does not protect the skin.** In the jet doc 48 assumes, the
+  wire melts in 0.13–0.49 s and the skin under it passes its limit in 0.15–0.29 s,
+  before the shut-off time below is added. Keep that time as short as possible.
+- **Inspect the liner and shell before every burn.** The loop does not replace this.
+- **If the loop is open after a ground burn or a stop without a blower,** inspect the
+  wrap before burning again. Heat soak alone can reach 830–900 K, close to the
+  wire's 923 K melting point.
+- Vibration may break the wire and end a burn for no reason. Check on the engine rig.
 
 ## Heat after shutdown
 
