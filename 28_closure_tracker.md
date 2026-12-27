@@ -165,3 +165,5 @@ checks remain separate from physical qualification.
 - **R07:** the integrated layout with that afterburner has a thin margin at M1.05 (47):
   650 N thrust against 533–664 N drag depending on wave cancellation. A 90 mm throat at
   1800 K and cold air widen it on paper; the stand test and CFD are needed.
+- **R05/R08:** tail shielding and growth joints are proposed with CAD in 48. Soak after shutdown, not the
+  burn, sets the airframe temperatures. Ground burns need a blower. Nothing is tested.

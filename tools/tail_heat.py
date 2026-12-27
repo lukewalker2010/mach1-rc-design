@@ -232,6 +232,48 @@ GROUND = [Phase("idle", 45, 800, 800, .30, .0, 8, HOT, HOT), Phase("full, unlit"
 STATIONS = ((1800, "burner"), (2300, "cone start"), (2414, "pivot"), (2550, "drogue and shoe"))
 
 
+def engine_skin(case, h_out, Tr, vent=0., shield=True, gap=.0055, r=.0875):
+    """Steady skin temperature beside the engine for an ASSUMED case
+    temperature; shield is one 0.05 mm bright foil in the gap."""
+    A = 2 * math.pi * (r + gap / 2) * gap
+    h = max(4., .03 / (2 * gap) * max(5., .023 * (vent / A * 2 * gap / 2.4e-5) ** .8 * .87))
+    res = 1 / .8 + 1 / .85 - 1 + ((2 / .3 - 1) if shield else 0)
+    lo, hi = 250., case
+    for _ in range(60):
+        T = (lo + hi) / 2
+        q = SIGMA * (case ** 4 - T ** 4) / res - (h_out + 5) * (T - Tr)
+        q += h * (Tr + 20 - T) if vent else .035 / gap * (case - T) / (2 if shield else 1)
+        lo, hi = (T, hi) if q > 0 else (lo, T)
+    return T
+
+
+def spindle_run_out(T_hub, limit=EPOXY_MAX, T_air=HOT, d=.010, k=20., h=25.):
+    """Length of 17-4PH spindle, mm, before it cools below limit (long fin)."""
+    if T_hub <= limit:
+        return 0.
+    return 1e3 * math.sqrt(k * d / (4 * h)) * math.log((T_hub - T_air) / (limit - T_air))
+
+
+def rod_growth(record, end=2400., dz=40., horn=25.):
+    """Rod growth minus skin growth between the flange and the pivot, as
+    (time, phase, hottest rod K, mm, degrees of tail) for each record."""
+    out = []
+    for t, name, T, air in record:
+        g = hot = 0.
+        for i, (a, x) in enumerate(zip(air, T)):
+            if STATION + G.diffuser_len + (i + .5) * dz < end:
+                R = rod(a, x[4], x[5])
+                hot = max(hot, R)
+                g += dz * ALPHA_TI * (R - x[5])
+        out.append((t, name, hot, g, math.degrees(g / horn)))
+    return out
+
+
+def clearance(aft=12., radial=.8, boss=6.):
+    """Smallest gap, mm, from hot insulation to the sunk pivot boss (41)."""
+    return min(INNER(STATION + z) - boss - (shell_r(z - aft) + radial + .1 + Shield().tail + Shield().foil) for z in range(774, 805, 2))
+
+
 def show(label, cells):
     print(f"\n{label}\n  station             liner  shell   face   skin    air   skin peak in")
     for x, n in STATIONS:
@@ -252,12 +294,22 @@ def main():
     show("ground run 20 s lit, no blower, then soak", simulate(GROUND + [SOAK], new))
     blow = [replace(p, vent=.033) for p in GROUND]
     show("ground run 20 s lit with 33 g/s blower, blower kept on 3 min", simulate(blow + [replace(SOAK, vent=.033, secs=180), SOAK], new))
+    show("worst insulation: conductivity x1.5 and dull foil, skin covered", simulate(SORTIE + [SOAK], Shield(k_scale=1.5, eps_foil=.8), covered=True))
+    show("flight only, skin covered", simulate(SORTIE, new, covered=True))
     gr = growth(rec)
     diff = max(gr, key=lambda r: r[2] - r[3])
     least = min(gr, key=lambda r: r[2] - r[3])
     print(f"\nGROWTH aft of the engine flange: liner {max(r[2] for r in gr):.1f} mm, shell {max(r[3] for r in gr):.1f} mm; "
           f"liner leads shell by {diff[2]-diff[3]:.1f} mm ({diff[1]}) and trails by {least[3]-least[2]:.1f} mm ({least[1]})")
-    print(f"insulation and foil {mass(new):.2f} kg, of which behind the cone {mass(new) - mass(replace(new, tail=0, foil=.05)):.2f} kg insulation")
+    rg = rod_growth(rec)
+    fl = max((r for r in rg if not r[1].startswith("soak")), key=lambda r: r[3])
+    so = max(rg, key=lambda r: r[3])
+    print(f"control rod: in flight {fl[2]:.0f} K, {fl[3]:.2f} mm, {fl[4]:.1f} deg ({fl[1]}); in soak {so[2]:.0f} K, {so[3]:.2f} mm")
+    print(f"insulation and foil {mass(new):.2f} kg; hot gap to the pivot boss {clearance():.1f} mm")
+    print("spindle length to fall below 394 K: " + ", ".join(f"{T} K hub {spindle_run_out(T):.0f} mm" for T in (412, 433, 466)))
+    print("skin beside the engine, K, against ASSUMED case temperature (bare / one foil):")
+    for n, x in (("lit", (360, 322, .033)), ("circuit", (130, 298, .008)), ("stopped", (10, 303, 0.))):
+        print(f"  {n:<8}" + "  ".join(f"{c} K: {engine_skin(c, *x, shield=False):.0f}/{engine_skin(c, *x):.0f}" for c in (500, 600, 700, 800)))
     return 0
 
 
