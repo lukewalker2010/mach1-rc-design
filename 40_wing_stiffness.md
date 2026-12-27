@@ -52,7 +52,7 @@ project's T300 laminate needs its own tests.
 
 ## Loads at the new mass
 
-At 20.2 kg the centreline moment is 81 N·m at 4g, 121 N·m at 6g and 181 N·m at 9g.
+At 21.1 kg the centreline moment is 84 N·m at 4g, 126 N·m at 6g and 190 N·m at 9g.
 The 150 N·m ultimate in INTERFACES §3 still covers the 6g ultimate case. It no longer
 covers "9g equivalent", so that wording should go.
 

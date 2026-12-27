@@ -10,7 +10,7 @@ in [25](25_readiness_review.md).
 - **R01–R05 need one layout change, not separate fixes.** The engine is 419 mm
   long, not 190 mm, and overlaps the wing box by 179 mm. Doc 39 proposes a
   layout whose 15 envelopes clear each other. It needs interface approval.
-- **Start mass is about 20.2 kg, not 13.6 kg**, with the current engine, reworked
+- **Start mass is about 21.1 kg, not 13.6 kg**, with the current engine, reworked
   afterburner, 3.5 L of fuel and onboard landing gear.
 - **New finding: the documented aircraft is unstable in yaw.** A 0.025 m²
   dorsal fin is proposed.

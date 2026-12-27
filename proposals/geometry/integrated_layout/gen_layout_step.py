@@ -104,7 +104,7 @@ def build():
     a = C["avionics_x"]
     p["avionics and battery bay"] = sector(a - 0.06, a + 0.06, ro + 0.001,
                                            lambda x: ro + 0.038, 75)
-    p["nose ballast"] = tube(102, 138, (il.duct_ro(C, 0.138) + 0.0003) * MM, 51.0)  # 1.44 kg at 17.6 g/cc
+    p["nose ballast"] = tube(102, 147, (il.duct_ro(C, 0.147) + 0.0003) * MM, 51.0)  # 1.83 kg at 17.6 g/cc
     z = il.box_z(C)
     h = 0.003
     p["wing spar box, straight through"] = cq.Workplane("XY").box(

@@ -46,7 +46,7 @@ def best_body(c):
     xs = np.linspace(0, L, 105)
     grid = L / 2 * (1 - np.cos(TH))
     lo = np.array([min_radius(c, x) for x in xs])
-    lo[0], lo[-1] = c["lip_d"] / 2 + 0.0008, il.AB["exit_od"] / 2 + 0.0032
+    lo[0], lo[-1] = c["lip_d"] / 2 + 0.0008, il.AB["exit_od"] / 2 + 0.0052
     lo = math.pi * lo ** 2
     st, fn = c["stab"], c["fin"]
     ext = np.array([
@@ -151,7 +151,7 @@ def main():
         show(f"length {v:.2f} m", length=v)
     for v in (.0154, .025, .038, .050):
         show(f"stabilator {v:.4f} m2", stab=v)
-    for v in (1.2, 1.6, 2.1):
+    for v in (1.5, 2.0, 2.5):
         show(f"afterburner hot section {v:.1f} kg", hot_kg=v)
 
 

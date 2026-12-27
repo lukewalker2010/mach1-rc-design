@@ -39,10 +39,11 @@ GAMMA, R_AIR = 1.4, 287.05
 ENGINE = dict(length=0.419, od=0.175, od_gl_gh=0.1786, mass=5.40, w_static=0.93)
 # Baseline unit (18 s3.4, 36) for comparison: 385 mm long, 100 mm rings, 0.83 kg.
 # Envelope agreed with the propulsion workstream (PR 3, docs 44-45): 125 mm
-# diffuser + 550 mm burner + 250 mm nozzle and closure; 130 mm clear inside the skin to the
-# burner exit; 96 mm outside at the nozzle; 88 mm lit throat; 2.7 kg in all.
-AB = dict(length=0.925, cone=0.250, clear_od=0.130, exit_od=0.096, throat=0.088,
-          hot_kg=2.10, cold_kg=0.60)
+# diffuser + 550 mm burner + 250 mm nozzle and closure; 127 mm over the blanket plus 3 mm
+# of ventilated space each side; 92 mm outside at the nozzle; fixed 88 mm throat;
+# hot section 2.5 kg from its CAD, pump and valves 0.6 kg placed forward.
+AB = dict(length=0.925, cone=0.250, clear_od=0.133, exit_od=0.092, throat=0.088,
+          hot_kg=2.50, cold_kg=0.60)
 PIPE_KG_M = 1.55  # 100 mm x 0.5 mm stainless pipe plus blanket, ASSUMED
 
 # --- Controlled planform, 18 s3.2 ---------------------------------------------
@@ -57,15 +58,15 @@ def candidate():
     """Selected layout. Replace values here; everything else follows."""
     return dict(
         name="integrated", length=2.60, pipe=0.0,
-        knots=[(0.000, 0.0418), (0.120, 0.0543), (0.240, 0.0625), (0.399, 0.0724), (0.568, 0.0814),
-               (0.748, 0.0885), (0.917, 0.0930), (1.106, 0.0969), (1.276, 0.0945),
-               (1.456, 0.0975), (1.685, 0.0942), (1.865, 0.0892), (2.045, 0.0827),
-               (2.198, 0.0760), (2.320, 0.0698), (2.430, 0.0564), (2.520, 0.0526),
+        knots=[(0.000, 0.0418), (0.120, 0.0542), (0.240, 0.0621), (0.399, 0.0718), (0.568, 0.0808),
+               (0.748, 0.0890), (0.917, 0.0937), (1.106, 0.0972), (1.276, 0.0945),
+               (1.456, 0.0974), (1.685, 0.0942), (1.865, 0.0897), (2.045, 0.0837),
+               (2.198, 0.0775), (2.320, 0.0714), (2.430, 0.0576), (2.520, 0.0529),
                (2.600, 0.0512)],
         lip_d=0.082, duct_d=0.088, face_d=0.115, duct_wall=0.0006,
         skin=0.0010, engine_gap=0.0055, joint_gap=0.010,
-        box_x=1.195, box_w=0.080, tank_len=0.404, tank_sector=0.55, fuel_kg=2.84,
-        avionics_x=0.75, ballast_x=0.12, ballast_kg=1.47, gear_kg=1.10, skid_kg=0.45,
+        box_x=1.195, box_w=0.080, tank_len=0.402, tank_sector=0.55, fuel_kg=2.84,
+        avionics_x=0.75, ballast_x=0.12, ballast_kg=1.83, gear_kg=1.10, skid_kg=0.45,
         stab_x=2.43, stab=dict(area=0.038, semi=0.188),
         fin_x=2.41, fin=dict(area=0.025, height=0.160))
 
@@ -341,10 +342,10 @@ def mass_rows(c):
         "misc": (0.30, s["box_front"], 0.05, 0.050),
         "ballast": (c["ballast_kg"], c["ballast_x"], 0.0, 0.0),
     }
-    rows["afterburner hot section"] = (AB["hot_kg"], s["ab_front"] + 0.5 * AB["length"], 0.30, 0.030)
+    rows["afterburner hot section"] = (AB["hot_kg"], s["ab_front"] + 0.475 * AB["length"], 0.30, 0.030)
     rows["afterburner pump, valves, igniter"] = (AB["cold_kg"], s["tank_front"] - 0.05, 0.10, 0.020)
     rows["jet pipe"] = (PIPE_KG_M * c["pipe"], s["ab_front"] - c["pipe"] / 2, 0.05, 0.010)
-    rows["aft metal skin increment"] = (0.20, s["ab_front"] + 0.25, 0.10, 0.010)  # ASSUMED
+    rows["aft metal skin increment"] = (0.30, s["ab_front"] + 0.42, 0.10, 0.010)  # 0.5 mm Ti for CFRP, ASSUMED
     return {k: v for k, v in rows.items() if v[0] > 0}
 
 

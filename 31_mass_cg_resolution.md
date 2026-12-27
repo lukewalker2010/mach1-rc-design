@@ -1,5 +1,8 @@
 # R05 mass, CG and mission feasibility
 
+> **2026-12-27:** the mass table studied here is superseded as a planning basis by
+> the proposed layout in [39](39_integrated_layout.md): about 21.1 kg, CG near 1259 mm.
+
 **2026-09-16 · baseline `9db2fd0` · analysis reviewed, R05 OPEN.**
 Sources: actual 18 §3.4 rows, 18 §1's 25 kg maximum, I-06 tank range,
 0.975 ±**0.020 m** CG contract. Tool: `tools/mass_mission.py`.

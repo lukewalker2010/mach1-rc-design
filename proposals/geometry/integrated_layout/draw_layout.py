@@ -53,7 +53,7 @@ top = [1000 * (BODY.radius(x) - C["skin"] - .005) for x in (S["tank_front"], S["
 a.add_patch(Polygon([(1000 * S["tank_front"], ro + 5), (1000 * S["tank_aft"], ro + 5), (1000 * S["tank_aft"], top[1]), (1000 * S["tank_front"], top[0])], fc=FILL["tank"], ec=INK, lw=.8))
 box(a, 690, 810, ro + 1, ro + 38, FILL["avionics"])
 for s in (1, -1):
-    box(a, 102, 138, s * 43, s * 51, FILL["ballast"])
+    box(a, 102, 147, s * 43, s * 51, FILL["ballast"])
 box(a, 1155, 1235, 1000 * il.box_z(C) - 3, 1000 * il.box_z(C) + 3, "#17457f")
 for x in (890, 980):
     box(a, x, x + 80, -ro - 31, -ro - 1, FILL["wheel"])
@@ -61,7 +61,7 @@ a.add_patch(Polygon(tail(C["fin"]["area"], C["fin"]["height"], C["fin_x"], BODY.
 for x, lab, dy in ((1000 * G["full_cg"], "CG full", -150), (1000 * G["empty_cg"], "CG empty", -190), (1000 * NP, "Neutral point (Mach 0.9)", -150)):
     a.plot([x, x], [-100, dy + 14], color=INK, lw=1)
     a.text(x + (8 if "full" not in lab else -8), dy, f"{lab} {x:.0f}", ha="left" if "full" not in lab else "right", fontsize=9, color=INK)
-for x, z, t, tx, tz in ((120, 47, "Ballast 1.5 kg", 60, 150), (750, 70, "Avionics, batteries", 640, 150), (1000, 70, "Fuel 3.5 L", 1000, 150),
+for x, z, t, tx, tz in ((120, 47, "Ballast 1.8 kg", 60, 150), (750, 70, "Avionics, batteries", 640, 150), (1000, 70, "Fuel 3.5 L", 1000, 150),
                         (1455, 60, "Engine 419 mm", 1455, 150), (2050, 45, "Afterburner envelope 925 mm", 2000, 150), (930, -60, "Wheels, stowed", 780, -150), (300, -20, "Intake duct 88 mm", 330, -150)):
     a.annotate(t, (x, z), (tx, tz), ha="center", fontsize=9, color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=.8))
 a.set_ylim(-205, 250); a.set_title("Side view", loc="left", fontsize=11, color=INK)
