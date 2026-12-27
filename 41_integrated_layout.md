@@ -14,17 +14,21 @@ layout that does fit was found. It keeps the 2.60 m length, the wing planform an
 the engine. It changes the body shape, intake, tank, tail and most stations, moves the
 CG target from 975 mm to 1215 mm, and starts at about **23.1 kg, not 13.6 kg**.
 
-Drag at Mach 1.05 is about **524 N**, or 500 to 560 N depending on how well wing and body
-waves cancel. The method itself adds more uncertainty than that (see Drag). That is above the 430 N contract. **The margin over thrust is thin and
-not proven.** The propulsion work (doc 47, PR 6) uses a harsher drag model and is the place
-to read the margin. For this layout it finds 585 N of drag (533 to 664) against 650 N of thrust.
-With its inputs varied, 37% of cases reach Mach 1.05 with the 88 mm throat at 1700 K, and 64%
-with a 90 mm throat at 1800 K, which is a stand-test target. Air 15 K colder raises that to 91%.
-The shares fall further if the wave-drag sum keeps more terms.
+**At Mach 1.05 the propulsion work estimates 650 N of thrust. The better drag estimate, an airflow
+simulation, is 510 N (455 to 589).** An older area-rule estimate is 585 N (533 to 664). Neither
+drag nor thrust has been measured. Both drags are above the 430 N contract.
 
-**An airflow simulation is more favourable** (doc 49, PR 8): about 510 N, range 455 to 590 N by judgement. The
-shares above were worked out before it. It also found that the wing and body waves do not cancel
-at all. The body simply makes less wave drag than the area rule says.
+| Share of varied cases that reach Mach 1.05 | Simulated drag | Area-rule drag |
+|---|---|---|
+| 88 mm throat, burner at 1700 K | **94%** | 37% |
+| Same, air 15 K warmer | 52% | 4% |
+| 90 mm throat, 1800 K, a stand-test target | 99% | 64% |
+| Same, air 15 K colder | over 99% | 91% |
+
+The shares come from doc 47 (PR 6) and the simulation from doc 49 (PR 8). They assume the burner works
+at the stated temperature, and they rank options rather than predict success. The two
+drag columns differ this much because the margin is small against the uncertainty.
+This document's own area-rule figure is 524 N. It is used to compare shapes, not to judge the margin.
 
 ## Why the present layout cannot close
 
@@ -244,7 +248,7 @@ and nose gear are not modelled, and the set in doc 51 is rated to 17 kg.
    off. Whether 419 mm includes that cone is unknown.
 4. **The drogue bay is 28 × 30 × 246 mm and sits on hot skin.** That is a firm pack for an
    assumed 0.11 kg of canopy and riser. Try packing it, and measure the bay temperature.
-5. **Thrust margin is thin** (doc 47). The drogue housing costs 9 N. It stays: doc 51
+5. **Thrust margin rests on an unmeasured drag and an untested burner** (docs 47 and 49). The drogue housing costs 9 N. It stays: doc 51
    accepts a record flight without it only after skid friction of 0.25 or more and the stall
    speed are measured, and removal is Luke's decision.
 6. **Heat at the tail** is worked out in doc 48 (PR 7), by estimate and not by test. A 3 mm wrap now
