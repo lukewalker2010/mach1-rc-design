@@ -2,7 +2,7 @@
 
 **2026-12-27 · ESTIMATE, not test data. No controlled value is changed. R07 stays open.**
 Tool: `tools/integrated_performance.py`. It flies the airframe layout of doc 41 (PR 4, commit
-a57f6ab, 22.41 kg start mass, 80 mm lip) with the 110 mm fixed-throat afterburner (46).
+b530fde, 23.07 kg start mass, 80 mm lip) with the 110 mm fixed-throat afterburner (46).
 
 ## 1. Result
 
@@ -130,22 +130,23 @@ Site at 1500 m, burner at 1700 K, lit at Mach 0.6, 7 s held at Mach 1.05.
 | Phase | Time s | Fuel kg |
 |---|---|---|
 | Start and checks | 45 | 0.18 |
-| Take-off run, 195 m, lift-off at 63 m/s | 6 | 0.08 |
+| Take-off run, 210 m, lift-off at 64 m/s | 6 | 0.08 |
 | Climb to 3048 m at Mach 0.5, unlit | 21 | 0.27 |
 | Position and turn | 40 | 0.31 |
-| Accelerate and hold, 7.7 km of track, burner lit 19 s | 29 | 0.99 |
+| Accelerate and hold, 7.8 km of track, burner lit 20 s | 30 | 1.01 |
 | Decelerate and return | 45 | 0.35 |
 | Circuit and approach | 60 | 0.32 |
 | One go-around | 60 | 0.35 |
-| **Total** | | **2.83 kg, 3.50 L** |
+| **Total** | | **2.86 kg, 3.53 L** |
 
 - **The 3.0 kg fill covers this with one go-around.** With 1800 K and the 90 mm throat the total is
-  2.96 kg, so almost nothing is left. On a day 15 K warmer it is 3.4 kg and does not fit.
+  2.99 kg, so nothing is left for fuel the tank cannot deliver. Before that option is flown, find room for about
+  0.15 kg more fuel. On a day 15 K warmer it needs 3.5 kg and does not fit.
 - The run assumes a lift coefficient of 0.9, rolling friction of 0.03 (the layout has no wheels, so this
   is the launch cradle) and about 300 N of unlit thrust, which needs stand step 3 of 46. It allows
-  nothing for rotation, wind, slope or a rejected take-off. With the 90 mm throat the run is 210 m.
+  nothing for rotation, wind, slope or a rejected take-off. With the 90 mm throat the run is 224 m.
   Doc 51 plans on 150–185 m, with different friction and thrust. Use the longer figure until the stand test.
-- The dash covers 7.7 km. Whether the pilot can keep the aircraft in sight is a rules and safety
+- The dash covers 7.8 km. Whether the pilot can keep the aircraft in sight is a rules and safety
   question outside this document.
 
 ## 6. Limits
