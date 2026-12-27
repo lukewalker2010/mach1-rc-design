@@ -38,9 +38,9 @@ in [25](25_readiness_review.md).
   existing cooling schedule and CAD do not carry over. No finding is closed.
 - **R07/R08:** a 110 mm fixed-throat candidate with validated CAD and a stand plan is in 46.
   Ram-air film cooling is ruled out: ram pressure is below duct pressure.
-- **R07:** the integrated layout with that afterburner has too little margin at M1.05 (47):
-  658 N thrust against 552–696 N drag depending on wave cancellation. A longer nozzle
-  closure, 90 mm throat, 1800 K and cold air restore it on paper; CFD is needed.
+- **R07:** the integrated layout with that afterburner has a thin margin at M1.05 (47):
+  658 N thrust against 533–664 N drag depending on wave cancellation. A 90 mm throat at
+  1800 K and cold air widen it on paper; the stand test and CFD are needed.
 
 ## Status semantics
 - **ASSIGNED:** a worker owns implementation; no result accepted yet.

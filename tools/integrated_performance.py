@@ -61,12 +61,19 @@ def load(case="layout", throat=.088, path=SNAPSHOT):
     r_max = max(c["radius_m"])
     sh = ar.sears_haack(L, r_max)
     alone = ar.wave_drag_area(lambda x: math.pi * law(x)**2, L) / sh
-    af = fp.Airframe(length=L, radius=r_max, tail_radius=c["radius_m"][-1], nozzle_d=throat, inlet_d=.082,
+    af = fp.Airframe(length=L, radius=r_max, tail_radius=c["radius_m"][-1], nozzle_d=throat,
                      scoop_flow=.033, law=law, wave_shape=alone + LIP,
-                     **{k: c[k] for k in ("wing_s", "wing_s_exposed", "wing_mac", "wing_span", "tail_s", "tail_mac", "mass")})
+                     **{k: c[k] for k in ("wing_s", "wing_s_exposed", "wing_mac", "wing_span", "tail_s", "tail_mac", "mass", "inlet_d")})
     return Layout(af, alone, ar.wave_drag_area(fair, L) / sh,
                   ar.wave_drag_area(lambda x: math.pi * law(x)**2 + wing(x) + fair(x), L) / sh,
                   c["fairing_wet_m2"], c["drogue_base_m2"])
+
+
+def lip_mach(e, lip_d, flow=1.0, alt=0.0, dT=0.0):
+    """Mach number at the lip in static running, ahead of any lip loss."""
+    s = e.core(.01, alt, dT)
+    T, p, _, _ = fp.atmos(alt, dT)
+    return fp.subsonic_mach(flow * s["mair"] * math.sqrt(fp.R * T) / (math.pi / 4 * lip_d**2 * p), 1.4)
 
 
 def limited_lit(e, M, alt, T7, dT=0.0, throat=.088):
@@ -216,18 +223,22 @@ def main(argv=None):
         print(f"  {lab:<18} share closing {m['p']:.2f}, worst spare P10/50/90 " + "/".join(f"{x:+.0f}" for x in m["excess"])
               + ", thrust P50 {:.0f}, drag P50 {:.0f}".format(m["thrust"][1], m["drag"][1]))
     print("  Airframe trades, each re-optimised (M1.05 spare; median worst-point spare; share closing; sortie):")
-    for name in ("search_base", "wing_018", "closure_300"):
+    for name in ("search_base", "wing_018", "closure_250"):
         v = load(name)
         q, r = monte_carlo(v, n), sortie(e, v)
         print(f"    {name:<12} {excess(e, v, d, 1.05)[0]:+.0f} N, {q['excess'][1]:+.0f} N, {q['p']:.2f}, run {r[1]['distance']:.0f} m, "
               f"lift-off {r[1]['speed']:.0f} m/s, fuel {r[-1]['total']:.2f} kg, start {v.af.mass} kg")
     print("  Hotter burner behind a 90 mm throat, 1800 K:")
-    for lab, name, dT in (("layout", "layout", 0), ("closure 300 mm", "closure_300", 0), ("closure 300 mm, 15 K cold", "closure_300", -15)):
-        v = load(name, .090)
+    v = load(throat=.090)
+    for lab, dT in (("standard day", 0), ("15 K warm", 15), ("15 K cold", -15)):
         x, t, _ = excess(e, v, d, 1.05, T7=1800, dT=dT)
         q, r = monte_carlo(v, n, 1800, dT), sortie(e, v, T7=1800, dT=dT)
-        print(f"    {lab:<26} thrust {t['net']:.0f}, spare {x:+.0f} N, median worst {q['excess'][1]:+.0f} N, closing {q['p']:.2f}, "
-              f"run {r[1]['distance']:.0f} m, fuel {r[-1]['total']:.2f} kg")
+        print(f"    {lab:<13} thrust {t['net']:.0f}, spare {x:+.0f} N, worst P10/50/90 " + "/".join(f"{y:+.0f}" for y in q["excess"])
+              + f", closing {q['p']:.2f}, run {r[1]['distance']:.0f} m, fuel {r[-1]['total']:.2f} kg")
+    for lip in (.076, .078, .080, .082, .084):
+        w = replace(lay, af=replace(af, inlet_d=lip))
+        print(f"  lip {1e3*lip:.0f} mm: spare at M1.05 {excess(e, w, d, 1.05)[0]:+.0f} N, lip Mach static {lip_mach(e, lip):.2f}, "
+              f"with 5% more air {lip_mach(e, lip, 1.05):.2f}")
     for fl in (1.0, 1.05, 1.15):
         for li in (.5, .6):
             r = sortie(e, lay, flow_limit=fl, light=li)
