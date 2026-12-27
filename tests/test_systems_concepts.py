@@ -44,14 +44,14 @@ class LandingTests(unittest.TestCase):
 
     def test_tail_first_slap_limits(self):
         flat = ll.tail_first_slap(1.0, 0, 0)
-        d = 2.53 - 1.276
+        d = 2.53 - 1.233
         self.assertAlmostEqual(flat["nose_m_s"], 2.53 * d / (2.6**2 / 12 + d * d))
         self.assertGreater(ll.tail_first_slap(1.0, 10, 0)["nose_m_s"], flat["nose_m_s"])
 
 
     def test_front_skid_energy_balance(self):
         still = ll.front_skid_loads(19, 0, efficiency=1)["shoe_n"]
-        self.assertAlmostEqual(still, 19 * ll.G * (2.53 - 1.276) / (2.53 - 1.11))
+        self.assertAlmostEqual(still, 19 * ll.G * (2.53 - 1.233) / (2.53 - 1.065))
         self.assertAlmostEqual(ll.pitchover_mu(1.0, 1.2, 0.2), 1.0)
         self.assertGreater(ll.front_skid_loads(19, 2)["shoe_n"], still)
 

@@ -76,8 +76,8 @@ def nose_slap_speed(sink_m_s, contact_offset_m, length_m=2.6, nose_arm_m=1.0):
     return omega * (contact_offset_m + nose_arm_m)
 
 
-def tail_first_slap(sink_m_s, pitch_deg, lift_fraction, cg_m=1.276, tail_m=2.53,
-                    front_m=1.11, length_m=2.6):
+def tail_first_slap(sink_m_s, pitch_deg, lift_fraction, cg_m=1.233, tail_m=2.53,
+                    front_m=1.065, length_m=2.6):
     """Vertical speeds of the front pad and nose when a tail-first landing
     pitches flat about the tail contact. Uniform-rod inertia about the CG, no
     bounce or aerodynamic damping, constant residual lift at the CG."""
@@ -91,8 +91,8 @@ def tail_first_slap(sink_m_s, pitch_deg, lift_fraction, cg_m=1.276, tail_m=2.53,
 
 
 def front_skid_loads(mass_kg, front_pad_m_s, travel_m=0.10, efficiency=0.6, arm_m=0.23,
-                     swing_deg=26.0, damper_arm_m=0.04, cg_m=1.276, tail_m=2.53,
-                     front_m=1.11, length_m=2.6):
+                     swing_deg=26.0, damper_arm_m=0.04, cg_m=1.233, tail_m=2.53,
+                     front_m=1.065, length_m=2.6):
     """Shoe force to stop the slap-down in `travel_m`, with full weight share.
     efficiency = mean/peak damper force (assumed). Rigid airframe, no side load."""
     if min(mass_kg, travel_m, arm_m, damper_arm_m) <= 0 or front_pad_m_s < 0 or not 0 < efficiency <= 1:
@@ -120,11 +120,11 @@ def exposed_wheel_drag(q_pa, dia_m=0.08, width_m=0.025, count=3, cd=1.0):
 def main():
     rho = isa_density(FIELD_ALT_M)
     print(f"Field density {rho:.3f} kg/m3 at {FIELD_ALT_M:.0f} m; S=0.14 m2")
-    for mass in (13.6, 17.0, 19.2, 21.7):
+    for mass in (13.6, 17.0, 19.45, 22.15):
         for clmax in (0.8, 1.0, 1.2):
             s = speeds(mass, clmax)
             v = s["touchdown"]
-            print(f"m={mass:4.1f} CLmax={clmax:.1f} Vs={s['stall']:.1f} LOF={s['liftoff']:.1f} "
+            print(f"m={mass:5.2f} CLmax={clmax:.1f} Vs={s['stall']:.1f} LOF={s['liftoff']:.1f} "
                   f"app={s['approach']:.1f} TD={v:.1f} m/s KE={kinetic_energy(mass, v)/1e3:.1f} kJ "
                   f"roll@300N={takeoff_roll(mass, s['liftoff'], 300):.0f} m "
                   f"stop mu.3={stop_distance(mass, v, .3, rho):.0f} "
@@ -150,12 +150,12 @@ def main():
                   f"front pad {r['front_pad_m_s']:.2f} m/s, nose {r['nose_m_s']:.2f} m/s")
 
     for v in (tail_first_slap(1.0, 10, k)["front_pad_m_s"] for k in (0.5, 0.0)):
-        f = front_skid_loads(19.2, v)
+        f = front_skid_loads(19.45, v)
         print(f"Front skid at {v:.2f} m/s: shoe {f['shoe_n']:.0f} N, arm {f['arm_moment_nm']:.0f} N m, "
               f"damper {f['damper_n']/1e3:.1f} kN on a 40 mm lever")
 
     for name, h in (("extended", 0.20), ("closed", 0.10)):
-        print(f"Skid {name}: tips forward above friction {pitchover_mu(1.11, 1.242, h):.2f} "
+        print(f"Skid {name}: tips forward above friction {pitchover_mu(1.065, 1.196, h):.2f} "
               f"(full, assumed CG height {h:.2f} m)")
 
 
