@@ -17,9 +17,10 @@ CG target from 975 mm to 1215 mm, and starts at about **22.4 kg, not 13.6 kg**.
 Drag at Mach 1.05 is about **524 N**, or 500 to 560 N depending on how well wing and body
 waves cancel. The method itself adds more uncertainty than that (see Drag). That is above the 430 N contract. **The margin over thrust is thin and
 not proven.** The propulsion work (doc 47, PR 6) uses a harsher drag model and is the place
-to read the margin. For this layout it finds 585 N of drag (533 to 664) against 658 N of thrust.
-With its inputs varied, 45% of cases reach Mach 1.05 with the 88 mm throat at 1700 K, and 72%
-with a 90 mm throat at 1800 K, which is a stand-test target. A cold day raises that to 94%.
+to read the margin. For this layout it finds 585 N of drag (533 to 664) against 650 N of thrust.
+With its inputs varied, 37% of cases reach Mach 1.05 with the 88 mm throat at 1700 K, and 64%
+with a 90 mm throat at 1800 K, which is a stand-test target. Air 15 K colder raises that to 91%.
+The shares fall further if the wave-drag sum keeps more terms.
 
 ## Why the present layout cannot close
 
