@@ -76,6 +76,20 @@ def nose_slap_speed(sink_m_s, contact_offset_m, length_m=2.6, nose_arm_m=1.0):
     return omega * (contact_offset_m + nose_arm_m)
 
 
+def tail_first_slap(sink_m_s, pitch_deg, lift_fraction, cg_m=1.276, tail_m=2.53,
+                    front_m=0.975, length_m=2.6):
+    """Vertical speeds of the front pad and nose when a tail-first landing
+    pitches flat about the tail contact. Uniform-rod inertia about the CG, no
+    bounce or aerodynamic damping, constant residual lift at the CG."""
+    if sink_m_s < 0 or pitch_deg < 0 or not 0 <= lift_fraction <= 1:
+        raise ValueError("invalid touchdown state")
+    d = tail_m - cg_m
+    i = length_m**2 / 12 + d**2
+    omega = math.sqrt((sink_m_s * d / i)**2
+                      + 2 * G * (1 - lift_fraction) * d * math.sin(math.radians(pitch_deg)) / i)
+    return {"front_pad_m_s": omega * (tail_m - front_m), "nose_m_s": omega * tail_m}
+
+
 def exposed_wheel_drag(q_pa, dia_m=0.08, width_m=0.025, count=3, cd=1.0):
     return q_pa * cd * dia_m * width_m * count
 
@@ -83,7 +97,7 @@ def exposed_wheel_drag(q_pa, dia_m=0.08, width_m=0.025, count=3, cd=1.0):
 def main():
     rho = isa_density(FIELD_ALT_M)
     print(f"Field density {rho:.3f} kg/m3 at {FIELD_ALT_M:.0f} m; S=0.14 m2")
-    for mass in (13.6, 17.0, 18.6, 21.1):
+    for mass in (13.6, 17.0, 19.0, 21.5):
         for clmax in (0.8, 1.0, 1.2):
             s = speeds(mass, clmax)
             v = s["touchdown"]
@@ -105,6 +119,12 @@ def main():
     print(f"I-09 dolly points 0.60/0.90 m, CG 0.975-1.046 m: margin "
           f"{1e3*support_check((0.9748, 1.0458), (0.60, 0.90)):.0f} mm")
     print(f"I-10 skid centre 2.025 m, 1 m/s sink: nose speed {nose_slap_speed(1, 2.025-1.046):.2f} m/s")
+
+    for sink in (0.5, 1.0):
+        for lift in (0.0, 0.5):
+            r = tail_first_slap(sink, 10, lift)
+            print(f"Tail-first from 10 deg, sink {sink} m/s, residual lift {lift:.0%}: "
+                  f"front pad {r['front_pad_m_s']:.2f} m/s, nose {r['nose_m_s']:.2f} m/s")
 
 
 if __name__ == "__main__":

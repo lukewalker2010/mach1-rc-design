@@ -42,6 +42,13 @@ class LandingTests(unittest.TestCase):
         self.assertAlmostEqual(ll.support_check((1.0, 1.1), (0.5, 1.4)), 0.3)
 
 
+    def test_tail_first_slap_limits(self):
+        flat = ll.tail_first_slap(1.0, 0, 0)
+        d = 2.53 - 1.276
+        self.assertAlmostEqual(flat["nose_m_s"], 2.53 * d / (2.6**2 / 12 + d * d))
+        self.assertGreater(ll.tail_first_slap(1.0, 10, 0)["nose_m_s"], flat["nose_m_s"])
+
+
 class MachBudgetTests(unittest.TestCase):
     ERR = dict(static_err=259.0, impact_err=862.0, position_frac=0.01)
 

@@ -11,7 +11,7 @@ START_W = 300.0                # JetCat PRO manual peak start-up power
 RUN_W = 150.0                  # ASSUMED; no published P550 figure found
 START_S, FLIGHT_S, GROUND_S = 60.0, 300.0, 120.0   # ASSUMED durations
 AB_A_12V, AB_S = 10.0, 40.0   # reservation until a pump is qualified; 23 §5 had 2.3 A
-FC_AVG_W = 0.5 * 7.4 + 5 * 1.7 / 0.90   # 23 §5 servos + logic
+FC_AVG_W = 1.5 * 7.4 + 5 * 1.7 / 0.90   # ASSUMED 0.5 A average x 3 tail servos; logic 23 §5
 USABLE = 0.80
 
 

@@ -87,7 +87,7 @@ The autopilot's level-hold behaviour is not designed yet.
   shown to work at **1.5 times the longest distance in the flight plan**, with
   the airframe at its worst antenna angle. The 1.5 factor is our choice.
 - Keep the dash centred on the pilot, which halves the longest distance.
-- Reserve a servo and channel for a rudder. None is specified today.
+- Doc 41 places three tail servos, one of them for the rudder. It needs a channel.
 
 ## Tests needed to close
 

@@ -40,19 +40,19 @@ propulsion work's estimate of unlit static thrust with a fixed 88 mm throat.
 |---|---|---|---|---|---|---|
 | 13.6 kg, old budget | 1.0 | 49 m/s | 16.2 kJ | 454 m | 172 m | 509 m |
 | 17.0 kg | 1.0 | 55 m/s | 25.3 kJ | 560 m | 209 m | 647 m |
-| **18.6 kg, landing** | 0.8 | 64 m/s | 37.9 kJ | 756 m | 249 m | 886 m |
-| **18.6 kg, landing** | 1.0 | 57 m/s | 30.3 kJ | 611 m | 226 m | 715 m |
-| **21.1 kg, take-off** | 0.8 | 68 m/s | 48.7 kJ | 853 m | 278 m | 1021 m |
-| **21.1 kg, take-off** | 1.0 | 61 m/s | 39.0 kJ | 689 m | 252 m | 823 m |
+| **19.0 kg, landing** | 0.8 | 65 m/s | 39.5 kJ | 771 m | 254 m | 907 m |
+| **19.0 kg, landing** | 1.0 | 58 m/s | 31.6 kJ | 623 m | 230 m | 732 m |
+| **21.5 kg, take-off** | 0.8 | 69 m/s | 50.6 kJ | 868 m | 283 m | 1043 m |
+| **21.5 kg, take-off** | 1.0 | 61 m/s | 40.5 kJ | 701 m | 257 m | 841 m |
 
-The bold masses are the airframe candidate in doc 39 of pull request 4: 21.1 kg at
-the start, 18.25 kg dry, plus about 0.3 kg of landing fuel.
+The bold masses are the airframe candidate in doc 41 (pull request 4) without
+wheels: 21.5 kg at the start, 18.66 kg dry, plus about 0.3 kg of landing fuel.
 
 **Plan on a 1500 m straight surface.** That covers an abort at full mass with the
-drogue failed. The take-off run itself is about 135–170 m. This replaces the
+drogue failed. The take-off run itself is about 140–175 m. This replaces the
 60 m stop and "roll + 150 m" abort limits in 18.
 
-A larger wing is not essential but lowers the risk. At 18.6 kg, 0.17 m² cuts
+A larger wing is not essential but lowers the risk. At 19 kg, 0.17 m² cuts
 touchdown by about 6 m/s and 0.20 m² by about 10 m/s, at a drag cost the
 airframe work must judge. Each kilogram saved also helps.
 
@@ -62,7 +62,7 @@ airframe work must judge. Each kilogram saved also helps.
 |---|---|---|
 | A. Dolly released in flight | Conflicts with 3.1 | Reject |
 | B. Ground cradle plus two belly skids | Unclear until Boom answers | **Preferred if Boom agrees.** Lightest, least drag |
-| C. Retractable wheels with brakes | Clearly allowed | **Fallback, reserve space now.** About 1.1 kg and $860 for the [Electron ER-40 set](https://www.turbines-rc.com/en/struts-sets-and-full-sets/2731-electron-er-40evo-tricycle-full-set-with-brakes-cc-viper-jet-225m-controller.html), rated to 17 kg, so **not enough for the 21.1 kg candidate**. No heavier set has been sourced |
+| C. Retractable wheels with brakes | Clearly allowed | **Fallback, reserve space now.** About 1.1 kg and $860 for the [Electron ER-40 set](https://www.turbines-rc.com/en/struts-sets-and-full-sets/2731-electron-er-40evo-tricycle-full-set-with-brakes-cc-viper-jet-225m-controller.html), rated to 17 kg, so **not enough for the 22.4 kg candidate with wheels**. No heavier set has been sourced |
 | D. Fixed exposed wheels | Allowed | Reject: about 320 N extra drag at Mach 1.05 |
 | E. Catapult or bungee | Not "own power" | Reject |
 
@@ -71,12 +71,38 @@ on a rear stop, and lift raises it straight out. The cradle brakes itself when
 empty. Supports go ahead of and behind every CG state. Steering at low speed must
 come from the aircraft's own controls to respect "under its own control".
 
-For the doc 39 candidate (CG 1242–1275 mm) use a front pad near 975 mm and a
+For the doc 41 candidate (CG 1242–1276 mm) use a front pad near 975 mm and a
 rear pad near 1750 mm, which leaves over 260 mm of margin each side. The rear pad
 sits under the hot section, at about 510 °C shell temperature unlit. Plastic will
 not survive there: use a steel shoe on an insulated, metal-framed mount.
 
-Option C risks. An 80 mm wheel turns at about 11,700–13,000 rpm at lift-off at 13.6 kg, up to 16,200 at 21.1 kg. No
+### Unsolved: the tail lands first
+
+A lift coefficient of 1.0 needs about 10° nose up, but with 8 mm pads the tail
+touches at 3° (doc 41). The aircraft therefore lands on its tail and drops flat:
+
+| Sink speed | Lift kept while dropping | Front pad hits at | Nose moves at |
+|---|---|---|---|
+| 1.0 m/s | none | 2.4 m/s | 3.9 m/s |
+| 1.0 m/s | half | 1.8 m/s | 2.9 m/s |
+| 0.5 m/s | half | 1.6 m/s | 2.6 m/s |
+
+This treats the aircraft as a uniform rod with no bounce or damping. A gentle
+sink rate barely helps, because the drop from 10° supplies most of the speed.
+
+Holding the front pad to the 3 g landing limit needs roughly 55–95 mm of travel.
+Fixed 8 mm pads cannot give that. Proposed answer: **a front skid that extends for
+landing, with about 100 mm of damped travel**, plus the sacrificial tail shoe.
+Its mass, space and the tail-shoe load on the nozzle area are not worked out.
+Until they are, option B is not a proven landing method.
+
+The cradle must hold the aircraft at about **10° nose up**, since it cannot
+rotate on its pads. It then lifts out without rotating.
+
+The wing tips allow only about 5° of bank on the pads, so crosswind limits and
+wing-tip skids also need work.
+
+Option C risks. An 80 mm wheel turns at about 11,700–13,000 rpm at lift-off at 13.6 kg, up to 16,400 at 21.5 kg. No
 source gives a speed rating for these wheels, so spin-test them first. The main
 legs must sit behind the CG, where the present layout has no free volume.
 
@@ -90,7 +116,7 @@ legs must sit behind the CG, where the present layout has no free volume.
   ([Knacke values](https://nakka-rocketry.net/Appendix-K.htm)). The 1 kN limit is
   reached at 72 m/s at the field and 67 m/s at sea level.
 - A cross canopy (1.2) cuts the peak load about 30%. Test both.
-- At 18.6 kg touchdown may exceed 60 m/s, so the pilot waits for the speed to drop.
+- At 19 kg touchdown may exceed 60 m/s, so the pilot waits for the speed to drop.
 - Add a mechanical door lock the servo must withdraw, because an in-flight
   opening at high speed would destroy the tail. A weak link may stay as damage
   protection, but if it parts in flight the attempt is void.
@@ -106,5 +132,5 @@ legs must sit behind the CG, where the present layout has no free volume.
 
 ## Tests needed to close
 
-Low-speed polar with trim; cradle runs with a dummy mass; skid drag and wear on
+Low-speed polar with trim; drop and slap-down tests on a dummy airframe; cradle runs with a dummy mass; skid drag and wear on
 the real surface; drogue opening loads from a towed test; full abort runs.

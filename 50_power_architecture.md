@@ -46,6 +46,16 @@ and its limit at 6S voltage must be read from the maker's graph and tested hot.
 If the pump needs more, choose one that runs directly from 6S. The propulsion
 work now expects a pump other than the ZY-4S; none is selected.
 
+## Servo supply
+
+Doc 41 uses three KST X20-7512 tail servos. The
+[maker's sheet](https://cdn.shopify.com/s/files/1/0570/1766/3541/files/X20-7512_Technical_Specifcation.pdf)
+gives a stall current of 10.8 A at 7.4 V and 12.3 A at 8.4 V, so all three
+stalled draw **37 A**. Each flight pack and its feed must carry that alone:
+at 1.5 Ah, a genuine 25C or better. Feed the servos from a fused power bus, never
+through the receiver's connectors. Test that one jammed servo does not drop the
+receiver's voltage.
+
 ## Constraints from the JetCat PRO manual
 
 [Manual, dealer copy](https://chiefaircraft.com/pub/media/descriptions/pdf/JCPRO-Manual.pdf):
@@ -64,7 +74,7 @@ work now expects a pump other than the ZY-4S; none is selected.
 | Propulsion energy per flight | 29.0 Wh | 2 starts, 7 min running at an **assumed** 150 W, 40 s of 12 V at 10 A |
 | Minimum 6S capacity | 1.63 Ah | 80% usable |
 | Candidate | 1.8 Ah | [Gens Ace 6S 1800](https://www.gensace.de/gens-ace-1800mah-22-2v-45c-6s1p-lipo-battery-pack-2444.html), 108×34×42 mm; page gives both 270 g and 321 g |
-| Each 2S flight pack | 0.74 Ah minimum | 20 min alone on the 23 §5 average load |
+| Each 2S flight pack | 1.16 Ah minimum, 1.5 Ah candidate | 20 min alone; **assumes** 0.5 A average for each of three tail servos |
 
 Rule 3.6 allows recharging between flights. Swapping packs is not explicitly
 mentioned, so ask Boom or carry two charged packs only as a backup.
