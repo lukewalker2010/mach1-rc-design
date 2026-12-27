@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Thrust minus drag and sortie fuel for the integrated airframe layout (39)
+"""Thrust minus drag and sortie fuel for the integrated airframe layout (41)
 with the fixed-throat 110 mm afterburner candidate (46). Write-up: 47.
 
-The body table is a snapshot of proposals/geometry/integrated_layout/
-body_stations.csv from the airframe branch, so this runs before both merge.
+The shape is a snapshot of the airframe branch made by
+proposals/propulsion/snapshot_layout.py, so this runs before both merge.
 Stdlib only. Run: python3 tools/integrated_performance.py [--samples N]
 """
 import argparse
-import csv
+import json
 import math
 import random
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 if __package__:
@@ -20,79 +20,63 @@ else:
     import area_rule as ar
     import flight_performance as fp
 
-TABLE = Path(__file__).resolve().parents[1] / "proposals/propulsion/integrated_body_stations.csv"
-WING_X = 1.090
-RHO_FUEL = .81          # kg/L, as 18 and 39
-
-
-def load_law(path=TABLE):
-    """Monotone-smooth radius law: Catmull-Rom through the station table."""
-    with open(path) as f:
-        rows = [(float(r["x_mm"]) / 1e3, float(r["outer_radius_mm"]) / 1e3) for r in csv.DictReader(f)]
-    xs, rs = zip(*rows)
-
-    def r(x):
-        x = min(max(x, xs[0]), xs[-1])
-        lo, hi = 0, len(xs) - 1
-        while hi - lo > 1:
-            m = (lo + hi) // 2
-            lo, hi = (m, hi) if xs[m] <= x else (lo, m)
-        h = xs[hi] - xs[lo]
-        t = (x - xs[lo]) / h
-        d0 = (rs[hi] - rs[max(lo - 1, 0)]) / (xs[hi] - xs[max(lo - 1, 0)])
-        k = min(hi + 1, len(xs) - 1)
-        d1 = (rs[k] - rs[lo]) / (xs[k] - xs[lo])
-        return ((2*t**3 - 3*t*t + 1) * rs[lo] + (t**3 - 2*t*t + t) * h * d0
-                + (3*t*t - 2*t**3) * rs[hi] + (t**3 - t*t) * h * d1)
-    return r, xs[-1], max(rs), rs[-1]
-
-
-LAW, LENGTH, R_MAX, R_TAIL = load_law()
-SHAPE = ar.body_factor(LAW, LENGTH, R_MAX)
+SNAPSHOT = Path(__file__).resolve().parents[1] / "proposals/propulsion/layout_snapshot.json"
+RHO_FUEL = .81          # kg/L, as 18 and 41
 LIP = .24     # lip-slope allowance, x Sears-Haack: the same absolute amount as 44
 CANCEL = .60  # share of the area-rule cancellation assumed real; range .2-.95 (47 sec 2)
 
 
-def tail_section_area(x, tc=.05):
-    """Cross-section of the exposed stabilator (0.038 m2) and dorsal fin
-    (0.025 m2), biconvex, swept 45 deg. Panel shapes are read off layout 39."""
-    total = 0.0
-    for n, xle, span, c0, c1 in ((2, 2.30, .170, .150, .075), (1, 2.27, .190, .170, .090)):
-        dy = span / 40
-        for i in range(40):
-            y = (i + .5) * dy
-            c = c0 + (c1 - c0) * y / span
-            u = (x - xle - y) / c
-            if 0 < u < 1:
-                total += n * 4 * tc * c * u * (1 - u) * dy
-    return total
+def smooth_table(ys, step, length):
+    """Cubic Hermite through equally spaced values (last cell may be short)."""
+    xs = [min(i * step, length) for i in range(len(ys))]
+    n = len(xs) - 1
+    d = [(ys[min(i + 1, n)] - ys[max(i - 1, 0)]) / (xs[min(i + 1, n)] - xs[max(i - 1, 0)]) for i in range(n + 1)]
+
+    def f(x):
+        x = min(max(x, 0.0), length)
+        i = min(int(x / step), n - 1)
+        h = xs[i + 1] - xs[i]
+        t = (x - xs[i]) / h
+        return ((2*t**3 - 3*t*t + 1) * ys[i] + (t**3 - 2*t*t + t) * h * d[i]
+                + (3*t*t - 2*t**3) * ys[i + 1] + (t**3 - t*t) * h * d[i + 1])
+    return f
 
 
-def total_factor(law=LAW, tc=.04, tail_tc=.05):
-    """Area-rule wave drag of body, wing and tail together, x Sears-Haack."""
-    return ar.wave_drag_area(lambda x: math.pi * law(x)**2 + ar.wing_section_area(x, WING_X, tc=tc)
-                             + tail_section_area(x, tail_tc), LENGTH) / ar.sears_haack(LENGTH, R_MAX)
+@dataclass(frozen=True)
+class Layout:
+    """One airframe case. Wave factors are multiples of its Sears-Haack body."""
+    af: fp.Airframe
+    alone: float          # body only
+    fairings: float       # rod fairings, hubs, drogue housing, pads on their own
+    together: float       # body, wing, tail and fairings as one cross-section
+    fairing_wet: float    # m2
+    drogue_base: float    # m2
 
 
-TOGETHER = total_factor()
+def load(case="layout", throat=.088, path=SNAPSHOT):
+    raw = json.loads(Path(path).read_text())
+    c, step = raw["cases"][case], raw["step_m"]
+    L, law = c["length"], smooth_table(c["radius_m"], step, c["length"])
+    wing, fair = (smooth_table(c[k], step, L) for k in ("wing_tail_m2", "fairings_m2"))
+    r_max = max(c["radius_m"])
+    sh = ar.sears_haack(L, r_max)
+    alone = ar.wave_drag_area(lambda x: math.pi * law(x)**2, L) / sh
+    af = fp.Airframe(length=L, radius=r_max, tail_radius=c["radius_m"][-1], nozzle_d=throat, inlet_d=.082,
+                     scoop_flow=.033, law=law, wave_shape=alone + LIP,
+                     **{k: c[k] for k in ("wing_s", "wing_s_exposed", "wing_mac", "wing_span", "tail_s", "tail_mac", "mass")})
+    return Layout(af, alone, ar.wave_drag_area(fair, L) / sh,
+                  ar.wave_drag_area(lambda x: math.pi * law(x)**2 + wing(x) + fair(x), L) / sh,
+                  c["fairing_wet_m2"], c["drogue_base_m2"])
 
 
-def airframe(mass=21.1, **kw):
-    """Layout 39 with the area-rule factor of the bare body plus the lip."""
-    a = dict(length=LENGTH, radius=R_MAX, tail_radius=R_TAIL, nozzle_d=.088, inlet_d=.082,
-             tail_s=.063, tail_mac=.13, scoop_flow=.033, mass=mass, law=LAW, wave_shape=SHAPE + LIP)
-    a.update(kw)
-    return fp.Airframe(**a)
-
-
-def limited_lit(e, M, alt, T7, dT=0.0):
+def limited_lit(e, M, alt, T7, dT=0.0, throat=.088):
     """Lit state behind the fixed throat with fuel trimmed so turbine
     temperature stays at or below its normal full-rpm value."""
-    A = math.pi / 4 * (ab.G.throat_d / 1e3) ** 2
+    A = math.pi / 4 * throat ** 2
     bore = ab.G.bore / 1e3
     w = e.wet(M, alt, T7, bore, dT=dT)
     if w["A8"] <= A:
-        r = ab.match(e, M, alt, T7, dT=dT)
+        r = ab.match(e, M, alt, T7, throat * 1e3, dT=dT)
         return dict(net=r["net"], mair=r["mair"], fuel=r["fuel"] + r["ab_fuel"], T7=T7, limited=False)
     lo, hi = w["T5"] + 5, T7
     for _ in range(25):
@@ -102,41 +86,47 @@ def limited_lit(e, M, alt, T7, dT=0.0):
     return dict(net=w["net"], mair=w["mair"], fuel=w["fuel"] + w["ab_fuel"], T7=lo, limited=True)
 
 
-def drag(M, alt, af, d, mdot, dT=0.0, cancel=CANCEL, together=TOGETHER):
-    """44's drag sum with the wave part blended between two limits:
-    cancel 0 adds the wave drag of body, wing, tail and junctions; cancel 1
-    is the area rule on their combined cross-section, where bumps cancel."""
+def drag(M, alt, lay, d, mdot, dT=0.0, cancel=CANCEL):
+    """44's drag sum plus fairings, with the wave part blended between two
+    limits: cancel 0 adds the wave drag of body, wing, tail, fairings and
+    junctions; cancel 1 is the area rule on their combined cross-section."""
+    af = lay.af
     D = fp.drag(M, alt, af, d, mdot, dT)
-    combined = D["body_wave"] * (together + LIP) / af.wave_shape
-    parts = ("body_wave", "wing_wave", "tail_wave", "interference")
-    change = cancel * (combined - sum(D[k] for k in parts))
-    D["cancellation"] = change
-    D["total"] += change
+    T, _, rho, a = fp.atmos(alt, dT)
+    mu = 1.458e-6 * T ** 1.5 / (T + 110.4)
+    unit = D["body_wave"] / af.wave_shape
+    D["fairing_friction"] = D["q"] * lay.fairing_wet * d.cf_factor * fp.cf_turbulent(rho * M * a / mu, M)
+    D["fairing_wave"] = unit * lay.fairings
+    D["drogue_base"] = D["q"] * d.base_cp * lay.drogue_base
+    parts = ("body_wave", "wing_wave", "tail_wave", "interference", "fairing_wave")
+    D["cancellation"] = cancel * (unit * (lay.together + LIP) - sum(D[k] for k in parts))
+    D["total"] += sum(D[k] for k in ("fairing_friction", "fairing_wave", "drogue_base", "cancellation"))
     return D
 
 
-def excess(e, af, d, M, alt=3048., T7=1700., dT=0.0, cancel=CANCEL):
-    t = limited_lit(e, M, alt, T7, dT)
-    D = drag(M, alt, af, d, t["mair"], dT, cancel)
+def excess(e, lay, d, M, alt=3048., T7=1700., dT=0.0, cancel=CANCEL):
+    t = limited_lit(e, M, alt, T7, dT, lay.af.nozzle_d)
+    D = drag(M, alt, lay, d, t["mair"], dT, cancel)
     return t["net"] - D["total"], t, D
 
 
-def monte_carlo(af, n, T7=1700., dT=0.0, seed=1, gate=(.95, 1.0, 1.02, 1.05), cancel=None):
+def monte_carlo(lay, n, T7=1700., dT=0.0, seed=1, gate=(.95, 1.0, 1.02, 1.05), cancel=None):
     rng, X, T, D = random.Random(seed), [], [], []
     for _ in range(n):
         e, d, dT7 = fp.sample(rng, fp.P550)
         c = rng.triangular(.2, .95, CANCEL)
         c = c if cancel is None else cancel
-        r = [excess(e, af, d, M, T7=T7 + dT7, dT=dT, cancel=c) for M in gate]
+        r = [excess(e, lay, d, M, T7=T7 + dT7, dT=dT, cancel=c) for M in gate]
         X.append(min(x[0] for x in r)); T.append(r[-1][1]["net"]); D.append(r[-1][2]["total"])
     q = lambda v: [fp.pct(v, p) for p in (.1, .5, .9)]
     return dict(p=sum(x > 0 for x in X) / n, excess=q(X), thrust=q(T), drag=q(D))
 
 
-def sortie(e, af, d=fp.DragParams(), T7=1700., light=.60, hold_s=7., field=1500., dash=3048.,
+def sortie(e, lay, d=fp.DragParams(), T7=1700., light=.60, hold_s=7., field=1500., dash=3048.,
            dT=0.0, mu=.03, cl_to=.9, flow_limit=1.05, dt=.1, cancel=CANCEL):
     """Fixed-throat sortie from start-up to one go-around. Phase times other
     than climb, acceleration and take-off are planning assumptions (44)."""
+    af = lay.af
     idle, rows, tot = .18 * e.fuel0, [], 0.0
 
     def add(name, t, f, **k):
@@ -145,13 +135,13 @@ def sortie(e, af, d=fp.DragParams(), T7=1700., light=.60, hold_s=7., field=1500.
         rows.append(dict(phase=name, time=t, fuel=f, total=tot, **k))
 
     def unlit(M, h):
-        r = ab.match(e, max(M, .01), h, None, flow_limit=flow_limit, dT=dT)
-        return r, drag(max(M, .1), h, af, d, r["mair"], dT, cancel)["total"]
+        r = ab.match(e, max(M, .01), h, None, af.nozzle_d * 1e3, flow_limit=flow_limit, dT=dT)
+        return r, drag(max(M, .1), h, lay, d, r["mair"], dT, cancel)["total"]
     add("start, taxi, checks", 45, 45 * idle)
     _, _, rho, a = fp.atmos(field, dT)
     W = af.mass * 9.81
     vlo = 1.1 * math.sqrt(2 * W / (rho * af.wing_s * cl_to))
-    r = ab.match(e, .01, field, None, flow_limit=flow_limit, dT=dT)
+    r = ab.match(e, .01, field, None, af.nozzle_d * 1e3, flow_limit=flow_limit, dT=dT)
     v = x = t = f = 0.0
     while v < vlo:
         # thrust at rolling speed interpolated static to lift-off; CD0 S from M0.3
@@ -181,7 +171,7 @@ def sortie(e, af, d=fp.DragParams(), T7=1700., light=.60, hold_s=7., field=1500.
     while held < hold_s:
         lit = M >= light
         if lit:
-            ex, s, _ = excess(e, af, d, M, dash, T7, dT, cancel); burn = s["fuel"]
+            ex, s, _ = excess(e, lay, d, M, dash, T7, dT, cancel); burn = s["fuel"]
         else:
             r, D = unlit(M, dash); ex, burn = r["net"] - D, r["fuel"]
         if M < 1.05:
@@ -203,34 +193,44 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--samples", type=int, default=600)
     n = ap.parse_args(argv).samples
-    e, af, d = fp.Engine(), airframe(), fp.DragParams()
-    print("INTEGRATED LAYOUT 39 + FIXED-THROAT AFTERBURNER 46 - estimates (47)")
-    print(f"  body wetted {fp.body_wetted_area(af):.2f} m2; wave factor x Sears-Haack: body alone {SHAPE:.2f}, with wing and tail {TOGETHER:.2f}, plus lip {LIP}")
+    e, lay, d = fp.Engine(), load(), fp.DragParams()
+    af = lay.af
+    print("INTEGRATED LAYOUT 41 + FIXED-THROAT AFTERBURNER 46 - estimates (47)")
+    print(f"  start mass {af.mass} kg, body wetted {fp.body_wetted_area(af):.2f} m2; wave factor x Sears-Haack: "
+          f"body alone {lay.alone:.2f}, everything {lay.together:.2f}, plus lip {LIP}")
     print("  thrust, then drag and spare by share of area-rule cancellation")
     print("  Mach  thrust    none         60%          full")
     for M in (.6, .8, .9, .95, 1.0, 1.02, 1.05, 1.1):
-        row = [excess(e, af, d, M, cancel=c) for c in (0, CANCEL, 1)]
+        row = [excess(e, lay, d, M, cancel=c) for c in (0, CANCEL, 1)]
         t = row[0][1]
         print(f"  {M:.2f} {t['net']:6.0f}  " + "  ".join(f"{D['total']:5.0f} {x:+5.0f}" for x, _, D in row)
               + (f"   fuel trimmed, T7 {t['T7']:.0f} K" if t["limited"] else ""))
-    x0, t0, D = excess(e, af, d, 1.05)
+    x0, t0, D = excess(e, lay, d, 1.05)
     print("  M1.05 drag: " + ", ".join(f"{k} {v:.0f}" for k, v in D.items() if k not in ("q", "total")))
-    need = x0 - excess(e, af, d, 1.05, cancel=0)[0]
+    need = x0 - excess(e, lay, d, 1.05, cancel=0)[0]
     print(f"  thrust equals drag at M1.05 with cancellation {CANCEL - x0 / (need / CANCEL):.2f}")
     for lab, T7, dT, c in (("1700 K", 1700, 0, None), ("1600 K", 1600, 0, None), ("1500 K", 1500, 0, None),
                            ("1700 K, 15 K warm", 1700, 15, None), ("1700 K, 15 K cold", 1700, -15, None),
                            ("1700 K, none", 1700, 0, 0.), ("1700 K, full", 1700, 0, 1.)):
-        m = monte_carlo(af, n, T7, dT, cancel=c)
+        m = monte_carlo(lay, n, T7, dT, cancel=c)
         print(f"  {lab:<18} share closing {m['p']:.2f}, worst spare P10/50/90 " + "/".join(f"{x:+.0f}" for x in m["excess"])
               + ", thrust P50 {:.0f}, drag P50 {:.0f}".format(m["thrust"][1], m["drag"][1]))
-    print("  Levers at M1.05 (change in drag):")
-    ref, md = D["total"], t0["mair"]
-    thin = replace(af, wing_tc=.03, tail_tc=.03)
-    print(f"    3% thick wing and tail  {drag(1.05, 3048, thin, d, md, together=total_factor(tc=.03, tail_tc=.03))['total'] - ref:+.0f} N")
-    print(f"    78 mm lip               {drag(1.05, 3048, replace(af, inlet_d=.078), d, md)['total'] - ref:+.0f} N")
+    print("  Airframe trades, each re-optimised (M1.05 spare; median worst-point spare; share closing; sortie):")
+    for name in ("search_base", "wing_018", "closure_300"):
+        v = load(name)
+        q, r = monte_carlo(v, n), sortie(e, v)
+        print(f"    {name:<12} {excess(e, v, d, 1.05)[0]:+.0f} N, {q['excess'][1]:+.0f} N, {q['p']:.2f}, run {r[1]['distance']:.0f} m, "
+              f"lift-off {r[1]['speed']:.0f} m/s, fuel {r[-1]['total']:.2f} kg, start {v.af.mass} kg")
+    print("  Hotter burner behind a 90 mm throat, 1800 K:")
+    for lab, name, dT in (("layout", "layout", 0), ("closure 300 mm", "closure_300", 0), ("closure 300 mm, 15 K cold", "closure_300", -15)):
+        v = load(name, .090)
+        x, t, _ = excess(e, v, d, 1.05, T7=1800, dT=dT)
+        q, r = monte_carlo(v, n, 1800, dT), sortie(e, v, T7=1800, dT=dT)
+        print(f"    {lab:<26} thrust {t['net']:.0f}, spare {x:+.0f} N, median worst {q['excess'][1]:+.0f} N, closing {q['p']:.2f}, "
+              f"run {r[1]['distance']:.0f} m, fuel {r[-1]['total']:.2f} kg")
     for fl in (1.0, 1.05, 1.15):
         for li in (.5, .6):
-            r = sortie(e, af, flow_limit=fl, light=li)
+            r = sortie(e, lay, flow_limit=fl, light=li)
             if fl == 1.05 and li == .6:
                 for q in r:
                     print(f"    {q['phase']:<34} {q['time']:5.1f} s {q['fuel']:.3f} kg cum {q['total']:.3f}"
