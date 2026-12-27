@@ -29,16 +29,6 @@ in [25](25_readiness_review.md).
   geometry/packaging, structure, installed thrust, measurement hardware,
   recovery loads and manufacturing evidence.
 
-## 2026-12-27 progress (propulsion and performance)
-
-- **R07/R14:** a coupled cycle, drag and mission screen (44) finds the documented
-  nozzle, liner and body cannot reach M1.05. Dry thrust is higher than 18 states,
-  and drag is higher too. Contract changes are proposed in 44 §7, not applied.
-- **R08:** the 80 mm liner thermally chokes; a 110 mm unit is proposed (45). The
-  existing cooling schedule and CAD do not carry over. No finding is closed.
-- **R07/R08:** a 110 mm fixed-throat candidate with validated CAD and a stand plan is in 46.
-  Ram-air film cooling is ruled out: ram pressure is below duct pressure.
-
 ## Status semantics
 - **ASSIGNED:** a worker owns implementation; no result accepted yet.
 - **IMPLEMENTED / REVIEWED:** a specific calculation, software or document gap
@@ -162,3 +152,13 @@ malformed-input/tool failures.
 (`python3 -m unittest discover -s tests`); the `Engineering checks` workflow is
 green on that commit. All relative document links resolve. Passing software
 checks remain separate from physical qualification.
+
+## 2026-12-27 progress (propulsion and performance)
+
+- **R07/R14:** a coupled cycle, drag and mission screen (44) finds the documented
+  nozzle, liner and body cannot reach M1.05. Dry thrust is higher than 18 states,
+  and drag is higher too. Contract changes are proposed in 44 §7, not applied.
+- **R08:** the 80 mm liner thermally chokes; a 110 mm unit is proposed (45). The
+  existing cooling schedule and CAD do not carry over. No finding is closed.
+- **R07/R08:** a 110 mm fixed-throat candidate with validated CAD and a stand plan is in 46.
+  Ram-air film cooling is ruled out: ram pressure is below duct pressure.
