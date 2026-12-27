@@ -37,7 +37,11 @@ then chokes it and drives engine exhaust temperature up. So:
 
 - `ab_step()` ends the burn above `max_egt_k`, or if that reading is lost.
 - A second exhaust thermocouple with its own hardware comparator opens abort
-  switch 2, without the controller. Its trip point and speed are set on the rig.
+  switch 2, without the controller. Set its trip relative to its own unlit,
+  full-speed reading on the stand, since it may read differently from the
+  engine's probe.
+- The provisional ceiling on the engine's own probe is 750 °C, the top of the
+  datasheet range. JetCat has not confirmed a trip value.
 - For a fixed nozzle, feed `nozzle_pos = 1`. The moving-nozzle logic stays.
 - Burn time is a caller-set limit. Lit time is about 25 s per dash, so the 20 s
   value in the tests must not be carried into flight.
