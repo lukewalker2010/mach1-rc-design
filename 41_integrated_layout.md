@@ -150,7 +150,7 @@ under 5 N each. Further slimming gains little.
 |---|---|---|---|
 | Engine | 4.90 | 5.40 | Current version sold |
 | Afterburner with pump | 0.83 | 3.20 | Propulsion CAD gives 2.2 kg of metal; 0.33 kg of heat wrap (doc 48); the rest is allowance |
-| Fuel | 1.62 | 3.00 | Sortie with one go-around needs 2.82 kg at 1700 K, 2.95 kg at 1800 K (doc 47) |
+| Fuel | 1.62 | 3.00 | Sortie with one go-around needs 2.86 kg at 1700 K, 2.99 kg at 1800 K (doc 47) |
 | Fuselage | 2.50 | 2.99 | 0.7 mm carbon to station 1400, 0.4 mm titanium aft, 0.55 kg frames, 0.20 kg burner frame and foil |
 | Nose ballast | 1.00 | 3.02 | Offsets the tail |
 | Tail surfaces, hubs, rods, servos | 0.20 | 1.12 | Bigger tail, and the drive was missing |
@@ -208,6 +208,14 @@ The best ways to save mass are a lighter hot section, 1.8 kg overall per kilogra
 the GH engine, 0.6 kg. JetCat must say how that version differs. A 2.80 m body saves 0.8 kg for
 about the same drag and is worth another look once drag is measured. A 2.30 m body would
 hold the old CG station but costs 2.3 kg and 26 N, so moving the CG target is the better trade.
+
+**Fuel for the 1800 K option.** Its sortie leaves nothing in a 3.0 kg fill. A 3.15 kg fill needs
+4.2 L with 8% spare, so the tank would start at about 808 mm instead of 819 mm and the avionics
+bay would move a few millimetres forward. Fuel burn then moves the CG 38 mm, still inside the
+band. Make this change only if the stand test proves 1800 K.
+
+The burner has since grown to about 3.3 kg installed. The mass table has 3.2 kg, so expect
+about 0.2 kg more at the start, ballast included.
 
 The wheeled fallback needs the space under the duct, so its tank covers only 55% of the ring
 and is longer. Fuel burn then moves the CG 45 mm, outside the 40 mm band. Its legs, doors
