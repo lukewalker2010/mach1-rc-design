@@ -25,8 +25,10 @@ The most useful next work is to reduce drag, and to redesign the afterburner aro
 bore of 110 mm or more. Dry flight is worth revisiting only if a new body shape and a
 smaller intake recover well over 100 N.
 
-The mass limit is not a constraint. At 13.6 kg there are 11.4 kg spare, so landing
-gear, a larger fin and more fuel are all affordable in mass. Their drag is not free.
+At the documented 13.6 kg the mass limit is not a constraint: 11.4 kg is spare.
+**Update 2026-12-27:** that no longer holds for the layout proposed in PR 4 (doc 41,
+awaiting Luke's decision). It starts at 22.15 kg, or about 23.0 kg with wheels, which
+leaves only 2–3 kg. Landing gear, a larger fin and more fuel then need a mass budget.
 
 ## 2. Compliance with the published terms
 
@@ -40,7 +42,7 @@ Source: [boomsupersonic.com/prize](https://boomsupersonic.com/prize), read 2026-
 | Air-breathing, liquid fuel, no oxidizer | Meets | Turbojet on Jet A1. Afterburning is not mentioned in the terms |
 | Nothing separates in flight | **Breaks the rule** | Dolly released after climb-out; drogue weak link and jettison (F2) |
 | Takes off and stops under own control and power | **Unclear** | Ground launch aids are not addressed (F2) |
-| ≤ 25 kg with fuel and landing gear | Meets on paper | 13.6 kg estimate; nothing weighed |
+| ≤ 25 kg with fuel and landing gear | Meets on paper | 13.6 kg documented; 22.15 kg, or about 23.0 kg with wheels, in the layout proposed in PR 4. Nothing weighed |
 | Two flights, one day, headings 180° ± 10° | Not shown | Turnaround allowed; needs landing without damage (F7) |
 | No major component replaced between flights | Not shown | Flight computer counts as major. Afterburner parts are not listed; a consumable liner is a question for Boom if it is kept |
 | Human command and immediate abort | Not shown | Abort path unbuilt; RC loss holds the afterburner on for up to 1.5 s (16) |
@@ -114,7 +116,11 @@ Two further problems remain even with larger openings:
   afterburner. The design point is 727 °C and 1527 °C, so it could neither arm nor
   stay lit.
 
-A re-matched unit needs a bore of at least 110 mm, a dry throat of about 70 mm and a
+**Update 2026-12-27:** docs 44 and 45 (PR 3) fit a hotter turbine exit and give a dry
+throat of about 75 mm and thermal choking near 1240 K. Those figures replace the 70 mm
+and 1390 K here. The conclusion is the same.
+
+A re-matched unit needs a bore of at least 110 mm, a dry throat of about 75 mm and a
 larger wet throat, and interlocks derived from its own design point.
 
 ### F4. Drag is understated, and the intake is much too large
