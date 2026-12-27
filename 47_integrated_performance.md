@@ -44,9 +44,10 @@ fairing terms, the cancellation and the spill. Friction, base, gaps, scoop and i
 drag on the air ahead of the lip matches the 68 N from a momentum balance here, and its flow of 1.05 kg/s matches the engine. It is inviscid, at zero lift, and reads 23% low
 on one tunnel body and 13% high on a wing and body, hence the uneven range.
 
-**Other Mach numbers.** The finished fine mesh covers Mach 1.05 only. At 0.95, 1.00 and 1.10 a coarser mesh gives 27, 117 and 240 N.
-These are multiplied by 0.91, the ratio of the two meshes at Mach 1.05, and 1.02 is interpolated. Below 0.95 the area rule stays.
-This matters little: spare thrust at Mach 1.00 is 220 N, so Mach 1.05 always decides. The same scale factor is drawn for all Mach numbers in one draw.
+**Other Mach numbers.** The fine mesh gives 118 N at Mach 1.00 and 242 N at Mach 1.10, without hubs and housing. Their 8 N saving, simulated
+only at Mach 1.05, is taken off both. Mach 0.95 has not settled on that mesh, so the coarser result, 27 N, is scaled by 0.91, the ratio of the two at
+Mach 1.05; it may end nearer 40 N. Mach 1.02 is interpolated, and below 0.95 the area rule stays. This matters little: at least 210 N is spare
+up to Mach 1.00, so Mach 1.05 always decides. The solver read high against tunnel data at Mach 1.10, so trust that row less. The same scale factor is drawn for all Mach numbers in one draw.
 
 The rest of this section is the older area-rule estimate, kept for comparison.
 
@@ -94,9 +95,9 @@ With simulated drag. "Range" varies only the simulated part by −12% and +25%.
 | Mach | Thrust | Drag | Range | Spare |
 |---|---:|---:|---|---:|
 | 0.95 | 598 | 296 | 293–302 | +302 |
-| 1.00 | 623 | 403 | 390–429 | +220 |
+| 1.00 | 623 | 406 | 393–434 | +217 |
 | 1.05 | 650 | 510 | 487–557 | +140 |
-| 1.10 | 677 | 566 | 540–621 | +111 |
+| 1.10 | 677 | 582 | 554–641 | +95 |
 
 | Case, 900 draws, simulated drag | Share closing | Worst-point spare, P10 / P50 / P90, N |
 |---|---|---|

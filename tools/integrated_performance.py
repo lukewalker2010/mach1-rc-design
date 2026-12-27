@@ -27,11 +27,11 @@ LIP = .24     # lip-slope allowance, x Sears-Haack: the same absolute amount as 
 CANCEL = .60  # share of the area-rule cancellation assumed real; range .2-.95 (47 sec 2)
 
 # Pressure drag of the whole aircraft from the flow simulation in 49 (PR 8), N at
-# 3048 m and zero lift: spill included, base excluded. Mach 1.05 is the slow-growth
-# mesh with hubs and housing. The others are the fast-growth mesh times the ratio of
-# the two meshes at Mach 1.05, until their own fine runs exist.
-_RATIO = 187.9 / 206.6
-SIM = [(.95, 27.03 * _RATIO), (1.0, 117.0 * _RATIO), (1.05, 187.9), (1.1, 239.7 * _RATIO)]
+# 3048 m and zero lift: spill included, base excluded, slow-growth mesh. Hubs and
+# housing were simulated at Mach 1.05 only; their 8 N saving is applied at 1.0 and
+# 1.1 too. Mach 0.95 is the fast-growth mesh times the ratio of the two meshes at
+# Mach 1.05, until its own fine run settles.
+SIM = [(.95, 27.03 * 187.9 / 206.6), (1.0, 118. - 8.), (1.05, 187.9), (1.1, 242. - 8.)]
 SIM_RANGE = (.88, 1.0, 1.25)      # multiplier: low, best, high. JUDGEMENT, 49 sec 4
 SIM_REPLACES = ("body_wave", "wing_wave", "tail_wave", "interference", "spillage", "fairing_wave", "cancellation")
 
