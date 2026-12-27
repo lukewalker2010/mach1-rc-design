@@ -89,18 +89,19 @@ Pressure drag at Mach 1.05, base left out, whole aircraft unless stated:
 | Fast cell growth, four skin sizes, coarse to fine | 87k, 127k, 193k, 309k | 209, 209, 207, 205 |
 | **Slow growth, second-coarsest skin** | 461k | **196** |
 | Same slow growth, medium skin | 644k | 195 |
+| Slower growth still, second-coarsest skin | 1,065k | 197 |
 | Slow growth, smooth body with no dip | 463k | 214 |
 | **Same as the 196 N case, with stabiliser hubs and drogue housing (used)** | 468k | **188** |
 | Body alone, fast growth, same four skins | 43k–159k | 117, 117, 116, 115 |
 | Body alone, slow growth | 236k | 104 |
 | Body alone, separate two-dimensional solver set-up, three meshes | 15k, 33k, 70k | 100, 102, 103 |
 
-On the slow-growth mesh a finer skin moves the drag by only 1 N.
+Once growth is slow, neither a finer skin nor still slower growth moves the drag by more than 1 N.
 Refining the skin alone looked converged at 205–209 N but was not: cells away from the skin were too coarse and
 added about 12 N. The two-dimensional runs exposed it. With slow growth the two methods agree within 1 N on the body.
 
-The three-dimensional runs ended with the density residual at 10⁻⁸, except the one with hubs and housing, which reached 10⁻⁶·⁸
-with its drag steady to four figures. The two-dimensional runs stalled earlier, after falling 2 to 4.5 orders, with
+The three-dimensional runs ended with the density residual at 10⁻⁸, except the ones with hubs and housing and with 1,065k points. Both reached 10⁻⁶·⁸
+with the drag steady to four figures. The two-dimensional runs stalled earlier, after falling 2 to 4.5 orders, with
 total force moving by up to 2.5 N. Base drag does not converge without friction (7 to 46 N across the meshes), so the
 simulated base drag is not used.
 
