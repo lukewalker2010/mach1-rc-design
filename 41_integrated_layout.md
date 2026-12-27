@@ -98,7 +98,7 @@ balance, free play and flutter with real servos are not checked.
 | Tank holds 3.0 kg plus 8% | Pass, 4.07 L |
 | CG, full to empty | 1197 to 1232 mm. 36 mm of travel fits the 40 mm band, barely |
 | Static margin ≥ 12% MAC, nominal | Pass: 41% at low speed, **17% at Mach 0.9**, 47% at Mach 1.1 |
-| Static margin, worst build tolerance and worst aft-body lift together | **Fail, −16%** |
+| Static margin, worst build tolerance and worst aft-body lift together, Mach 0.9 | **Fail, −37%**; −23% with the simulated neutral point |
 | CG with every tolerance stacked the wrong way | **Fail**, 1137–1298 mm |
 | Yaw stiffness | Pass, +0.13 per rad against an assumed 0.10 target |
 | Aft body slope | Pass, 6.0° |
@@ -110,7 +110,21 @@ balance, free play and flutter with real servos are not checked.
 
 The CG failure is a weighing problem. One kilogram at the ballast station moves
 the CG 56 mm, so the stacked error needs about ±1 kg of ballast adjustment
-after weighing. The static-margin failure needs a tunnel or CFD neutral point.
+after weighing. **Weigh, then set ballast so the empty CG is at or ahead of 1242 mm**, which keeps 12%
+margin at Mach 0.9 with the simulated neutral point. The nominal rear CG, 1232 mm, leaves 10 mm.
+
+The simulation (doc 49, PR 8) supports the stability model below Mach 1:
+
+| | Mach 0.6 | Mach 0.9 | Mach 1.05 |
+|---|---|---|---|
+| Neutral point, this model, mm | 1288 | 1259 | 1306 |
+| Neutral point, simulated without friction, mm | 1290 | 1261 | 1333 |
+| Static margin at 1232 mm, simulated | 37% | 18% | 65% |
+
+The margin therefore jumps between Mach 0.9 and 1.05. Holding 4g at Mach 1.05 takes about 100 N from the
+stabilators, a lift coefficient of 0.05. The servos are sized for 0.26, so torque and travel cover it.
+Simulated yaw stiffness is +0.33 per rad at Mach 0.6 and +0.68 at Mach 1.05, above this model.
+Aft-body lift is likely overstated in both, since neither has friction.
 
 ## Drag
 

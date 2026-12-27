@@ -549,7 +549,8 @@ def evaluate(c):
     body, s, g = Body(c["knots"]), stations(c), cg_sweep(c)
     clear = fits(c, body)
     np_low, np_hi, np_ss = (neutral_point(c, m) for m in (0.15, 0.9, 1.1))
-    np_worst = neutral_point(c, 0.15, 1.0)
+    # Mach 0.9 sets the worst case (doc 49 s6), so check both ends of the subsonic range
+    np_worst = min((neutral_point(c, m, 1.0) for m in (0.15, 0.9)), key=lambda n: n["np"])
     sm = lambda np, cg: (np["np"] - cg) / WING_MAC_M
     aft = max(g["empty_cg"], g["full_cg"])
     vol = tank_volume(c, body)

@@ -95,6 +95,16 @@ def landing_trim(c, cl=1.0):
     return moment * il.S_W / (carry * 0.95 * st["area"] * (c["stab_x"] - g["empty_cg"]))
 
 
+def manoeuvre_tail(c, n=N_LIMIT, mach=1.05, np_x=1.333):
+    """Stabilator lift coefficient and moment share to hold n g at the forward CG.
+    np_x is the simulated neutral point at Mach 1.05 (doc 49 s6)."""
+    g, st = il.cg_sweep(c), c["stab"]
+    q = 0.7 * il.isa(3048)[1] * mach ** 2
+    lift = n * g["full_kg"] * G
+    force = lift * (np_x - g["full_cg"]) / (c["stab_x"] - g["full_cg"])
+    return dict(tail_n=force, tail_cl=force / (q * st["area"]), wing_cl=lift / (q * il.S_W))
+
+
 def ground_attitude(c, cl=1.0):
     """Nose-up angle needed for CL, and the angle at which each part would touch.
     Straight line from the rear belly pad to the lowest point behind it."""
@@ -126,6 +136,7 @@ def main():
     for k, v in fuselage_bending(c).items():
         print(f"  {k:28s} {v['limit_nm']:6.0f} N m  {v['ult_mpa']:6.1f} MPa of {v['buckling_mpa']:6.1f} MPa")
     print(f"Stabilator CL to hold wing CL 1.0 at landing: {landing_trim(c):.2f}")
+    print("4g at Mach 1.05", {k: round(v, 2) for k, v in manoeuvre_tail(c).items()})
     print("Ground attitude", {k: round(v, 1) for k, v in ground_attitude(c).items()})
     print(f"Nose boom first mode: {boom_mode():.0f} Hz")
 
