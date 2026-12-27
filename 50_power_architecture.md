@@ -60,7 +60,7 @@ If the pump needs more, choose one that runs directly from 6S.
 
 | Item | Value | Basis |
 |---|---|---|
-| Propulsion energy per flight | 28.9 Wh | 2 starts, 7 min running at an **assumed** 150 W, 40 s of 12 V at 10 A |
+| Propulsion energy per flight | 29.0 Wh | 2 starts, 7 min running at an **assumed** 150 W, 40 s of 12 V at 10 A |
 | Minimum 6S capacity | 1.63 Ah | 80% usable |
 | Candidate | 1.8 Ah | [Gens Ace 6S 1800](https://www.gensace.de/gens-ace-1800mah-22-2v-45c-6s1p-lipo-battery-pack-2444.html), 108×34×42 mm; page gives both 270 g and 321 g |
 | Each 2S flight pack | 0.74 Ah minimum | 20 min alone on the 23 §5 average load |
