@@ -79,6 +79,9 @@ from physical qualification. Requirements and controlled mating dimensions
 above are unchanged; no release is implied.
 2026-11-17: stabilator net-section candidate added (38); fit only, pending
 clevis/laminate/flutter evidence.
+2026-12-27: integrated layout proposed (39) and wing stiffness screened (40).
+The engine envelope in §2 (190 mm) is wrong: JetCat lists 419 mm. Controlled
+values above are unchanged until Luke approves the interface list in 39.
 
 | Subsystem | Owner | Status | Next action |
 |---|---|---|---|
