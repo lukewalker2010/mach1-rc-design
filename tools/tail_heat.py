@@ -274,6 +274,31 @@ def clearance(aft=12., radial=.8, boss=6.):
     return min(INNER(STATION + z) - boss - (shell_r(z - aft) + radial + .1 + Shield().tail + Shield().foil) for z in range(774, 805, 2))
 
 
+AL_SOLIDUS, AL_LIQUIDUS = 923., 933.   # 1350 aluminium, 650 to 660 C
+
+
+def loop_wire(gas, start=670., h=2000., d=.0005):
+    """Seconds for a bare aluminium wire in a gas jet to reach melting, and to
+    melt through. h is an ASSUMED jet coefficient, not a measured one."""
+    rho, cp, latent = 2703., 900., 4.0e5
+    warm = rho * cp * d / (4 * h) * math.log((gas - start) / (gas - AL_SOLIDUS))
+    return warm, warm + rho * latent * d / (4 * h * (gas - AL_LIQUIDUS))
+
+
+def skin_overheat(gas, start=320., h=2000., t=SKIN_T / 1e3):
+    """Seconds for the titanium skin to pass its limit in the same jet."""
+    return 4430. * 560. * t / h * math.log((gas - start) / (gas - TI_MAX))
+
+
+def loop_run(pitch=40.):
+    """Length of the loop in metres: spiral 1750 to 2370, two straight runs
+    past the pivots, spiral 2450 to 2540, and a straight return."""
+    turn = lambda x: 2 * math.pi * (shell_r(x - STATION) + 3.05 + .7) / 1e3
+    fwd = (2370 - 1750) / pitch * turn(1900.)
+    aft = (2540 - 2450) / pitch * turn(2500.)
+    return fwd + aft + .08 + (2540 - 1750) / 1e3
+
+
 def show(label, cells):
     print(f"\n{label}\n  station             liner  shell   face   skin    air   skin peak in")
     for x, n in STATIONS:
@@ -307,6 +332,10 @@ def main():
     print(f"control rod: in flight {fl[2]:.0f} K, {fl[3]:.2f} mm, {fl[4]:.1f} deg ({fl[1]}); in soak {so[2]:.0f} K, {so[3]:.2f} mm")
     print(f"insulation and foil {mass(new):.2f} kg; hot gap to the pivot boss {clearance():.1f} mm")
     print("spindle length to fall below 394 K: " + ", ".join(f"{T} K hub {spindle_run_out(T):.0f} mm" for T in (412, 433, 466)))
+    L = loop_run()
+    print(f"burn-through loop: {L:.1f} m of 0.5 mm aluminium, {.028*L/(math.pi*.25**2):.1f} ohm cold, {1e3*L*2703*math.pi*.00025**2:.0f} g of wire")
+    for gas in (LIT_T5, 1700.):
+        print(f"  jet at {gas:.0f} K: wire melts in {loop_wire(gas)[1]:.2f} s, skin passes 672 K in {skin_overheat(gas):.2f} s")
     print("skin beside the engine, K, against ASSUMED case temperature (bare / one foil):")
     for n, x in (("lit", (360, 322, .033)), ("circuit", (130, 298, .008)), ("stopped", (10, 303, 0.))):
         print(f"  {n:<8}" + "  ".join(f"{c} K: {engine_skin(c, *x, shield=False):.0f}/{engine_skin(c, *x):.0f}" for c in (500, 600, 700, 800)))

@@ -73,6 +73,32 @@ The wrap leaves 2.6 mm of air gap at the drogue bay. At the pivots, with the bur
 
 Microporous board is weak and hates water and vibration. Check it after every run and keep it dry.
 
+### Burn-through loop
+
+The flame-loss trip cannot see a hole in the burner, because the flame may stay lit. A thin wire that melts gives a separate signal.
+
+| Item | Choice | Basis |
+|---|---|---|
+| Wire | 0.5 mm bare 1350 aluminium, about 7.8 m, 1.1 ohm cold | [Melts at 650–660 °C](https://www.makeitfrom.com/material-properties/1350-O-Aluminum), or 923–933 K |
+| Backing | 10 mm woven silica tape, about 0.7 mm thick, between wire and foil | Similar [silica sleeve](https://www.cableorganizer.com/cdn/shop/files/SLN-Flexo_Silica.pdf) is rated 982 °C. Do not put the wire inside a sleeve: molten metal held in a tube could keep the circuit closed |
+| Route | On the foil. Spiral at 40 mm pitch from station 1750 to 2370, two straight runs past the pivots at 180° and 315°, spiral from 2450 to 2540, then straight back at 315° | Clears the pivots and rods at 0° and ±90°, and the links at 35°, 125° and 205°. The 2.6 mm gap at 2540 takes 1.2 mm of wire and tape |
+| Slack | One shallow wave in each turn; support it every 40 mm with no tension | The wrap opens as the shell grows, and hot aluminium has almost no strength |
+| Ends | Crimped to nickel leads at the front, at about 1750 | Keeps the plug in cool air |
+
+**It should not trip in normal use.** The foil peaks at 672 K in a normal sortie and 754 K with 1.5 times the insulation conductivity.
+A ground burn or dead stop without the blower takes it to 830–900 K, close to melting. A loop found open after that means the wrap overheated:
+inspect before the next burn.
+
+**It limits damage; it does not save the skin directly under a jet.** With an assumed jet coefficient of 2000 W/m²K:
+
+| Gas in the jet | Wire melts through | Titanium skin passes 672 K |
+|---|---:|---:|
+| 1700 K, liner and shell both holed | 0.13 s | 0.15 s |
+| 1118 K, shell holed only | 0.49 s | 0.29 s |
+
+Fuel shut-off time comes on top. A hole can also sit up to 20 mm from the nearest wire, or beside a pivot where there is no spiral.
+So inspect the liner and shell before every burn as well. Vibration may break the wire and end a burn for no reason; that failure is safe but costs an attempt.
+
 ## 5. Joints that let the hot parts grow
 
 | Movement when lit | mm |
@@ -105,9 +131,10 @@ Links go at 35°, 125° and 205° from the top, clear of the control rods at 0°
 | Burner metal, from CAD | 2.13 |
 | Wrap and foil, from CAD volume | 0.33 |
 | Links | 0.01 |
+| Burn-through loop with tape | 0.06 |
 | Igniter, fasteners, lacing (allowance) | 0.15 |
 | Pump, valves and lines, forward (allowance) | 0.60 |
-| **Installed** | **about 3.2** (46 said 3.1) |
+| **Installed** | **about 3.3** (46 said 3.1) |
 | Titanium skin forward to 1400, engine foil, link frame (airframe allowance) | about 0.3 |
 
 ## 7. Limits
@@ -117,7 +144,7 @@ Links go at 35°, 125° and 205° from the top, clear of the control rods at 0°
 - Ventilation air is assumed to spread evenly. The rods, hubs and links will disturb it.
 - Soak uses still air and no loss through the open tailpipe, which is on the safe side.
 - Skin emissivity 0.4 rests on [NIST tests of Ti-6Al-4V](https://nvlpubs.nist.gov/nistpubs/jres/081/2/V81.N02.A02.pdf) at 1700–1900 K, not at these temperatures.
-- A burn-through would put flame on titanium. The flame-loss trip in 46 does not detect that; a wire loop along the wrap would.
+- A burn-through would put flame on titanium. The loop in section 4 limits that but does not prevent it.
 
 ## 8. Tests, in order
 
@@ -125,6 +152,8 @@ Links go at 35°, 125° and 205° from the top, clear of the control rods at 0°
 2. Paint temperature-indicating lacquer on skin, pivots, rods and shoe for the first stand burns. Add thermocouples at 1580, 1800, 2414 and 2550.
 3. Scribe the liner and ring, run, and measure the slide marks against 5.7 and 1.7 mm.
 4. Run the first burns with the blower on for 6 minutes after shutdown. Shorten that only on measured temperatures.
+
+5. Hold a torch on a sample of foil, tape and wire. The circuit must open within 1 s and stay open. Then shake a spare loop on the running engine without the burner.
 
 ## Sources
 

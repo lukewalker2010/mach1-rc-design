@@ -21,6 +21,19 @@ class TailHeat(unittest.TestCase):
             self.assertEqual(c["when"][5], "soak after shutdown")
             self.assertLess(c["peak"][5], th.TI_MAX)
 
+    def test_burn_through_wire_survives_normal_heat(self):
+        worst = th.simulate(th.SORTIE + [th.SOAK], th.Shield(k_scale=1.5), covered=True)
+        self.assertLess(max(c["peak"][4] for c in worst), th.AL_SOLIDUS - 150)
+
+    def test_burn_through_wire_melts_in_either_gas(self):
+        for gas in (th.LIT_T5, 1700.):
+            warm, through = th.loop_wire(gas)
+            self.assertLess(0, warm)
+            self.assertLess(warm, through)
+            self.assertLess(through, 1.0)
+        # the loop limits damage; it does not beat the skin straight under a jet
+        self.assertGreater(th.loop_wire(1700.)[1], .5 * th.skin_overheat(1700.))
+
     def test_time_step_is_converged(self):
         a = th.simulate(th.SORTIE, dt=.25)
         b = th.simulate(th.SORTIE, dt=.125)
